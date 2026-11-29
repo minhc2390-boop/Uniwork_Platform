@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/common/layout :: head('Tài Khoản Quản Trị')}"></head>
+<body class="employer-portal">
+
+<div class="employer-layout">
+    <div th:replace="~{admin/common/layout :: sidebar('admin-users')}"></div>
+
+    <div class="employer-main">
+        <div th:replace="~{admin/common/layout :: topbar('Tài Khoản Quản Trị')}"></div>
+
+        <div class="employer-content">
+            <!-- Flash Message Alerts -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #DCFCE7; color: #15803D; font-size: 13.5px;">
+                <span th:text="${success}">Thành công</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${warning}" class="alert alert-warning alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #FEF3C7; color: #B45309; font-size: 13.5px;">
+                <span th:text="${warning}">Cảnh báo</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #FEE2E2; color: #B91C1C; font-size: 13.5px;">
+                <span th:text="${error}">Lỗi</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- 1. Tiêu đề và mô tả -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Quản Lý Danh Sách Quản Trị Viên Hệ Thống
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Phân quyền nhân sự điều hành, quản trị viên tối cao và kiểm soát an toàn bảo mật hệ thống
+                    </p>
+                </div>
+                <div>
+                    <a th:href="@{/admin/profile}" class="btn-act btn-act-primary px-3 py-2 fw-semibold">
+                        Hồ Sơ Super Admin Của Tôi
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Thẻ KPI Quản Trị -->
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-md-4">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Số Quản Trị Viên</div>
+                        <div class="stat-kpi-value" th:text="${totalCount}">1</div>
+                        <p class="stat-kpi-desc">Tài khoản có quyền can thiệp hệ thống</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-success);">Đang Hoạt Động</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeCount}">1</div>
+                        <p class="stat-kpi-desc">Đang quản lý sàn tuyển dụng Cần Thơ</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-warning);">Xác Thực 2 Lớp (2FA)</div>
+                        <div class="stat-kpi-value" style="color: var(--state-warning);">100%</div>
+                        <p class="stat-kpi-desc">Chính sách an toàn đăng nhập nghiêm ngặt</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Bảng Danh Sách Quản Trị Viên -->
+            <div class="portal-card">
+                <div class="portal-card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <h6 class="portal-card-title mb-0">Danh Sách Quản Trị Viên (Super Admin)</h6>
+                        <span class="badge-status badge-neutral">Chế độ phân quyền</span>
+                    </div>
+                    <div>
+                        <input type="text" id="adminSearchInput" class="form-control form-control-sm" placeholder="Tìm kiếm quản trị viên..." style="width: 250px; font-size: 12.5px;">
+                    </div>
+                </div>
+                <div class="portal-card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0" id="adminUsersTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 70px;">Mã</th>
+                                    <th>Họ Tên &amp; Tài Khoản</th>
+                                    <th>Email Quản Trị</th>
+                                    <th style="width: 170px;">Vai Trò Phân Quyền</th>
+                                    <th style="width: 130px;">Ngày Tạo</th>
+                                    <th class="text-center" style="width: 130px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 200px;">Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="u : ${users}" class="admin-user-row">
+                                    <td class="text-secondary fw-semibold" style="font-size: 12.5px;" th:text="'#' + ${u.id}">#1</td>
+                                    <td>
+                                        <div class="fw-bold text-dark admin-name-cell" th:text="${u.fullName != null ? u.fullName : u.username}">Quản Trị Viên Tối Cao</div>
+                                        <div class="text-secondary small admin-username-cell" style="font-size: 11.5px;" th:text="'@' + ${u.username}">@superadmin</div>
+                                    </td>
+                                    <td style="font-size: 13px;" th:text="${u.email}">superadmin@uniwork.edu.vn</td>
+                                    <td>
+                                        <span class="badge-status" style="background: var(--navy-light); color: var(--navy-primary); font-weight: 700;">
+                                            SUPER_ADMIN
+                                        </span>
+                                    </td>
+                                    <td class="text-secondary" style="font-size: 12.5px;" th:text="${u.createdAt != null ? #temporals.format(u.createdAt, 'dd/MM/yyyy') : '19/11/2026'}">19/11/2026</td>
+                                    <td class="text-center text-nowrap">
+                                        <span th:if="${u.active}" class="badge-status badge-approved">Đang hoạt động</span>
+                                        <span th:unless="${u.active}" class="badge-status badge-locked">Đã khóa</span>
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex align-items-center gap-1.5 justify-content-end">
+                                            <a th:href="@{/admin/profile}" class="btn-act btn-act-view">
+                                                Hồ sơ
+                                            </a>
+                                            <a th:href="@{/admin/profile}" class="btn-act btn-act-reset">
+                                                Đổi mật khẩu
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr id="noAdminFoundRow" style="display: none;">
+                                    <td colspan="7" class="text-center py-4 text-secondary small">
+                                        Không tìm thấy quản trị viên phù hợp với từ khóa.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Phân Trang Chuẩn Enterprise -->
+                    <div class="admin-pagination-box">
+                        <div class="admin-pagination-info">
+                            Hiển thị 1 - <span th:text="${users.size()}">1</span> của <span th:text="${totalCount}">1</span> quản trị viên
+                        </div>
+                        <div class="admin-pagination-pages">
+                            <button type="button" class="admin-page-btn disabled">Trước</button>
+                            <button type="button" class="admin-page-btn active">1</button>
+                            <button type="button" class="admin-page-btn disabled">Tiếp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var searchInput = document.getElementById('adminSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            var keyword = this.value.trim().toLowerCase();
+            var rows = document.querySelectorAll('.admin-user-row');
+            var count = 0;
+
+            rows.forEach(function(row) {
+                var name = row.querySelector('.admin-name-cell')?.textContent.toLowerCase() || '';
+                var username = row.querySelector('.admin-username-cell')?.textContent.toLowerCase() || '';
+                if (!keyword || name.includes(keyword) || username.includes(keyword)) {
+                    row.style.display = '';
+                    count++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            var noRow = document.getElementById('noAdminFoundRow');
+            if (noRow) {
+                noRow.style.display = count === 0 ? '' : 'none';
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

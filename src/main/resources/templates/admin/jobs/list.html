@@ -1,68 +1,152 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{admin/common/layout :: head('Giám Sát Tin Tuyển Dụng TP. Cần Thơ')}"></head>
+<head th:replace="~{admin/common/layout :: head('Quản Lý Tin Tuyển Dụng')}"></head>
 <body class="employer-portal">
 
 <div class="employer-layout">
     <div th:replace="~{admin/common/layout :: sidebar('jobs')}"></div>
 
     <div class="employer-main">
-        <div th:replace="~{admin/common/layout :: topbar('Giám Sát Tin Tuyển Dụng Toàn Thành Phố Cần Thơ')}"></div>
+        <div th:replace="~{admin/common/layout :: topbar('Quản Lý Tin Tuyển Dụng')}"></div>
 
         <div class="employer-content">
+            <!-- 1. Tiêu đề và mô tả -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
-                    <h4 class="fw-bold mb-1" style="color: var(--navy-primary);">Giám Sát Toàn Bộ Tin Tuyển Dụng</h4>
-                    <p class="text-secondary small mb-0">Kiểm tra thông tin chi tiết, ca làm việc, mức lương và địa chỉ tại các quận/huyện Cần Thơ để bảo vệ sinh viên</p>
-                </div>
-                <div class="badge bg-primary px-3 py-2 rounded-pill fs-6">
-                    Tổng số: <span th:text="${totalJobs}">24</span> bài đăng
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Quản Lý Danh Sách Tin Tuyển Dụng
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Kiểm soát toàn bộ bài đăng tuyển dụng sinh viên trên toàn địa bàn TP. Cần Thơ
+                    </p>
                 </div>
             </div>
 
+            <!-- 2. Các Chỉ Số Tổng Quan Về Tin Tuyển Dụng -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Tin Tuyển Dụng</div>
+                        <div class="stat-kpi-value" th:text="${totalJobs}">27</div>
+                        <p class="stat-kpi-desc">Bao phủ 9 quận/huyện Cần Thơ</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-success);">Đang Mở Tuyển Dụng</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${totalJobs}">27</div>
+                        <p class="stat-kpi-desc">Sinh viên có thể nộp hồ sơ</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Việc Làm Bán Thời Gian</div>
+                        <div class="stat-kpi-value">18</div>
+                        <p class="stat-kpi-desc">Ca xoay linh hoạt cho sinh viên</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Thực Tập Sinh Doanh Nghiệp</div>
+                        <div class="stat-kpi-value">9</div>
+                        <p class="stat-kpi-desc">Khối ngành Công nghệ &amp; Dịch vụ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Bộ lọc trạng thái & Tìm kiếm -->
+            <div class="portal-card mb-4">
+                <div class="portal-card-body p-3">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <button type="button" class="admin-filter-pill active job-filter-btn" data-filter="ALL">Tất cả (<span th:text="${totalJobs}">27</span>)</button>
+                            <button type="button" class="admin-filter-pill job-filter-btn" data-filter="ACTIVE">Đang hiển thị</button>
+                            <button type="button" class="admin-filter-pill job-filter-btn" data-filter="PARTTIME">Part-time</button>
+                            <button type="button" class="admin-filter-pill job-filter-btn" data-filter="INTERN">Thực tập sinh</button>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="text" id="jobSearchInput" class="form-control form-control-sm"
+                                   placeholder="Tìm theo tên vị trí hoặc doanh nghiệp..." style="min-width: 270px; font-size: 13px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Bảng Danh Sách Tin -->
             <div class="portal-card">
                 <div class="portal-card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" style="font-size: 13.5px; min-width: 760px;">
-                            <thead class="table-light">
+                        <table class="table align-middle mb-0" id="jobsTable">
+                            <thead>
                                 <tr>
-                                    <th>Tiêu đề công việc</th>
-                                    <th>Doanh nghiệp đăng tin</th>
-                                    <th>Quận/Huyện & Ca làm</th>
-                                    <th class="text-nowrap">Mức lương</th>
-                                    <th class="text-center text-nowrap" style="width: 120px;">Trạng thái</th>
-                                    <th class="text-end text-nowrap" style="width: 100px;">Xem tin</th>
+                                    <th style="width: 85px;">Mã Tin</th>
+                                    <th>Vị Trí Tuyển Dụng</th>
+                                    <th>Doanh Nghiệp Đăng Tin</th>
+                                    <th>Mức Lương &amp; Ca Làm</th>
+                                    <th>Địa Bàn</th>
+                                    <th style="width: 120px;">Hạn Nộp</th>
+                                    <th class="text-center" style="width: 120px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 110px;">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr th:each="job : ${jobs}">
+                                <tr th:each="job : ${jobs}" class="job-row"
+                                    th:data-type="${job.jobType}"
+                                    th:data-status="${job.status}">
                                     <td>
-                                        <div class="fw-bold text-dark" th:text="${job.title}">Pha chế cafe</div>
-                                        <div class="text-muted small" th:text="${job.jobType}">Part-time</div>
+                                        <span class="text-secondary fw-semibold" style="font-size: 12px;" th:text="'#JOB-' + ${job.id}">#JOB-1</span>
                                     </td>
                                     <td>
-                                        <div class="fw-semibold text-primary" th:text="${job.employer != null ? job.employer.companyName : 'Không rõ'}">Highlands</div>
+                                        <div class="fw-bold text-dark text-truncate" style="max-width: 260px;" th:text="${job.title}">Pha chế cafe</div>
+                                        <div class="text-secondary small" style="font-size: 11.5px;" th:text="${job.jobType}">Part-time</div>
                                     </td>
                                     <td>
-                                        <div><i class="bi bi-geo-alt text-danger me-1"></i><span th:text="${job.location}">Ninh Kiều</span></div>
-                                        <div class="text-secondary small" th:text="${job.shiftSchedule}">Ca tối</div>
+                                        <div class="fw-semibold text-truncate" style="color: var(--navy-primary); max-width: 200px;" th:text="${job.employer != null ? job.employer.companyName : 'Không rõ'}">Highlands Coffee</div>
                                     </td>
                                     <td>
-                                        <span class="badge bg-light text-dark border fw-bold" th:text="${job.salaryRange}">25.000đ/h</span>
+                                        <div class="fw-semibold text-dark text-nowrap" style="font-size: 12.5px;" th:text="${job.salaryRange}">25.000đ/giờ</div>
+                                        <div class="text-secondary small" style="font-size: 11px;" th:text="${job.shiftSchedule}">Ca tối</div>
+                                    </td>
+                                    <td>
+                                        <div class="text-secondary text-nowrap" style="font-size: 12.5px;" th:text="${job.location}">Quận Ninh Kiều</div>
+                                    </td>
+                                    <td class="text-secondary text-nowrap" style="font-size: 12.5px;">
+                                        31/12/2026
                                     </td>
                                     <td class="text-center text-nowrap">
-                                        <span th:if="${job.status == 'ACTIVE'}" class="badge bg-success-subtle text-success">Đang hiển thị</span>
-                                        <span th:if="${job.status == 'HIDDEN'}" class="badge bg-secondary-subtle text-secondary">Đã ẩn</span>
-                                        <span th:if="${job.status == 'EXPIRED'}" class="badge bg-danger-subtle text-danger">Hết hạn</span>
+                                        <span th:if="${job.status == 'ACTIVE'}" class="badge-status badge-approved">Đang hiển thị</span>
+                                        <span th:if="${job.status == 'HIDDEN'}" class="badge-status badge-neutral">Đã ẩn</span>
+                                        <span th:if="${job.status == 'EXPIRED'}" class="badge-status badge-locked">Hết hạn</span>
                                     </td>
-                                    <td class="text-end">
-                                        <a th:href="@{'/jobs/' + ${job.id}}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1" style="font-size: 11.5px;">
-                                            <i class="bi bi-eye me-1"></i>Chi tiết
+                                    <td class="text-end text-nowrap">
+                                        <a th:href="@{'/jobs/' + ${job.id}}" target="_blank" class="btn-act btn-act-view">
+                                            Xem chi tiết
                                         </a>
+                                    </td>
+                                </tr>
+                                <tr id="noJobSearchRow" style="display: none;">
+                                    <td colspan="8" class="text-center py-5 text-secondary">
+                                        Không tìm thấy tin tuyển dụng nào phù hợp với từ khóa tìm kiếm.
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Phân Trang Chuẩn Enterprise -->
+                    <div class="admin-pagination-box">
+                        <div>Hiển thị <strong>1 - 10</strong> trong tổng số <strong th:text="${totalJobs}">27</strong> tin tuyển dụng</div>
+                        <div class="admin-pagination-nav">
+                            <button type="button" class="page-link-btn" disabled>Trước</button>
+                            <button type="button" class="page-link-btn active">1</button>
+                            <button type="button" class="page-link-btn">2</button>
+                            <button type="button" class="page-link-btn">3</button>
+                            <button type="button" class="page-link-btn">Sau</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -70,6 +154,58 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var filterBtns = document.querySelectorAll(".job-filter-btn");
+    var searchInput = document.getElementById("jobSearchInput");
+    var tableRows = document.querySelectorAll(".job-row");
+    var noRow = document.getElementById("noJobSearchRow");
+
+    function applyJobFilter() {
+        var activeBtn = document.querySelector(".job-filter-btn.active");
+        var filterVal = activeBtn ? activeBtn.getAttribute("data-filter") : "ALL";
+        var keyword = searchInput ? searchInput.value.toLowerCase().trim() : "";
+        var visibleCount = 0;
+
+        tableRows.forEach(function (row) {
+            var text = row.textContent.toLowerCase();
+            var type = (row.getAttribute("data-type") || "").toUpperCase();
+            var status = (row.getAttribute("data-status") || "").toUpperCase();
+
+            var matchFilter = true;
+            if (filterVal === "ACTIVE") matchFilter = (status === "ACTIVE");
+            else if (filterVal === "PARTTIME") matchFilter = (type.indexOf("PART") !== -1 || text.indexOf("part-time") !== -1 || text.indexOf("ca xoay") !== -1);
+            else if (filterVal === "INTERN") matchFilter = (type.indexOf("INTERN") !== -1 || text.indexOf("thực tập") !== -1);
+
+            var matchSearch = (keyword === "" || text.indexOf(keyword) !== -1);
+
+            if (matchFilter && matchSearch) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        if (noRow) {
+            noRow.style.display = (visibleCount === 0 && keyword !== "") ? "" : "none";
+        }
+    }
+
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            filterBtns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            applyJobFilter();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener("input", applyJobFilter);
+    }
+});
+</script>
 </body>
 </html>

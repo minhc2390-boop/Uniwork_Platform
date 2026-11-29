@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đăng Nhập - Job Portal</title>
+  <!-- Google Fonts thống nhất Manrope & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/style.css}" href="css/style.css">
+  <link rel="stylesheet" th:href="@{/css/components.css}" href="css/components.css">
+  <script th:src="@{/js/components.js}" src="js/components.js" defer></script>
 </head>
 <body class="login-full-page">
   <div class="login-page-overlay">
@@ -59,22 +65,31 @@
           <div th:if="${success}" style="padding: 12px; border-radius: 6px; background-color: #dcfce7; color: #15803d; border: 1px solid #86efac; margin-bottom: 15px; font-size: 14px;" th:text="${success}"></div>
           <div th:if="${info}" style="padding: 12px; border-radius: 6px; background-color: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; margin-bottom: 15px; font-size: 14px;" th:text="${info}"></div>
 
-          <form class="login-main-form" th:action="@{/login}" method="POST" autocomplete="off">
-            <div class="form-group">
-              <label class="form-label" for="loginUsername">Tên đăng nhập / Email</label>
-              <input type="text" id="loginUsername" name="username" th:value="${username}" class="form-control" placeholder="Nhập tên đăng nhập hoặc email" required autocomplete="off">
+          <!-- Lucian UX/UI Prompt #025 Form -->
+          <form class="login-main-form u025" th:action="@{/login}" method="POST" autocomplete="off">
+            <div class="u025-f" data-mail-optional>
+              <div class="u025-box">
+                <input class="u025-in" type="text" id="loginUsername" name="username" th:value="${username}" required autocomplete="username">
+                <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                <label class="u025-lab" for="loginUsername">Tên đăng nhập hoặc Email</label>
+                <span class="u025-ok" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7.3l2.7 2.7L11 4.5"/></svg></span>
+              </div>
+              <div class="u025-help"><span class="u025-msg" aria-live="polite"></span></div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="loginPassword">Mật khẩu</label>
-              <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Nhập mật khẩu của bạn" required autocomplete="current-password">
+            <div class="u025-f">
+              <div class="u025-box">
+                <input class="u025-in" type="password" id="loginPassword" name="password" required autocomplete="current-password">
+                <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                <label class="u025-lab" for="loginPassword">Mật khẩu</label>
+              </div>
             </div>
 
             <div class="form-forgot-row">
               <a href="#" class="login-forgot-link">Quên mật khẩu?</a>
             </div>
 
-            <button type="submit" class="login-btn-submit">ĐĂNG NHẬP</button>
+            <button type="submit" class="login-btn-submit u025-btn">ĐĂNG NHẬP</button>
           </form>
 
           <p class="login-switch-prompt">

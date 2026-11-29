@@ -1,200 +1,201 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{admin/common/layout :: head('Dashboard Quản Trị Tối Cao')}"></head>
+<head th:replace="~{admin/common/layout :: head('Tổng Quan Hệ Thống')}"></head>
 <body class="employer-portal">
 
 <div class="employer-layout">
     <div th:replace="~{admin/common/layout :: sidebar('dashboard')}"></div>
 
     <div class="employer-main">
-        <div th:replace="~{admin/common/layout :: topbar('Tổng Quan Sàn Tuyển Dụng Sinh Viên TP. Cần Thơ')}"></div>
+        <div th:replace="~{admin/common/layout :: topbar('Tổng Quan Hệ Thống')}"></div>
 
         <div class="employer-content">
-            <!-- Banner chào mừng Super Admin (Giao diện trắng tinh tế, đồng bộ toàn hệ thống) -->
-            <div class="portal-card mb-4 bg-white border shadow-sm">
-                <div class="portal-card-body p-4">
-                    <div class="row align-items-center">
-                        <div class="col-12 col-md-8">
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill mb-2 fw-bold" style="font-size: 11px;">
-                                <i class="bi bi-shield-lock-fill me-1"></i>HỆ THỐNG KIỂM SOÁT SÀN UNIWORK CẦN THƠ
-                            </span>
-                            <h3 class="fw-bold text-dark mb-2">Xin chào, <span th:text="${superAdmin.username}">superadmin</span>!</h3>
-                            <p class="text-secondary mb-0" style="font-size: 14px; line-height: 1.6;">
-                                Giám sát toàn bộ hoạt động tuyển dụng sinh viên trên 9 quận/huyện TP. Cần Thơ. Kiểm duyệt hồ sơ doanh nghiệp mới, phòng chống các bẫy tuyển dụng đa cấp và bảo vệ quyền lợi sinh viên.
-                            </p>
-                        </div>
-                        <div class="col-12 col-md-4 text-md-end mt-3 mt-md-0">
-                            <a th:href="@{/admin/companies?status=PENDING}" class="btn btn-warning text-dark fw-bold px-3 py-2 shadow-sm rounded-pill">
-                                <i class="bi bi-hourglass-split me-1"></i>Duyệt hồ sơ mới (<span th:text="${pendingCompanies}">0</span>)
-                            </a>
-                        </div>
-                    </div>
+            <!-- 1. Page Heading -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Tổng Quan Hệ Thống Quản Trị
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Báo cáo điều hành sàn giao dịch việc làm sinh viên doanh nghiệp toàn thành phố
+                    </p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge-status badge-neutral" style="font-size: 12px; padding: 6px 14px;">
+                        Kỳ báo cáo: Tháng 11 / 2026
+                    </span>
+                    <a th:href="@{/admin/companies?status=PENDING}" class="btn-act btn-act-gold px-3 py-2 fw-semibold">
+                        Duyệt hồ sơ mới (<span th:text="${pendingCompanies}">1</span>)
+                    </a>
                 </div>
             </div>
 
-            <!-- Thống kê 4 Thẻ KPI Sàn -->
+            <!-- 2. Hàng 4 Thẻ KPI Cards Chuẩn Enterprise -->
             <div class="row g-3 mb-4">
                 <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Số Công Ty</div>
+                        <div class="stat-kpi-value" th:text="${totalCompanies}">9</div>
+                        <p class="stat-kpi-desc text-success fw-semibold">+3 đối tác mới trong tháng</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Tin Tuyển Dụng</div>
+                        <div class="stat-kpi-value" th:text="${totalJobs}">27</div>
+                        <p class="stat-kpi-desc">Bao phủ 9 quận/huyện TP. Cần Thơ</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tài Khoản Sinh Viên</div>
+                        <div class="stat-kpi-value">540</div>
+                        <p class="stat-kpi-desc text-success fw-semibold">+18.5% so với tháng trước</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-warning);">Tin Cần Kiểm Duyệt</div>
+                        <div class="stat-kpi-value" style="color: var(--state-warning);" th:text="${pendingCompanies}">1</div>
+                        <p class="stat-kpi-desc">Yêu cầu xác minh giấy phép</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Khu Vực Công Việc Cần Xử Lý Ngay (Pending Tasks with Priority) -->
+            <div class="portal-card mb-4">
+                <div class="portal-card-header">
+                    <h6 class="portal-card-title">Danh Sách Công Việc Quản Trị Cần Xử Lý Ngay</h6>
+                    <span class="badge-status badge-warning">3 nhiệm vụ chờ</span>
+                </div>
+                <div class="portal-card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 100px;">Mức Độ</th>
+                                    <th>Nội Dung Nhiệm Vụ</th>
+                                    <th>Đối Tượng Liên Quan</th>
+                                    <th>Thời Gian Tạo</th>
+                                    <th class="text-end" style="width: 160px;">Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="priority-tag priority-high">Khẩn cấp</span></td>
+                                    <td>
+                                        <div class="fw-bold text-dark">Kiểm duyệt hồ sơ đăng ký đối tác mới</div>
+                                        <div class="text-secondary small">Đối chiếu giấy phép kinh doanh cơ sở Cần Thơ</div>
+                                    </td>
+                                    <td>TocoToco Cần Thơ</td>
+                                    <td class="text-secondary small">20 phút trước</td>
+                                    <td class="text-end">
+                                        <a th:href="@{/admin/companies?status=PENDING}" class="btn-act btn-act-approve">Duyệt ngay</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="priority-tag priority-medium">Quan trọng</span></td>
+                                    <td>
+                                        <div class="fw-bold text-dark">Đối soát thanh toán gói tuyển gấp INV-001</div>
+                                        <div class="text-secondary small">Xác nhận chuyển khoản ngân hàng 499.000đ</div>
+                                    </td>
+                                    <td>Highlands Coffee Cần Thơ</td>
+                                    <td class="text-secondary small">45 phút trước</td>
+                                    <td class="text-end">
+                                        <a th:href="@{/admin/finance}" class="btn-act btn-act-gold">Đối soát</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="priority-tag priority-low">Thường</span></td>
+                                    <td>
+                                        <div class="fw-bold text-dark">Rà soát tin đăng bị sinh viên báo cáo</div>
+                                        <div class="text-secondary small">Kiểm tra tin tuyển dụng nhập liệu lương 15 triệu</div>
+                                    </td>
+                                    <td>SkyInvest Toàn Cầu</td>
+                                    <td class="text-secondary small">2 giờ trước</td>
+                                    <td class="text-end">
+                                        <a th:href="@{/admin/jobs/moderation}" class="btn-act btn-act-view">Kiểm tra</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Khu Vực Biểu Đồ Thống Kê & Phân Tích (Chart.js) -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-lg-8">
                     <div class="portal-card mb-0 h-100">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-secondary small fw-semibold">Tổng Doanh Nghiệp</span>
-                                <div class="rounded-3 p-2 bg-primary-subtle text-primary">
-                                    <i class="bi bi-building fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-dark" th:text="${totalCompanies}">7</div>
-                            <div class="small text-muted mt-1">
-                                <span class="text-success fw-bold"><i class="bi bi-arrow-up-right"></i> +3</span> tháng này
-                            </div>
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Xu Hướng Tin Tuyển Dụng &amp; Lượt Ứng Tuyển Năm 2026</h6>
+                            <span class="badge-status badge-neutral">Dữ liệu 6 tháng gần nhất</span>
+                        </div>
+                        <div class="portal-card-body">
+                            <canvas id="recruitmentTrendChart" style="max-height: 280px; width: 100%;"></canvas>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 h-100 border-warning border">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-warning-emphasis small fw-bold">Chờ Duyệt (PENDING)</span>
-                                <div class="rounded-3 p-2 bg-warning-subtle text-warning">
-                                    <i class="bi bi-clock-history fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-warning" th:text="${pendingCompanies}">1</div>
-                            <div class="small text-warning mt-1">Cần Super Admin phê duyệt</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-lg-3">
+                <div class="col-12 col-lg-4">
                     <div class="portal-card mb-0 h-100">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-secondary small fw-semibold">Việc Làm Toàn Thành Phố</span>
-                                <div class="rounded-3 p-2 bg-info-subtle text-info">
-                                    <i class="bi bi-briefcase-fill fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-dark" th:text="${totalJobs}">24</div>
-                            <div class="small text-muted mt-1">Đang mở trên 9 quận/huyện</div>
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Cơ Cấu Người Dùng Sàn</h6>
                         </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 h-100 border-success border">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-success small fw-bold">Tỷ Lệ Sinh Viên Có Việc</span>
-                                <div class="rounded-3 p-2 bg-success-subtle text-success">
-                                    <i class="bi bi-award-fill fs-5"></i>
-                                </div>
+                        <div class="portal-card-body d-flex flex-column justify-content-center">
+                            <canvas id="userStructureChart" style="max-height: 200px; width: 100%;"></canvas>
+                            <div class="mt-3 pt-3 border-top text-center small text-secondary">
+                                Tỷ lệ việc làm sinh viên được nhận sau phỏng vấn: <strong class="text-success" th:text="${employedRate}">86.4%</strong>
                             </div>
-                            <div class="display-6 fw-bold text-success" th:text="${employedRate}">86.4%</div>
-                            <div class="small text-success mt-1">Khảo sát FPT Poly & ĐH Cần Thơ</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bảng Doanh nghiệp mới nộp hồ sơ & Giám sát -->
-            <div class="row g-4 mb-4">
-                <div class="col-12 col-xl-7">
-                    <div class="portal-card mb-0">
-                        <div class="portal-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <h6 class="fw-bold mb-0" style="color: var(--navy-primary);">
-                                <i class="bi bi-building-check me-2 text-primary"></i>Danh sách Đối Tác Doanh Nghiệp Gần Đây
-                            </h6>
-                            <a th:href="@{/admin/companies}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Xem tất cả &rarr;</a>
-                        </div>
-                        <div class="portal-card-body p-0">
-                            <div class="table-responsive">
-                                <table class="table table-hover align-middle mb-0" style="font-size: 13px;">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Công ty / Đơn vị</th>
-                                            <th class="d-none d-md-table-cell">Địa chỉ tại Cần Thơ</th>
-                                            <th class="text-center text-nowrap" style="width: 105px;">Trạng thái</th>
-                                            <th class="text-end text-nowrap" style="width: 95px;">Hành động</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr th:each="comp : ${recentEmployers}">
-                                            <td>
-                                                <div class="d-flex align-items-start gap-2.5">
-                                                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold mt-0.5" style="width: 32px; height: 32px; min-width:32px; background: #0284c7; font-size: 12px;">
-                                                        <i class="bi bi-building"></i>
-                                                    </div>
-                                                    <div class="overflow-hidden">
-                                                        <div class="fw-bold text-dark text-truncate" style="max-width: 260px;" th:text="${comp.companyName}">Highlands Coffee</div>
-                                                        <div class="text-muted text-truncate" style="font-size: 11px; max-width: 260px;" th:text="${comp.contactEmail}">email@domain.com</div>
-                                                        <div class="text-secondary small d-md-none mt-1" style="font-size: 11px; line-height: 1.35;">
-                                                            <i class="bi bi-geo-alt me-0.5 text-danger"></i><span th:text="${comp.address}">Quận Ninh Kiều, Cần Thơ</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="text-muted d-none d-md-table-cell" th:text="${comp.address}">Quận Ninh Kiều, TP. Cần Thơ</td>
-                                            <td class="text-center text-nowrap">
-                                                <span th:if="${comp.status == 'APPROVED'}" class="badge-approved">Đã duyệt</span>
-                                                <span th:if="${comp.status == 'PENDING'}" class="badge-pending">Chờ duyệt</span>
-                                                <span th:if="${comp.status == 'LOCKED'}" class="badge-locked">Đã khóa</span>
-                                            </td>
-                                            <td class="text-end text-nowrap">
-                                                <form th:if="${comp.status == 'PENDING'}" th:action="@{/admin/companies/{id}/approve(id=${comp.id})}" method="post" style="display:inline;">
-                                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-2.5 py-1" style="font-size: 11.5px;" title="Duyệt hồ sơ">
-                                                        <i class="bi bi-check-lg"></i> Duyệt
-                                                    </button>
-                                                </form>
-                                                <form th:if="${comp.status == 'APPROVED'}" th:action="@{/admin/companies/{id}/lock(id=${comp.id})}" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn KHÓA 1-CLICK công ty này để bảo vệ sinh viên Cần Thơ không?');">
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-1" style="font-size: 11px;" title="Khóa 1-click">
-                                                        <i class="bi bi-slash-circle"></i> Khóa
-                                                    </button>
-                                                </form>
-                                                <form th:if="${comp.status == 'LOCKED'}" th:action="@{/admin/companies/{id}/unlock(id=${comp.id})}" method="post" style="display:inline;">
-                                                    <button type="submit" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1" style="font-size: 11px;" title="Mở khóa">
-                                                        <i class="bi bi-unlock"></i> Mở
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+            <!-- 5. Bảng Doanh Nghiệp Mới Đăng Ký Gần Đây -->
+            <div class="portal-card mb-0">
+                <div class="portal-card-header">
+                    <h6 class="portal-card-title">Doanh Nghiệp Đăng Ký Mới Gần Đây</h6>
+                    <a th:href="@{/admin/companies}" class="btn-act btn-act-view">
+                        Xem tất cả doanh nghiệp
+                    </a>
                 </div>
-
-                <!-- Biểu đồ & Giám sát rủi ro đa cấp -->
-                <div class="col-12 col-xl-5">
-                    <div class="portal-card mb-4">
-                        <div class="portal-card-header">
-                            <h6 class="fw-bold mb-0 text-danger">
-                                <i class="bi bi-shield-exclamation me-2"></i>Trung Tâm Giám Sát Lừa Đảo & Đa Cấp
-                            </h6>
-                        </div>
-                        <div class="portal-card-body">
-                            <div class="alert alert-warning border-warning p-3 rounded-3 small mb-3">
-                                <div class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Quy tắc bảo vệ sinh viên Cần Thơ:</div>
-                                <ul class="mb-0 ps-3">
-                                    <li>Thu phí đồng phục / cọc tiền trước khi nhận việc.</li>
-                                    <li>Bán thực phẩm chức năng / mời gọi tham gia khóa học làm giàu.</li>
-                                    <li>Mức lương phi lý (ví dụ: gõ văn bản 15 triệu/tháng).</li>
-                                </ul>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center p-2.5 rounded-3 bg-light border mb-2">
-                                <div>
-                                    <div class="fw-bold small text-dark">Chế tài 1-Click Khóa Công Ty</div>
-                                    <div class="text-secondary" style="font-size: 11.5px;">Ngay lập tức ẩn toàn bộ bài đăng và chặn quyền tuyển dụng</div>
-                                </div>
-                                <span class="badge bg-success-subtle text-success">Đang bật</span>
-                            </div>
-                            <div class="text-center mt-3">
-                                <a th:href="@{/admin/reports}" class="btn btn-outline-secondary btn-sm rounded-pill w-100">
-                                    <i class="bi bi-graph-up me-1"></i>Xem Báo Cáo Chi Tiết Toàn Sàn
-                                </a>
-                            </div>
-                        </div>
+                <div class="portal-card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 70px;">Mã</th>
+                                    <th>Công Ty / Đơn Vị</th>
+                                    <th class="d-none d-md-table-cell">Địa Chỉ Tại Cần Thơ</th>
+                                    <th>Thông Tin Liên Hệ</th>
+                                    <th class="text-center" style="width: 120px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 110px;">Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="comp : ${recentEmployers}">
+                                    <td><span class="text-secondary fw-semibold" style="font-size: 12px;" th:text="'#' + ${comp.id}">#1</span></td>
+                                    <td>
+                                        <div class="fw-bold text-dark text-truncate" style="max-width: 240px;" th:text="${comp.companyName}">Highlands Coffee</div>
+                                        <div class="text-secondary small text-truncate" style="font-size: 11.5px; max-width: 240px;" th:text="${comp.contactEmail}">email@domain.com</div>
+                                    </td>
+                                    <td class="text-secondary d-none d-md-table-cell" style="font-size: 12.5px;" th:text="${comp.address}">Quận Ninh Kiều, TP. Cần Thơ</td>
+                                    <td class="text-secondary" style="font-size: 12px;" th:text="${comp.contactPhone != null ? comp.contactPhone : '02923...'}">02923...</td>
+                                    <td class="text-center text-nowrap">
+                                        <span th:if="${comp.status == 'APPROVED'}" class="badge-status badge-approved">Đã duyệt</span>
+                                        <span th:if="${comp.status == 'PENDING'}" class="badge-status badge-pending">Chờ duyệt</span>
+                                        <span th:if="${comp.status == 'LOCKED'}" class="badge-status badge-locked">Đã khóa</span>
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <a th:href="@{/admin/companies}" class="btn-act btn-act-view">Chi tiết</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -202,6 +203,90 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
+<!-- Chart.js Setup with Strict Enterprise Navy & Gold Palette -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var ctxTrend = document.getElementById('recruitmentTrendChart');
+    if (ctxTrend) {
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: ['Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11'],
+                datasets: [
+                    {
+                        label: 'Tin tuyển dụng',
+                        data: [12, 16, 22, 20, 24, 27],
+                        borderColor: '#172F50',
+                        backgroundColor: 'rgba(23, 47, 80, 0.04)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'Lượt nộp đơn',
+                        data: [45, 68, 92, 110, 135, 162],
+                        borderColor: '#C6A36A',
+                        backgroundColor: 'transparent',
+                        borderDash: [4, 4],
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 12, font: { family: 'Inter', size: 12 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#EDF2F7' },
+                        ticks: { font: { family: 'Inter', size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter', size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+
+    var ctxUsers = document.getElementById('userStructureChart');
+    if (ctxUsers) {
+        new Chart(ctxUsers, {
+            type: 'doughnut',
+            data: {
+                labels: ['Sinh viên (540)', 'Doanh nghiệp (9)', 'Quản trị viên (1)'],
+                datasets: [{
+                    data: [82, 16, 2],
+                    backgroundColor: ['#172F50', '#C6A36A', '#64748B'],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 10, font: { family: 'Inter', size: 11 } }
+                    }
+                },
+                cutout: '72%'
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>

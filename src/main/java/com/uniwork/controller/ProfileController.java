@@ -41,6 +41,9 @@ public class ProfileController {
         if (sessionUser == null || sessionUser.getId() == null) {
             return "redirect:/login";
         }
+        if (sessionUser.getRole() == Role.SUPER_ADMIN) {
+            return "redirect:/admin/profile";
+        }
         // Lấy dữ liệu mới nhất từ csdl ra để hiển thị (đảm bảo null-safety cho @NonNull Long id)
         Long userId = Objects.requireNonNull(sessionUser.getId());
         User currentUser = userRepository.findById(userId).orElse(sessionUser);

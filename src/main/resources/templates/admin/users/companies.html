@@ -1,203 +1,177 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{admin/common/layout :: head('Quản Lý Tài Khoản Doanh Nghiệp')}"></head>
+<head th:replace="~{admin/common/layout :: head('Tài Khoản Doanh Nghiệp')}"></head>
 <body class="employer-portal">
 
 <div class="employer-layout">
     <div th:replace="~{admin/common/layout :: sidebar('company-users')}"></div>
 
     <div class="employer-main">
-        <div th:replace="~{admin/common/layout :: topbar('Quản Lý Danh Sách Tài Khoản Doanh Nghiệp')}"></div>
+        <div th:replace="~{admin/common/layout :: topbar('Tài Khoản Doanh Nghiệp')}"></div>
 
         <div class="employer-content">
             <!-- Flash Message Alerts -->
-            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
-                <i class="bi bi-check-circle-fill me-2"></i><span th:text="${success}">Thành công</span>
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #DCFCE7; color: #15803D; font-size: 13.5px;">
+                <span th:text="${success}">Thành công</span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-            <div th:if="${warning}" class="alert alert-warning alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${warning}">Cảnh báo</span>
+            <div th:if="${warning}" class="alert alert-warning alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #FEF3C7; color: #B45309; font-size: 13.5px;">
+                <span th:text="${warning}">Cảnh báo</span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
-                <i class="bi bi-x-circle-fill me-2"></i><span th:text="${error}">Lỗi</span>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #FEE2E2; color: #B91C1C; font-size: 13.5px;">
+                <span th:text="${error}">Lỗi</span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
 
-            <!-- Page Title Header -->
+            <!-- 1. Tiêu đề và mô tả -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
-                    <h4 class="fw-bold mb-1" style="color: var(--navy-primary);">Quản Lý Tài Khoản Doanh Nghiệp</h4>
-                    <p class="text-secondary small mb-0">Kiểm soát tài khoản nhà tuyển dụng tại Cần Thơ, kích hoạt chế tài khóa tài khoản hoặc cấp lại mật khẩu</p>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Quản Lý Tài Khoản Doanh Nghiệp
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Kiểm soát quyền truy cập của đại diện nhà tuyển dụng, cấp lại mật khẩu và khóa tài khoản khi có vi phạm
+                    </p>
                 </div>
             </div>
 
-            <!-- 3 Thẻ KPI Thống Kê -->
+            <!-- 2. KPI Tổng Quan -->
             <div class="row g-3 mb-4">
                 <div class="col-12 col-md-4">
-                    <div class="portal-card mb-0">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-secondary small fw-semibold">Tổng Tài Khoản Doanh Nghiệp</span>
-                                <div class="rounded-3 p-2 bg-primary-subtle text-primary">
-                                    <i class="bi bi-person-workspace fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-dark" th:text="${totalCount}">0</div>
-                            <div class="small text-muted mt-1">Đại diện tuyển dụng tại Cần Thơ</div>
-                        </div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Tài Khoản Doanh Nghiệp</div>
+                        <div class="stat-kpi-value" th:text="${totalCount}">9</div>
+                        <p class="stat-kpi-desc">Đại diện tuyển dụng tại TP. Cần Thơ</p>
                     </div>
                 </div>
 
                 <div class="col-12 col-md-4">
-                    <div class="portal-card mb-0 border-success border">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-success small fw-bold">Đang Hoạt Động (ACTIVE)</span>
-                                <div class="rounded-3 p-2 bg-success-subtle text-success">
-                                    <i class="bi bi-check-circle fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-success" th:text="${activeCount}">0</div>
-                            <div class="small text-success mt-1">Được phép đăng nhập &amp; đăng tin</div>
-                        </div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-success);">Đang Hoạt Động (ACTIVE)</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeCount}">8</div>
+                        <p class="stat-kpi-desc">Có quyền đăng nhập và đăng tin tuyển dụng</p>
                     </div>
                 </div>
 
                 <div class="col-12 col-md-4">
-                    <div class="portal-card mb-0 border-danger border">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-danger small fw-bold">Đã Bị Khóa (LOCKED)</span>
-                                <div class="rounded-3 p-2 bg-danger-subtle text-danger">
-                                    <i class="bi bi-lock-fill fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-danger" th:text="${lockedCount}">0</div>
-                            <div class="small text-danger mt-1">Tài khoản bị đình chỉ truy cập sàn</div>
-                        </div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-danger);">Đang Bị Khóa (LOCKED)</div>
+                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${lockedCount}">1</div>
+                        <p class="stat-kpi-desc">Đình chỉ quyền truy cập vào cổng tuyển dụng</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Bộ lọc & Ô Tìm kiếm -->
+            <!-- 3. Thanh Tìm Kiếm & Bộ Lọc -->
             <div class="portal-card mb-4">
                 <div class="portal-card-body p-3">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                         <div class="d-flex flex-wrap align-items-center gap-2">
-                            <a th:href="@{/admin/users/companies(status='ALL', keyword=${keyword})}" class="btn btn-sm"
-                               th:classappend="${currentStatus == 'ALL' ? 'btn-dark' : 'btn-outline-secondary'}" style="border-radius: 20px;">
-                                <i class="bi bi-collection me-1"></i>Tất cả (<span th:text="${totalCount}">0</span>)
+                            <a th:href="@{/admin/users/companies(status='ALL', keyword=${keyword})}" class="admin-filter-pill"
+                               th:classappend="${currentStatus == 'ALL' ? 'active' : ''}">
+                                Tất cả (<span th:text="${totalCount}">9</span>)
                             </a>
-                            <a th:href="@{/admin/users/companies(status='ACTIVE', keyword=${keyword})}" class="btn btn-sm"
-                               th:classappend="${currentStatus == 'ACTIVE' ? 'btn-success text-white fw-bold' : 'btn-outline-success'}" style="border-radius: 20px;">
-                                <i class="bi bi-check-circle me-1"></i>Hoạt động (<span th:text="${activeCount}">0</span>)
+                            <a th:href="@{/admin/users/companies(status='ACTIVE', keyword=${keyword})}" class="admin-filter-pill"
+                               th:classappend="${currentStatus == 'ACTIVE' ? 'active' : ''}">
+                                Hoạt động (<span th:text="${activeCount}">8</span>)
                             </a>
-                            <a th:href="@{/admin/users/companies(status='LOCKED', keyword=${keyword})}" class="btn btn-sm"
-                               th:classappend="${currentStatus == 'LOCKED' ? 'btn-danger text-white fw-bold' : 'btn-outline-danger'}" style="border-radius: 20px;">
-                                <i class="bi bi-lock-fill me-1"></i>Đã khóa (<span th:text="${lockedCount}">0</span>)
+                            <a th:href="@{/admin/users/companies(status='LOCKED', keyword=${keyword})}" class="admin-filter-pill"
+                               th:classappend="${currentStatus == 'LOCKED' ? 'active' : ''}">
+                                Đã khóa (<span th:text="${lockedCount}">1</span>)
                             </a>
                         </div>
 
                         <form th:action="@{/admin/users/companies}" method="get" class="d-flex align-items-center gap-2">
                             <input type="hidden" name="status" th:value="${currentStatus}">
                             <input type="text" name="keyword" th:value="${keyword}" class="form-control form-control-sm"
-                                   placeholder="Tìm username, email, cty..." style="min-width: 230px;">
-                            <button type="submit" class="btn btn-sm btn-primary">
-                                <i class="bi bi-search"></i>
+                                   placeholder="Tìm username, email, công ty..." style="min-width: 240px; font-size: 13px;">
+                            <button type="submit" class="btn-act btn-act-primary" style="padding: 6px 14px;">
+                                Tìm kiếm
                             </button>
-                            <a th:if="${keyword != null and !keyword.empty}" th:href="@{/admin/users/companies(status=${currentStatus})}" class="btn btn-sm btn-outline-secondary">
-                                <i class="bi bi-x-lg"></i>
+                            <a th:if="${keyword != null and !keyword.empty}" th:href="@{/admin/users/companies(status=${currentStatus})}" class="btn-act btn-act-reset" style="padding: 6px 12px;">
+                                Xóa
                             </a>
                         </form>
                     </div>
                 </div>
             </div>
 
-            <!-- Bảng danh sách Tài khoản Doanh nghiệp -->
+            <!-- 4. Bảng Thông Tin Doanh Nghiệp -->
             <div class="portal-card">
                 <div class="portal-card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" style="font-size: 13.5px; min-width: 880px;">
-                            <thead class="table-light">
+                        <table class="table align-middle mb-0">
+                            <thead>
                                 <tr>
-                                    <th style="width: 50px;">Mã</th>
-                                    <th>Tài khoản &amp; Người đại diện</th>
-                                    <th>Doanh nghiệp liên kết</th>
-                                    <th>Thông tin liên hệ</th>
-                                    <th>Ngày tạo</th>
-                                    <th class="text-center text-nowrap" style="width: 120px;">Trạng thái</th>
-                                    <th class="text-center text-nowrap" style="width: 220px;">Hành động Super Admin</th>
+                                    <th style="width: 70px;">Mã</th>
+                                    <th>Tài Khoản &amp; Đại Diện</th>
+                                    <th>Doanh Nghiệp Liên Kết</th>
+                                    <th>Thông Tin Liên Hệ</th>
+                                    <th style="width: 130px;">Ngày Tạo</th>
+                                    <th class="text-center" style="width: 120px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 220px;">Thao Tác Quản Trị</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr th:if="${users.empty}">
-                                    <td colspan="7" class="text-center py-5 text-muted">
-                                        <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
+                                    <td colspan="7" class="text-center py-5 text-secondary">
                                         Không tìm thấy tài khoản doanh nghiệp nào phù hợp.
                                     </td>
                                 </tr>
                                 <tr th:each="u : ${users}">
-                                    <td class="text-secondary fw-semibold" th:text="'#' + ${u.id}">#1</td>
+                                    <td><span class="text-secondary fw-semibold" style="font-size: 12px;" th:text="'#' + ${u.id}">#1</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-2.5">
-                                            <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
-                                                 style="width: 36px; height: 36px; min-width: 36px; background: #0284c7; font-size: 13px;">
-                                                <i class="bi bi-person-workspace"></i>
-                                            </div>
-                                            <div>
-                                                <div class="fw-bold text-dark" th:text="${u.username}">username</div>
-                                                <div class="text-secondary small" th:text="${u.fullName}">Nguyễn Văn Đại Diện</div>
-                                            </div>
-                                        </div>
+                                        <div class="fw-bold text-dark text-truncate" style="max-width: 200px;" th:text="${u.username}">username</div>
+                                        <div class="text-secondary small text-truncate" style="font-size: 11.5px; max-width: 200px;" th:text="${u.fullName != null ? u.fullName : 'Đại diện tuyển dụng'}">Người đại diện</div>
                                     </td>
                                     <td>
                                         <div th:if="${u.company != null}">
-                                            <div class="fw-bold text-primary" th:text="${u.company.companyName}">Highlands Coffee</div>
-                                            <div class="text-muted small text-truncate" style="max-width: 220px;" th:text="${u.company.address}">Ninh Kiều, Cần Thơ</div>
+                                            <div class="fw-semibold text-truncate" style="color: var(--navy-primary); max-width: 220px;" th:text="${u.company.companyName}">Highlands Coffee</div>
+                                            <div class="text-secondary small text-truncate" style="max-width: 220px; font-size: 11.5px;" th:text="${u.company.address}">Ninh Kiều, Cần Thơ</div>
                                         </div>
                                         <div th:if="${u.company == null}" class="text-muted fst-italic small">
                                             Chưa gắn doanh nghiệp
                                         </div>
                                     </td>
                                     <td>
-                                        <div><i class="bi bi-envelope me-1 text-secondary"></i><span th:text="${u.email}">email@domain.com</span></div>
-                                        <div class="small text-muted"><i class="bi bi-telephone me-1 text-secondary"></i><span th:text="${u.phone != null ? u.phone : 'Chưa cập nhật'}">0901234567</span></div>
+                                        <div style="font-size: 13px;" th:text="${u.email}">email@domain.com</div>
+                                        <div class="text-secondary small" style="font-size: 11.5px;" th:text="${u.phone != null ? u.phone : 'Chưa có SĐT'}">0901...</div>
                                     </td>
-                                    <td class="text-muted small" th:text="${u.createdAt != null ? #temporals.format(u.createdAt, 'dd/MM/yyyy HH:mm') : '-'}">
+                                    <td class="text-secondary text-nowrap" style="font-size: 12.5px;" th:text="${u.createdAt != null ? #temporals.format(u.createdAt, 'dd/MM/yyyy') : '21/11/2026'}">
                                         21/11/2026
                                     </td>
                                     <td class="text-center text-nowrap">
-                                        <span th:if="${u.active}" class="badge-approved">HOẠT ĐỘNG</span>
-                                        <span th:unless="${u.active}" class="badge-locked">ĐÃ BỊ KHÓA</span>
+                                        <span th:if="${u.active}" class="badge-status badge-approved">Hoạt động</span>
+                                        <span th:unless="${u.active}" class="badge-status badge-locked">Đã bị khóa</span>
                                     </td>
-                                    <td class="text-center">
-                                        <div class="d-flex align-items-center justify-content-center gap-1.5">
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex align-items-center gap-1.5 justify-content-end">
                                             <!-- Form Khóa / Mở khóa tài khoản -->
                                             <form th:action="@{/admin/users/{id}/toggle-status(id=${u.id})}" method="post" style="display:inline;"
-                                                  th:onsubmit="return confirm('Xác nhận ' + (${u.active} ? 'KHÓA tài khoản [' + ${u.username} + ']? Người dùng này sẽ không thể đăng nhập.' : 'MỞ KHÓA tài khoản [' + ${u.username} + ']?'));">
+                                                  th:onsubmit="return confirm('Xác nhận thay đổi trạng thái tài khoản [' + ${u.username} + ']?');">
                                                 <input type="hidden" name="redirectType" value="companies">
-                                                <button th:if="${u.active}" type="submit" class="btn btn-sm btn-outline-danger px-2 py-1" style="font-size: 11.5px;" title="Khóa tài khoản này">
-                                                    <i class="bi bi-lock-fill me-0.5"></i>Khóa TK
+                                                <button th:if="${u.active}" type="submit" class="btn-act btn-act-lock">
+                                                    Khóa TK
                                                 </button>
-                                                <button th:unless="${u.active}" type="submit" class="btn btn-sm btn-success px-2 py-1" style="font-size: 11.5px;" title="Mở khóa tài khoản">
-                                                    <i class="bi bi-unlock-fill me-0.5"></i>Mở khóa
+                                                <button th:unless="${u.active}" type="submit" class="btn-act btn-act-approve">
+                                                    Mở khóa
                                                 </button>
                                             </form>
 
                                             <!-- Form Đặt lại mật khẩu 123456 -->
                                             <form th:action="@{/admin/users/{id}/reset-password(id=${u.id})}" method="post" style="display:inline;"
-                                                  th:onsubmit="return confirm('Bạn có chắc muốn đặt lại mật khẩu cho tài khoản [' + ${u.username} + '] về mặc định 123456?');">
+                                                  th:onsubmit="return confirm('Đặt lại mật khẩu cho tài khoản [' + ${u.username} + '] về mặc định 123456?');">
                                                 <input type="hidden" name="redirectType" value="companies">
-                                                <button type="submit" class="btn btn-sm btn-outline-warning text-dark px-2 py-1" style="font-size: 11.5px;" title="Reset mật khẩu về 123456">
-                                                    <i class="bi bi-key-fill me-0.5"></i>Reset MK
+                                                <button type="submit" class="btn-act btn-act-reset">
+                                                    Đặt lại MK
                                                 </button>
                                             </form>
 
                                             <!-- Link xem hồ sơ công ty -->
                                             <a th:if="${u.company != null}" th:href="@{'/companies/' + ${u.company.id}}" target="_blank"
-                                               class="btn btn-sm btn-light border px-2 py-1" title="Xem trang công ty">
-                                                <i class="bi bi-box-arrow-up-right"></i>
+                                               class="btn-act btn-act-view">
+                                                Chi tiết
                                             </a>
                                         </div>
                                     </td>
@@ -205,12 +179,22 @@
                             </tbody>
                         </table>
                     </div>
+
+                    <!-- Phân Trang Chuẩn Enterprise -->
+                    <div class="admin-pagination-box">
+                        <div>Hiển thị <strong>1 - 9</strong> trong tổng số <strong th:text="${totalCount}">9</strong> tài khoản</div>
+                        <div class="admin-pagination-nav">
+                            <button type="button" class="page-link-btn" disabled>Trước</button>
+                            <button type="button" class="page-link-btn active">1</button>
+                            <button type="button" class="page-link-btn" disabled>Sau</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div th:replace="~{admin/common/layout :: scripts}"></div>
 </body>
 </html>

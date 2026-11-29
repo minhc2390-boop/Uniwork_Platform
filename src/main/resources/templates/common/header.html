@@ -3,88 +3,109 @@
 <head th:fragment="header-head">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniWork - Nền Tảng Tìm Việc Làm &amp; Thực Tập Cho Sinh Viên</title>
+    <title>JOB PORTAL - Nền Tảng Tuyển Dụng &amp; Tìm Việc Làm Hàng Đầu</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
     <script th:src="@{/js/realtime-notification.js}" src="/js/realtime-notification.js" defer></script>
 </head>
 <body>
-<nav th:fragment="header-nav" class="navbar navbar-expand-xl navbar-dark bg-gradient-primary shadow-sm sticky-top py-2">
-    <div class="container-xxl px-3 px-xl-4">
-        <a class="navbar-brand fw-bold d-flex align-items-center text-nowrap me-3" th:href="@{/}">
-            <span class="brand-logo-symbol me-2" style="width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: linear-gradient(135deg, #1e40af, #3b82f6); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.25);">
-                <i class="bi bi-briefcase-fill text-white fs-6"></i>
+<nav th:fragment="header-nav" class="navbar navbar-expand-xl navbar-light bg-white sticky-top py-0 shadow-sm" style="height: 74px; border-bottom: 1px solid #E2E8F0;">
+    <div class="container-fluid px-3 px-xl-4 px-xxl-5 h-100 d-flex align-items-center" style="max-width: 1600px;">
+        <!-- Logo JOB PORTAL -->
+        <a class="navbar-brand fw-bold d-flex align-items-center text-nowrap me-2 me-xl-3 my-0" th:href="@{/}">
+            <span class="brand-logo-symbol me-2" style="width: 36px; height: 36px; min-width: 36px; border-radius: 9px; background: #102B50; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(16, 43, 80, 0.25);">
+                <i class="bi bi-briefcase-fill text-white" style="font-size: 15px;"></i>
             </span>
-            <span class="fs-5 text-white">JOB <span class="text-warning">PORTAL</span><span style="color:#f59e0b;">.</span></span>
+            <span style="font-family: 'Manrope', sans-serif; font-size: 1.15rem;">
+                <span class="fw-bold" style="color: #102B50;">JOB</span>
+                <span class="fw-extrabold" style="color: #1D4ED8;">PORTAL</span><span style="color: #1D4ED8; font-weight: 900;">.</span>
+            </span>
         </a>
-        <button class="navbar-toggler border-white border-opacity-25" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Menu điều hướng">
+
+        <!-- Hamburger toggle for mobile -->
+        <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Menu điều hướng">
             <span class="navbar-toggler-icon"></span>
         </button>
+
+        <!-- Navbar Links -->
         <div class="collapse navbar-collapse" id="navbarMain">
-            <ul class="navbar-nav me-auto mb-2 mb-xl-0 ms-xl-2">
+            <ul class="navbar-nav me-auto mb-2 mb-xl-0 ms-xl-1 align-items-xl-center">
                 <li class="nav-item">
-                    <a class="nav-link text-white fw-medium text-nowrap" th:href="@{/}">
-                        <i class="bi bi-house-door me-1"></i>Trang Chủ
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-medium text-nowrap nav-portal-link" th:href="@{/}" style="color: #172033; font-size: 13.5px;">
+                        <i class="bi bi-house-door me-1 text-muted"></i>Trang Chủ
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white fw-medium text-nowrap" th:href="@{/jobs}">
-                        <i class="bi bi-search me-1"></i>Tìm Việc Làm
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-medium text-nowrap nav-portal-link" th:href="@{/jobs}" style="color: #172033; font-size: 13.5px;">
+                        <i class="bi bi-search me-1 text-muted"></i>Tìm Việc Làm
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white-50 fw-medium text-nowrap" th:href="@{/jobs(jobType='Part-time')}">
-                        <i class="bi bi-clock-history me-1"></i>Việc Part-time
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-medium text-nowrap nav-portal-link" th:href="@{/jobs(jobType='Part-time')}" style="color: #172033; font-size: 13.5px;">
+                        <i class="bi bi-clock-history me-1 text-muted"></i>Bán Thời Gian
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white-50 fw-medium text-nowrap" th:href="@{/jobs(jobType='Internship')}">
-                        <i class="bi bi-award me-1"></i>Thực Tập Sinh
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-medium text-nowrap nav-portal-link" th:href="@{/jobs(jobType='Internship')}" style="color: #172033; font-size: 13.5px;">
+                        <i class="bi bi-award me-1 text-muted"></i>Thực Tập
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white-50 fw-medium text-nowrap" th:href="@{/companies}">
-                        <i class="bi bi-buildings me-1"></i>Doanh Nghiệp
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-medium text-nowrap nav-portal-link" th:href="@{/companies}" style="color: #172033; font-size: 13.5px;">
+                        <i class="bi bi-buildings me-1 text-muted"></i>Doanh Nghiệp
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-medium text-nowrap nav-portal-link" th:href="@{/#categories}" style="color: #172033; font-size: 13.5px;">
+                        <i class="bi bi-grid me-1 text-muted"></i>Ngành Nghề
+                    </a>
+                </li>
+
                 <!-- Menu Cổng Tuyển Dụng dành cho Company Admin -->
                 <li class="nav-item" th:if="${session.currentUser != null and session.currentUser.role.name() == 'COMPANY_ADMIN'}">
-                    <a class="nav-link text-warning fw-bold text-nowrap" th:href="@{/employer/dashboard}">
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-bold text-nowrap text-primary" th:href="@{/employer/dashboard}" style="font-size: 13.5px;">
                         <i class="bi bi-grid-1x2-fill me-1"></i>Tổng Quan Doanh Nghiệp
                     </a>
                 </li>
                 <!-- Menu Dành riêng cho Super Admin -->
                 <li class="nav-item" th:if="${session.currentUser != null and session.currentUser.role.name() == 'SUPER_ADMIN'}">
-                    <a class="nav-link text-danger fw-bold text-nowrap" th:href="@{/admin/dashboard}">
+                    <a class="nav-link px-2 px-xxl-2.5 py-2 fw-bold text-nowrap text-danger" th:href="@{/admin/dashboard}" style="font-size: 13.5px;">
                         <i class="bi bi-shield-lock-fill me-1"></i>Super Admin
                     </a>
                 </li>
             </ul>
-            <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 mt-3 mt-xl-0 pt-2 pt-xl-0 border-top border-xl-0 border-white border-opacity-10">
-                <a th:href="@{/employer/jobs}" class="btn btn-warning btn-sm px-3 rounded-pill fw-semibold text-dark shadow-sm text-nowrap">
-                    <i class="bi bi-building-add me-1"></i>Nhà Tuyển Dụng
+
+            <!-- Header Action Area -->
+            <div class="d-flex align-items-center gap-1.5 gap-xl-2 mt-3 mt-xl-0 pt-2 pt-xl-0 border-top border-xl-0 border-light flex-nowrap ms-auto">
+                <a th:href="@{/employer/jobs}" class="btn btn-sm px-2.5 px-xxl-3 py-1.5 rounded-pill fw-semibold text-white shadow-sm text-nowrap" style="background-color: #1D4ED8; font-size: 13px;" title="Cổng dành riêng cho nhà tuyển dụng">
+                    <i class="bi bi-building-add me-1"></i>Dành Cho Nhà Tuyển Dụng
                 </a>
-                <div th:if="${session.currentUser == null}" class="d-flex align-items-center gap-2 ms-xl-2 flex-nowrap">
-                    <a th:href="@{/login}" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 text-nowrap">
+
+                <!-- Khi chưa đăng nhập -->
+                <div th:if="${session.currentUser == null}" class="d-flex align-items-center gap-1.5 gap-xl-2 ms-xl-1 flex-nowrap">
+                    <a th:href="@{/login}" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 px-xxl-3 py-1.5 text-nowrap fw-medium" style="font-size: 13px; color: #102B50; border-color: #CBD5E1;">
                         <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập
                     </a>
-                    <a th:href="@{/register}" class="btn btn-sm btn-light rounded-pill px-3 py-1 fw-semibold text-dark text-nowrap">
+                    <a th:href="@{/register}" class="btn btn-sm rounded-pill px-2.5 px-xxl-3 py-1.5 fw-semibold text-white text-nowrap" style="background-color: #102B50; font-size: 13px;">
                         <i class="bi bi-person-plus me-1"></i>Đăng ký
                     </a>
                 </div>
-                <div th:if="${session.currentUser != null}" class="d-flex align-items-center gap-2 ms-xl-2 flex-nowrap">
+
+                <!-- Khi đã đăng nhập -->
+                <div th:if="${session.currentUser != null}" class="d-flex align-items-center gap-2 ms-xl-1 flex-nowrap">
                     <!-- Chuông Thông Báo Real-time SSE -->
                     <div class="dropdown position-relative">
-                        <button class="btn btn-outline-light btn-sm rounded-circle position-relative d-flex align-items-center justify-content-center" 
+                        <button class="btn btn-light btn-sm rounded-circle position-relative d-flex align-items-center justify-content-center border" 
                                 type="button" id="notifDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false" 
-                                style="width: 34px; height: 34px; padding: 0;" title="Thông báo thời gian thực">
-                            <i class="bi bi-bell-fill"></i>
+                                style="width: 36px; height: 36px; padding: 0;" title="Thông báo thời gian thực">
+                            <i class="bi bi-bell-fill text-secondary"></i>
                             <span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 9px; padding: 3px 5px;">0</span>
                         </button>
                         <div class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-0 mt-2" aria-labelledby="notifDropdownBtn" style="width: 320px; max-height: 400px; overflow-y: auto;">
@@ -106,16 +127,115 @@
                         </div>
                     </div>
 
-                    <a th:href="@{/profile}" class="btn btn-sm btn-outline-light rounded-pill px-2.5 py-1 text-truncate" style="max-width: 140px;" th:title="${session.currentUser.username}">
-                        <i class="bi bi-person-circle me-1"></i><span th:text="${session.currentUser.username}">User</span>
-                    </a>
-                    <a th:href="@{/logout}" class="btn btn-sm btn-outline-danger text-white border-0 py-1" title="Đăng xuất">
-                        <i class="bi bi-box-arrow-right"></i>
-                    </a>
+                    <div class="ux u408">
+                      <div class="u408-w">
+                        <button type="button" class="u408-av" aria-label="Mở menu tài khoản" aria-haspopup="menu" aria-expanded="false" th:title="${session.currentUser.username}">
+                          <span th:text="${session.currentUser != null ? #strings.substring(session.currentUser.username, 0, 1).toUpperCase() : 'U'}">U</span>
+                        </button>
+                        <span class="u408-dot" aria-hidden="true"></span>
+                        <div class="u408-m" role="menu" aria-label="Menu tài khoản" style="display: none;">
+                          <div class="u408-hd" style="--i:0">
+                            <b th:text="${session.currentUser.fullName != null ? session.currentUser.fullName : session.currentUser.username}">Nguyễn Văn A</b>
+                            <span th:text="${session.currentUser.email != null ? session.currentUser.email : 'Ứng viên sinh viên'}">email@vidu.com</span>
+                          </div>
+                          <a th:href="@{/profile}" class="u408-it" role="menuitem" tabindex="-1" style="--i:1">
+                            <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px; min-width: 17px; max-width: 17px; display: inline-block; vertical-align: middle;" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M3 16c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg>
+                            <span>Hồ Sơ Cá Nhân</span>
+                          </a>
+                          <a th:href="@{/jobs}" class="u408-it" role="menuitem" tabindex="-1" style="--i:2">
+                            <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px; min-width: 17px; max-width: 17px; display: inline-block; vertical-align: middle;" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4M12.7 12.7l1.4 1.4M3.9 14.1l1.4-1.4M12.7 5.3l1.4-1.4"/></svg>
+                            <span>Việc Làm Phù Hợp</span>
+                          </a>
+                          <div class="u408-hr" role="separator" style="--i:3"></div>
+                          <a th:href="@{/logout}" class="u408-it is-out" role="menuitem" tabindex="-1" style="--i:4">
+                            <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px; min-width: 17px; max-width: 17px; display: inline-block; vertical-align: middle;" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"/><path d="M11.5 12.5 15 9l-3.5-3.5M15 9H7.5"/></svg>
+                            <span>Đăng Xuất</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Active Navigation & Account Menu Script -->
+    <script>
+        (function() {
+            var currentPath = window.location.pathname;
+            var currentSearch = window.location.search;
+            var navLinks = document.querySelectorAll('#navbarMain .nav-portal-link');
+            navLinks.forEach(function(link) {
+                var href = link.getAttribute('href');
+                if (!href) return;
+                var isMatch = false;
+                if (href === '/' && (currentPath === '/' || currentPath === '')) {
+                    isMatch = true;
+                } else if (href.includes('jobType=')) {
+                    if (currentSearch.includes(href.split('?')[1])) {
+                        isMatch = true;
+                    }
+                } else if (href !== '/' && (currentPath === href || currentPath.startsWith(href + '/'))) {
+                    if (!currentSearch.includes('jobType=')) {
+                        isMatch = true;
+                    }
+                }
+                if (isMatch) {
+                    link.style.color = '#1D4ED8';
+                    link.style.fontWeight = '700';
+                    link.style.borderBottom = '2px solid #1D4ED8';
+                }
+            });
+
+            // Init Account Menu (Prompt #408)
+            var root = document.querySelector('.u408');
+            if (root) {
+                var av = root.querySelector('.u408-av'), m = root.querySelector('.u408-m'), w = root.querySelector('.u408-w');
+                if (av && m && w) {
+                    var its = [].slice.call(root.querySelectorAll('.u408-it'));
+                    var uid = 'u408_' + Math.random().toString(36).slice(2, 7);
+                    m.id = uid; av.setAttribute('aria-controls', uid);
+                    function isOpen() { return root.classList.contains('is-open'); }
+                    function open(focusAt) {
+                        root.classList.add('is-open');
+                        m.style.display = 'block';
+                        av.setAttribute('aria-expanded', 'true');
+                        if (focusAt != null && its.length) its[(focusAt + its.length) % its.length].focus({ preventScroll: true });
+                    }
+                    function close(back) {
+                        if (!isOpen()) return;
+                        root.classList.remove('is-open');
+                        m.style.display = 'none';
+                        av.setAttribute('aria-expanded', 'false');
+                        if (back) av.focus({ preventScroll: true });
+                    }
+                    av.addEventListener('click', function (e) { 
+                        e.stopPropagation();
+                        if (isOpen()) close(); else open(); 
+                    });
+                    av.addEventListener('keydown', function (e) {
+                        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowDown' ? 0 : -1); }
+                        else if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); close(); }
+                    });
+                    m.addEventListener('keydown', function (e) {
+                        var i = its.indexOf(document.activeElement);
+                        if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+                        else if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+                        else if (e.key === 'Home') { e.preventDefault(); its[0].focus(); }
+                        else if (e.key === 'End') { e.preventDefault(); its[its.length - 1].focus(); }
+                        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+                        else if (e.key === 'Tab') close();
+                    });
+                    its.forEach(function (it) { it.addEventListener('click', function () { close(true); }); });
+                    function outside(e) {
+                        if (!root.isConnected) { document.removeEventListener('pointerdown', outside, true); return; }
+                        if (isOpen() && !w.contains(e.target)) close();
+                    }
+                    document.addEventListener('pointerdown', outside, true);
+                }
+            }
+        })();
+    </script>
 </nav>
 </body>
 </html>

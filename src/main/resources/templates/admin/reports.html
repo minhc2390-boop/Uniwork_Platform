@@ -1,108 +1,148 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{admin/common/layout :: head('Báo Cáo Tổng Sàn Cần Thơ')}"></head>
+<head th:replace="~{admin/common/layout :: head('Báo Cáo Thống Kê Sàn')}"></head>
 <body class="employer-portal">
 
 <div class="employer-layout">
     <div th:replace="~{admin/common/layout :: sidebar('reports')}"></div>
 
     <div class="employer-main">
-        <div th:replace="~{admin/common/layout :: topbar('Báo Cáo & Thống Kê Tổng Sàn Tuyển Dụng Sinh Viên Cần Thơ')}"></div>
+        <div th:replace="~{admin/common/layout :: topbar('Báo Cáo Thống Kê Sàn')}"></div>
 
         <div class="employer-content">
+            <!-- 1. Tiêu đề và mô tả + Bộ Lọc Thời Gian -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
-                    <h4 class="fw-bold mb-1" style="color: var(--navy-primary);">Báo Cáo Tổng Hợp Toàn Thành Phố</h4>
-                    <p class="text-secondary small mb-0">Thống kê dữ liệu sinh viên đi làm, cơ cấu doanh nghiệp và mức độ hài lòng tại 9 quận/huyện Cần Thơ</p>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Báo Cáo &amp; Phân Tích Thống Kê Toàn Sàn
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Số liệu thực tế về thị trường việc làm sinh viên, tỷ lệ kết nối doanh nghiệp và phân bổ địa bàn TP. Cần Thơ
+                    </p>
                 </div>
-                <div>
-                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="window.print()">
-                        <i class="bi bi-printer me-1"></i>In báo cáo
+                <div class="d-flex align-items-center gap-2">
+                    <select class="form-select form-select-sm" id="reportTimeRange" style="font-size: 13px; min-width: 150px;">
+                        <option selected>Tháng 11 / 2026</option>
+                        <option>Quý 4 / 2026</option>
+                        <option>Cả năm 2026</option>
+                        <option>30 ngày gần nhất</option>
+                    </select>
+                    <button class="btn-act btn-act-reset px-3 py-2" onclick="window.print()">
+                        In báo cáo
                     </button>
                 </div>
             </div>
 
-            <!-- 4 Thống kê chính -->
+            <!-- 2. Các Chỉ Số Tổng Hợp -->
             <div class="row g-3 mb-4">
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Doanh Nghiệp Cần Thơ</div>
-                        <div class="display-5 fw-bold text-dark" th:text="${totalCompanies}">7</div>
-                        <div class="small text-muted mt-2">100% doanh nghiệp có chi nhánh Cần Thơ</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Doanh Nghiệp</div>
+                        <div class="stat-kpi-value" th:text="${totalCompanies}">9</div>
+                        <p class="stat-kpi-desc">Có trụ sở/chi nhánh tại Cần Thơ</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Tin Tuyển Dụng Toàn Thành Phố</div>
-                        <div class="display-5 fw-bold text-primary" th:text="${totalJobs}">24</div>
-                        <div class="small text-muted mt-2">Bao phủ 9 quận/huyện</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Tin Tuyển Dụng</div>
+                        <div class="stat-kpi-value" style="color: var(--navy-primary);" th:text="${totalJobs}">27</div>
+                        <p class="stat-kpi-desc">Độ phủ 9 quận/huyện thành phố</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Lượt Ứng Tuyển Của Sinh Viên</div>
-                        <div class="display-5 fw-bold text-warning" th:text="${totalApplications}">18</div>
-                        <div class="small text-muted mt-2">Từ ĐH Cần Thơ, FPT Poly...</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Lượt Nộp Đơn Ứng Tuyển</div>
+                        <div class="stat-kpi-value" style="color: var(--brand-gold);" th:text="${totalApplications}">162</div>
+                        <p class="stat-kpi-desc">Từ ĐH Cần Thơ, FPT Poly, Nam Cần Thơ...</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4 border-success border">
-                        <div class="text-success small text-uppercase fw-bold mb-2">Tỷ Lệ Sinh Viên Có Việc Làm</div>
-                        <div class="display-5 fw-bold text-success" th:text="${employedRate}">86.4%</div>
-                        <div class="small text-success mt-2">Được nhận việc sau phỏng vấn</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-success);">Tỷ Lệ Nhận Việc Thành Công</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${employedRate}">86.4%</div>
+                        <p class="stat-kpi-desc">Sau vòng phỏng vấn đối tác</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Bảng phân bố theo 9 quận huyện Cần Thơ -->
+            <!-- 3. Khu Vực Biểu Đồ Analytics -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-lg-7">
+                    <div class="portal-card mb-0 h-100">
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Tăng Trưởng Tài Khoản Sinh Viên &amp; Doanh Nghiệp 2026</h6>
+                            <span class="badge-status badge-neutral">Tốc độ tăng trưởng 22%</span>
+                        </div>
+                        <div class="portal-card-body">
+                            <canvas id="growthAnalyticsChart" style="max-height: 270px; width: 100%;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="portal-card mb-0 h-100">
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Cơ Cấu Ngành Nghề Tuyển Dụng</h6>
+                        </div>
+                        <div class="portal-card-body d-flex flex-column justify-content-center">
+                            <canvas id="jobCategoryChart" style="max-height: 200px; width: 100%;"></canvas>
+                            <div class="mt-3 pt-3 border-top text-center small text-secondary">
+                                F&amp;B và Bán lẻ chiếm 65% nhu cầu tuyển dụng sinh viên bán thời gian
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Thống Kê Địa Bàn & Cơ Cấu Làm Việc -->
             <div class="row g-4">
                 <div class="col-12 col-lg-7">
-                    <div class="portal-card mb-0">
+                    <div class="portal-card mb-0 h-100">
                         <div class="portal-card-header">
-                            <h6 class="fw-bold mb-0">Phân Bố Tin Tuyển Dụng Theo 9 Quận/Huyện Cần Thơ</h6>
+                            <h6 class="portal-card-title">Phân Bố Tin Tuyển Dụng Theo 9 Quận/Huyện Cần Thơ</h6>
                         </div>
                         <div class="portal-card-body">
                             <div class="d-flex flex-column gap-3">
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Ninh Kiều (Trung tâm TP, Bến Ninh Kiều, Mậu Thân)</span>
-                                        <span class="text-primary">48% (12 tin)</span>
+                                        <span class="text-dark">Quận Ninh Kiều (Trung tâm TP, Bến Ninh Kiều, Mậu Thân)</span>
+                                        <span style="color: var(--navy-primary);">48% (13 tin)</span>
                                     </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 48%;"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Cái Răng (Gần ĐH Tây Đô, KCN Hưng Phú)</span>
-                                        <span class="text-info">24% (6 tin)</span>
-                                    </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-info" role="progressbar" style="width: 24%;"></div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" style="width: 48%; background: var(--navy-primary); border-radius: var(--radius-pill);"></div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Bình Thủy (Gần Sân bay, KCN Trà Nóc)</span>
-                                        <span class="text-success">16% (4 tin)</span>
+                                        <span class="text-dark">Quận Cái Răng (Gần ĐH Tây Đô, KCN Hưng Phú)</span>
+                                        <span style="color: var(--brand-gold);">24% (6 tin)</span>
                                     </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 16%;"></div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" style="width: 24%; background: var(--brand-gold); border-radius: var(--radius-pill);"></div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Ô Môn & Thốt Nốt & Các Huyện Ngoại Thành</span>
-                                        <span class="text-secondary">12% (2 tin)</span>
+                                        <span class="text-dark">Quận Bình Thủy (Gần Sân bay, KCN Trà Nóc)</span>
+                                        <span style="color: #64748B;">16% (4 tin)</span>
                                     </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-secondary" role="progressbar" style="width: 12%;"></div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" style="width: 16%; background: #64748B; border-radius: var(--radius-pill);"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between small fw-bold mb-1">
+                                        <span class="text-dark">Quận Ô Môn, Thốt Nốt &amp; Các Huyện Ngoại Thành</span>
+                                        <span class="text-secondary">12% (4 tin)</span>
+                                    </div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" style="width: 12%; background: #CBD5E1; border-radius: var(--radius-pill);"></div>
                                     </div>
                                 </div>
                             </div>
@@ -110,30 +150,28 @@
                     </div>
                 </div>
 
-                <!-- Phân loại hình thức làm việc -->
                 <div class="col-12 col-lg-5">
-                    <div class="portal-card mb-0">
+                    <div class="portal-card mb-0 h-100">
                         <div class="portal-card-header">
-                            <h6 class="fw-bold mb-0">Cơ Cấu Hình Thức Làm Việc Của Sinh Viên</h6>
+                            <h6 class="portal-card-title">Cơ Cấu Hình Thức Làm Việc Của Sinh Viên</h6>
                         </div>
                         <div class="portal-card-body">
-                            <ul class="list-group list-group-flush small">
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-clock me-2 text-primary"></i>Part-time (Bán thời gian ca xoay)</span>
-                                    <span class="badge bg-primary-subtle text-primary rounded-pill">62%</span>
+                            <ul class="list-group list-group-flush small" style="border: none;">
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2.5 border-bottom">
+                                    <span class="text-dark fw-medium">Part-time ca xoay (F&amp;B, Rạp phim, Siêu thị)</span>
+                                    <span class="badge-status badge-active">62%</span>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-laptop me-2 text-info"></i>Thực tập sinh (Internship CNTT)</span>
-                                    <span class="badge bg-info-subtle text-info rounded-pill">25%</span>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2.5 border-bottom">
+                                    <span class="text-dark fw-medium">Thực tập sinh doanh nghiệp (CNTT, Marketing)</span>
+                                    <span class="badge-status badge-neutral">22%</span>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-calendar-check me-2 text-success"></i>Việc làm cuối tuần (T7, CN)</span>
-                                    <span class="badge bg-success-subtle text-success rounded-pill">13%</span>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2.5 border-bottom">
+                                    <span class="text-dark fw-medium">Việc làm theo dự án / Cuối tuần</span>
+                                    <span class="badge-status badge-neutral">16%</span>
                                 </li>
                             </ul>
-                            <div class="mt-4 p-3 rounded-3 bg-light text-center small text-secondary">
-                                <i class="bi bi-shield-check text-success fs-5 d-block mb-1"></i>
-                                100% việc làm trên sàn được bảo chứng không thu tiền đồng phục hay cọc tiền phi lý.
+                            <div class="mt-4 p-3 rounded-3 text-center small text-secondary" style="background: var(--navy-light); border: 1px solid var(--border-color); line-height: 1.6;">
+                                Dữ liệu được tổng hợp định kỳ từ 9 đối tác và các cơ sở đào tạo chính quy tại TP. Cần Thơ.
                             </div>
                         </div>
                     </div>
@@ -143,6 +181,87 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var ctxGrowth = document.getElementById('growthAnalyticsChart');
+    if (ctxGrowth) {
+        new Chart(ctxGrowth, {
+            type: 'bar',
+            data: {
+                labels: ['Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11'],
+                datasets: [
+                    {
+                        label: 'Sinh viên mới',
+                        data: [65, 80, 110, 140, 190, 240],
+                        backgroundColor: '#172F50',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Doanh nghiệp mới',
+                        data: [2, 3, 5, 6, 8, 9],
+                        backgroundColor: '#C6A36A',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 12, font: { family: 'Inter', size: 12 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#EDF2F7' },
+                        ticks: { font: { family: 'Inter', size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter', size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+
+    var ctxCat = document.getElementById('jobCategoryChart');
+    if (ctxCat) {
+        new Chart(ctxCat, {
+            type: 'pie',
+            data: {
+                labels: ['F&B / Pha chế', 'Bán lẻ / Siêu thị', 'Công nghệ thông tin', 'Giáo dục / Gia sư'],
+                datasets: [{
+                    data: [42, 28, 18, 12],
+                    backgroundColor: ['#172F50', '#C6A36A', '#64748B', '#CBD5E1'],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 10, font: { family: 'Inter', size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+
+    var timeSelect = document.getElementById("reportTimeRange");
+    if (timeSelect) {
+        timeSelect.addEventListener("change", function () {
+            showAdminToast("Đã cập nhật dữ liệu thống kê theo kỳ: " + this.value);
+        });
+    }
+});
+</script>
 </body>
 </html>

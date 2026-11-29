@@ -7,6 +7,7 @@ import com.uniwork.entity.User;
 import com.uniwork.repository.EmployerRepository;
 import com.uniwork.repository.JobApplicationRepository;
 import com.uniwork.repository.JobPostingRepository;
+import com.uniwork.repository.UserRepository;
 import com.uniwork.service.EmployerService;
 import com.uniwork.service.JobPostingService;
 import com.uniwork.service.UserService;
@@ -37,6 +38,7 @@ public class AdminController {
     private final JobPostingRepository jobPostingRepository;
     private final JobApplicationRepository jobApplicationRepository;
     private final UserService userService;
+    private final UserRepository userRepository;
 
     private User getAuthenticatedSuperAdmin(HttpSession session) {
         if (session == null) return null;
@@ -191,6 +193,22 @@ public class AdminController {
     }
 
     /**
+     * Kiểm duyệt & Giám sát bài đăng vi phạm
+     */
+    @GetMapping("/jobs/moderation")
+    public String jobModeration(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        List<JobPosting> allJobs = jobPostingRepository.findAll();
+        model.addAttribute("superAdmin", superAdmin);
+        model.addAttribute("jobs", allJobs);
+        model.addAttribute("totalJobs", allJobs.size());
+
+        return "admin/jobs/moderation";
+    }
+
+    /**
      * Báo cáo tổng sàn Cần Thơ (Thống kê toàn diện)
      */
     @GetMapping("/reports")
@@ -320,5 +338,131 @@ public class AdminController {
         }
 
         return "redirect:/admin/users/" + redirectType;
+    }
+
+    /**
+     * Quản lý danh sách tài khoản quản trị (SUPER_ADMIN)
+     */
+    @GetMapping("/users/admins")
+    public String listAdminUsers(@RequestParam(value = "status", defaultValue = "ALL") String status,
+                                 @RequestParam(value = "keyword", required = false) String keyword,
+                                 HttpSession session,
+                                 Model model,
+                                 RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        List<User> adminUsers = userService.searchUsers(Role.SUPER_ADMIN, status, keyword);
+        long totalCount = userService.countUsersByRole(Role.SUPER_ADMIN);
+        long activeCount = userService.countUsersByRoleAndStatus(Role.SUPER_ADMIN, true);
+        long lockedCount = userService.countUsersByRoleAndStatus(Role.SUPER_ADMIN, false);
+
+        model.addAttribute("superAdmin", superAdmin);
+        model.addAttribute("users", adminUsers);
+        model.addAttribute("currentStatus", status.toUpperCase());
+        model.addAttribute("keyword", keyword != null ? keyword.trim() : "");
+        model.addAttribute("totalCount", totalCount);
+        model.addAttribute("activeCount", activeCount);
+        model.addAttribute("lockedCount", lockedCount);
+
+        return "admin/users/admins";
+    }
+
+    /**
+     * Cấu hình hệ thống
+     */
+    @GetMapping("/settings")
+    public String settings(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        model.addAttribute("superAdmin", superAdmin);
+        return "admin/settings";
+    }
+
+    /**
+     * Hồ sơ cá nhân Super Admin
+     */
+    @GetMapping("/profile")
+    public String adminProfile(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) {
+            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Super Admin để truy cập!");
+            return "redirect:/login";
+        }
+
+        User freshUser = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+        model.addAttribute("superAdmin", freshUser);
+        model.addAttribute("user", freshUser);
+        return "admin/profile";
+    }
+
+    /**
+     * Cập nhật thông tin cá nhân Super Admin
+     */
+    @PostMapping("/profile/update")
+    public String updateAdminProfile(@RequestParam("fullName") String fullName,
+                                     @RequestParam(value = "email", required = false) String email,
+                                     @RequestParam(value = "phone", required = false) String phone,
+                                     HttpSession session,
+                                     RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            User user = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+            user.setFullName(fullName);
+            if (email != null && !email.isBlank()) {
+                user.setEmail(email.trim());
+            }
+            if (phone != null && !phone.isBlank()) {
+                user.setPhone(phone.trim());
+            }
+            userRepository.save(user);
+            session.setAttribute("currentUser", user);
+            redirectAttributes.addFlashAttribute("success", "Cập nhật thông tin cá nhân Super Admin thành công!");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi cập nhật: " + ex.getMessage());
+        }
+
+        return "redirect:/admin/profile";
+    }
+
+    /**
+     * Đổi mật khẩu Super Admin
+     */
+    @PostMapping("/profile/change-password")
+    public String changeAdminPassword(@RequestParam("currentPassword") String currentPassword,
+                                      @RequestParam("newPassword") String newPassword,
+                                      @RequestParam("confirmPassword") String confirmPassword,
+                                      HttpSession session,
+                                      RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            User user = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+            if (!user.getPassword().equalsIgnoreCase(currentPassword)) {
+                redirectAttributes.addFlashAttribute("error", "Mật khẩu hiện tại không chính xác!");
+                return "redirect:/admin/profile";
+            }
+            if (!newPassword.equals(confirmPassword)) {
+                redirectAttributes.addFlashAttribute("error", "Mật khẩu mới và xác nhận mật khẩu không trùng khớp!");
+                return "redirect:/admin/profile";
+            }
+            if (newPassword.length() < 6) {
+                redirectAttributes.addFlashAttribute("error", "Mật khẩu mới phải dài từ 6 ký tự trở lên!");
+                return "redirect:/admin/profile";
+            }
+
+            user.setPassword(newPassword);
+            userRepository.save(user);
+            session.setAttribute("currentUser", user);
+            redirectAttributes.addFlashAttribute("success", "Đổi mật khẩu Super Admin thành công!");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi đổi mật khẩu: " + ex.getMessage());
+        }
+
+        return "redirect:/admin/profile";
     }
 }

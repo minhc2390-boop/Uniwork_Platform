@@ -3,176 +3,308 @@
 <head th:fragment="head(pageTitle)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${pageTitle} + ' - Super Admin | Job Portal Cần Thơ'">Super Admin - Job Portal</title>
+    <title th:text="${pageTitle} + ' - Quản Trị Hệ Thống | Job Portal'">Super Admin - Job Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" th:href="@{/css/employer.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <style>
-        .badge-pending, .badge-approved, .badge-locked {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            white-space: nowrap !important;
-            padding: 4px 10px;
-            border-radius: 9999px;
-            font-size: 11.5px;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-        .badge-pending {
-            background: #fffbeb;
-            color: #b45309;
-            border: 1px solid #fde68a;
-        }
-        .badge-approved {
-            background: #ecfdf5;
-            color: #047857;
-            border: 1px solid #a7f3d0;
-        }
-        .badge-locked {
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-        }
-    </style>
 </head>
 <body class="employer-portal">
 
+<!-- SIDEBAR CỐ ĐỊNH BÊN TRÁI (KHÔNG DÙNG ICON) -->
 <aside th:fragment="sidebar(activeMenu)" class="employer-sidebar" id="employerSidebar">
-    <div class="sidebar-brand">
-        <div class="brand-logo-symbol" style="background: #dc2626; color: #fff;">
-            <i class="bi bi-shield-lock-fill"></i>
+    <div class="sidebar-brand-box">
+        <div class="brand-title">
+            JOB PORTAL<span class="gold-accent">.</span>
         </div>
-        <div>
-            <div class="brand-title-text">JOB <span class="brand-title-accent text-danger">PORTAL</span></div>
-            <span class="badge mt-1" style="background: rgba(220, 38, 38, 0.08); color: #dc2626; font-size: 10.5px; font-weight: 700;">Super Admin</span>
-        </div>
+        <div class="brand-desc">Cổng Việc Làm Sinh Viên Doanh Nghiệp</div>
+        <span class="brand-badge">Quản Trị Hệ Thống</span>
     </div>
 
-    <div class="sidebar-nav">
-        <div class="nav-section-label">Điều Hành Sàn Tuyển Dụng</div>
-
-        <a th:href="@{/admin/dashboard}" class="employer-nav-link" th:classappend="${activeMenu == 'dashboard' ? 'active' : ''}">
-            <i class="bi bi-speedometer2"></i>
-            <span>Tổng quan sàn</span>
+    <div class="sidebar-nav-scroll">
+        <div class="nav-group-title">Tổng Quan</div>
+        <a th:href="@{/admin/dashboard}" class="nav-item-link" th:classappend="${activeMenu == 'dashboard' ? 'active' : ''}">
+            <span>Tổng quan hệ thống</span>
         </a>
 
-        <a th:href="@{/admin/companies}" class="employer-nav-link" th:classappend="${activeMenu == 'companies' ? 'active' : ''}">
-            <i class="bi bi-building-check"></i>
-            <span>Duyệt & Quản lý Công ty</span>
+        <div class="nav-group-title">Vận Hành Tuyển Dụng</div>
+        <a th:href="@{/admin/companies}" class="nav-item-link" th:classappend="${activeMenu == 'companies' ? 'active' : ''}">
+            <span>Quản lý công ty</span>
+            <span class="badge-status badge-neutral" style="font-size: 10px; padding: 2px 6px;">9</span>
+        </a>
+        <a th:href="@{/admin/jobs}" class="nav-item-link" th:classappend="${activeMenu == 'jobs' ? 'active' : ''}">
+            <span>Quản lý tin tuyển dụng</span>
+            <span class="badge-status badge-neutral" style="font-size: 10px; padding: 2px 6px;">27</span>
+        </a>
+        <a th:href="@{/admin/jobs/moderation}" class="nav-item-link" th:classappend="${activeMenu == 'job-moderation' ? 'active' : ''}">
+            <span>Giám sát tin tuyển dụng</span>
+            <span class="badge-status badge-warning" style="font-size: 10px; padding: 2px 6px;">1</span>
         </a>
 
-        <a th:href="@{/admin/jobs}" class="employer-nav-link" th:classappend="${activeMenu == 'jobs' ? 'active' : ''}">
-            <i class="bi bi-file-earmark-text"></i>
-            <span>Giám sát tin đăng TP.CT</span>
+        <div class="nav-group-title">Báo Cáo &amp; Tài Chính</div>
+        <a th:href="@{/admin/reports}" class="nav-item-link" th:classappend="${activeMenu == 'reports' ? 'active' : ''}">
+            <span>Báo cáo thống kê</span>
+        </a>
+        <a th:href="@{/admin/finance}" class="nav-item-link" th:classappend="${activeMenu == 'finance' ? 'active' : ''}">
+            <span>Doanh thu &amp; Hóa đơn</span>
+            <span class="badge-status badge-warning" style="font-size: 10px; padding: 2px 6px;">8</span>
+        </a>
+        <a th:href="@{/admin/finance#packagesSection}" class="nav-item-link" th:classappend="${activeMenu == 'packages' ? 'active' : ''}">
+            <span>Gói dịch vụ đăng bài</span>
         </a>
 
-        <a th:href="@{/admin/reports}" class="employer-nav-link" th:classappend="${activeMenu == 'reports' ? 'active' : ''}">
-            <i class="bi bi-bar-chart-line-fill"></i>
-            <span>Báo cáo thống kê sàn</span>
+        <div class="nav-group-title">Quản Lý Tài Khoản</div>
+        <a th:href="@{/admin/users/companies}" class="nav-item-link" th:classappend="${activeMenu == 'company-users' ? 'active' : ''}">
+            <span>Tài khoản doanh nghiệp</span>
+        </a>
+        <a th:href="@{/admin/users/students}" class="nav-item-link" th:classappend="${activeMenu == 'student-users' ? 'active' : ''}">
+            <span>Tài khoản sinh viên</span>
+        </a>
+        <a th:href="@{/admin/users/admins}" class="nav-item-link" th:classappend="${activeMenu == 'admin-users' ? 'active' : ''}">
+            <span>Tài khoản quản trị</span>
         </a>
 
-        <div class="nav-section-label mt-2">Quản Lý Tài Khoản</div>
-
-        <a th:href="@{/admin/users/companies}" class="employer-nav-link" th:classappend="${activeMenu == 'company-users' ? 'active' : ''}">
-            <i class="bi bi-person-workspace"></i>
-            <span>TK Doanh Nghiệp</span>
+        <div class="nav-group-title">Hệ Thống</div>
+        <a th:href="@{/admin/settings}" class="nav-item-link" th:classappend="${activeMenu == 'settings' ? 'active' : ''}">
+            <span>Cấu hình hệ thống</span>
         </a>
-
-        <a th:href="@{/admin/users/students}" class="employer-nav-link" th:classappend="${activeMenu == 'student-users' ? 'active' : ''}">
-            <i class="bi bi-people-fill"></i>
-            <span>TK Khách Hàng (SV)</span>
-        </a>
-
-        <div class="nav-section-label mt-2">Tài Chính & Gói Dịch Vụ</div>
-
-        <a th:href="@{/admin/finance}" class="employer-nav-link" th:classappend="${activeMenu == 'finance' ? 'active' : ''}">
-            <i class="bi bi-cash-coin"></i>
-            <span>Quản lý Tài chính</span>
+        <a th:href="@{/admin/profile}" class="nav-item-link" th:classappend="${activeMenu == 'profile' ? 'active' : ''}">
+            <span>Hồ sơ cá nhân Admin</span>
         </a>
     </div>
 
-    <div class="employer-sidebar-footer">
+    <div class="sidebar-footer-box">
         <div class="d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-2 overflow-hidden">
-                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white" style="width: 36px; height: 36px; min-width: 36px; background: #dc2626;">
-                    <i class="bi bi-shield-shaded"></i>
-                </div>
+            <a th:href="@{/admin/profile}" class="d-flex align-items-center gap-2 overflow-hidden text-decoration-none" title="Xem hồ sơ quản trị">
+                <div class="user-avatar-text">SA</div>
                 <div class="overflow-hidden">
                     <div class="fw-bold text-truncate small" style="color: var(--navy-primary);" th:text="${session.currentUser != null ? session.currentUser.username : 'superadmin'}">superadmin</div>
-                    <div class="text-secondary" style="font-size: 11px;">Quản trị tối cao sàn</div>
+                    <div class="text-secondary" style="font-size: 11px;">Quản trị tối cao</div>
                 </div>
-            </div>
-            <a th:href="@{/logout}" class="btn btn-sm btn-outline-danger border-0 rounded-circle p-2" title="Đăng xuất">
-                <i class="bi bi-box-arrow-right"></i>
+            </a>
+            <a th:href="@{/logout}" class="text-danger small fw-semibold text-decoration-none" title="Đăng xuất">
+                Đăng xuất
             </a>
         </div>
     </div>
 </aside>
 
+<!-- HEADER PHÍA TRÊN NỀN TRẮNG ĐỒNG NHẤT (LOẠI BỎ LẶP TIÊU ĐỀ) -->
 <div th:fragment="topbar(pageTitle)" class="employer-topbar">
-    <div class="employer-topbar-inner">
-        <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-outline-secondary d-lg-none btn-sm" id="sidebarToggleBtn" type="button">
-                <i class="bi bi-list fs-5"></i>
-            </button>
-            <div>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0" style="font-size: 12px;">
-                        <li class="breadcrumb-item"><a th:href="@{/admin/dashboard}" class="text-decoration-none text-secondary">Super Admin</a></li>
-                        <li class="breadcrumb-item active fw-bold text-danger" aria-current="page" th:text="${pageTitle}">Trang</li>
-                    </ol>
-                </nav>
-                <h5 class="fw-bold mb-0 d-none d-md-block" style="color: var(--navy-primary);" th:text="${pageTitle}">Tiêu đề trang</h5>
-            </div>
+    <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-outline-secondary d-lg-none btn-sm" id="sidebarToggleBtn" type="button">
+            Menu
+        </button>
+        <div class="header-breadcrumb-nav">
+            <a th:href="@{/admin/dashboard}">Super Admin</a>
+            <span>/</span>
+            <span class="current-crumb" th:text="${pageTitle}">Trang</span>
         </div>
+    </div>
 
-        <div class="d-flex align-items-center gap-2.5">
-            <span class="badge bg-danger-subtle text-danger px-3 py-1.5 rounded-pill fw-semibold small d-none d-sm-inline">
-                <i class="bi bi-shield-check me-1"></i>Chế độ Giám sát Sàn
-            </span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="header-status-badge d-none d-sm-inline">
+            Hệ Thống Trực Tuyến
+        </span>
 
-            <div class="dropdown">
-                <button class="btn btn-light bg-white border rounded-pill d-flex align-items-center gap-2 py-1 px-3 dropdown-toggle shadow-sm" type="button" data-bs-toggle="dropdown">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 28px; height: 28px; background: rgba(220, 38, 38, 0.1); color: #dc2626;">
-                        <i class="bi bi-shield-shaded"></i>
-                    </div>
-                    <span class="small fw-bold" style="color: var(--navy-primary);" th:text="${session.currentUser != null ? session.currentUser.username : 'superadmin'}">superadmin</span>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
-                    <li><a class="dropdown-item py-2" th:href="@{/profile}"><i class="bi bi-person me-2 text-primary"></i>Hồ sơ quản trị</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item py-2 text-danger" th:href="@{/logout}"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
-                </ul>
+        <!-- Lucian UX/UI Prompt #408 Spring Account Menu (Styles in components.css) -->
+        <div class="u408-adm">
+          <div class="u408-adm-w">
+            <button type="button" class="u408-adm-av" aria-label="Mở menu quản trị tối cao" aria-haspopup="menu" aria-expanded="false" th:title="${session.currentUser != null ? session.currentUser.username : 'superadmin'}">
+              <span th:text="${session.currentUser != null ? #strings.substring(session.currentUser.username, 0, 1).toUpperCase() : 'S'}">S</span>
+            </button>
+            <span class="u408-adm-dot" aria-hidden="true"></span>
+            <div class="u408-adm-m" role="menu" aria-label="Menu tài khoản quản trị" style="display: none;">
+              <div class="u408-adm-hd" style="--i:0">
+                <b th:text="${session.currentUser != null ? session.currentUser.username : 'superadmin'}">superadmin</b>
+                <span>Quản trị tối cao Job Portal</span>
+              </div>
+              <a th:href="@{/admin/profile}" class="u408-adm-it" role="menuitem" tabindex="-1" style="--i:1">
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; min-width: 16px; max-width: 16px; display: inline-block; vertical-align: middle;" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M3 16c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg>
+                <span>Hồ Sơ Quản Trị</span>
+              </a>
+              <a th:href="@{/admin/settings}" class="u408-adm-it" role="menuitem" tabindex="-1" style="--i:2">
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; min-width: 16px; max-width: 16px; display: inline-block; vertical-align: middle;" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4M12.7 12.7l1.4 1.4M3.9 14.1l1.4-1.4M12.7 5.3l1.4-1.4"/></svg>
+                <span>Cài Đặt Hệ Thống</span>
+              </a>
+              <div class="u408-adm-hr" role="separator" style="--i:3"></div>
+              <a th:href="@{/logout}" class="u408-adm-it is-out" role="menuitem" tabindex="-1" style="--i:4">
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; min-width: 16px; max-width: 16px; display: inline-block; vertical-align: middle;" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"/><path d="M11.5 12.5 15 9l-3.5-3.5M15 9H7.5"/></svg>
+                <span>Đăng Xuất</span>
+              </a>
             </div>
+          </div>
         </div>
     </div>
 </div>
 
+<!-- SCRIPTS & MODAL XÁC NHẬN CHUNG & TOAST THÔNG BÁO -->
 <div th:fragment="scripts">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Modal Xác Nhận Thao Tác Quan Trọng (Thuần Chữ) -->
+    <div class="modal fade" id="globalConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 border-0 shadow">
+                <div class="modal-header border-bottom px-3 py-2.5 bg-light">
+                    <span class="fw-bold small text-dark" id="confirmModalTitle">Xác Nhận Hành Động</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-3">
+                    <p class="small text-secondary mb-0" id="confirmModalMessage" style="line-height: 1.6;">
+                        Bạn có chắc chắn muốn thực hiện thao tác này không?
+                    </p>
+                </div>
+                <div class="modal-footer border-top p-2 bg-light">
+                    <button type="button" class="btn-act btn-act-reset" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" class="btn-act btn-act-primary" id="confirmModalBtn">Đồng ý</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Thông Báo Kết Quả Nổi (Bottom-Right) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="adminToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body small fw-semibold" id="adminToastMessage">
+                    Thao tác đã được thực hiện thành công.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var sidebar = document.getElementById('employerSidebar');
-            var overlay = document.getElementById('sidebarOverlay');
-            var toggleBtn = document.getElementById('sidebarToggleBtn');
+        (function() {
+            // Giữ nguyên vị trí cuộn của sidebar khi chuyển giữa các trang
+            function restoreSidebarScroll() {
+                var navScroll = document.querySelector('.sidebar-nav-scroll');
+                if (!navScroll) return;
 
-            if (toggleBtn && sidebar && overlay) {
-                toggleBtn.addEventListener('click', function () {
-                    sidebar.classList.toggle('show');
-                    overlay.classList.toggle('show');
-                });
-                overlay.addEventListener('click', function () {
-                    sidebar.classList.remove('show');
-                    overlay.classList.remove('show');
-                });
+                var saved = sessionStorage.getItem('adminSidebarScrollTop');
+                if (saved !== null) {
+                    navScroll.scrollTop = parseInt(saved, 10);
+                }
+
+                // Nếu mục đang chọn nằm ngoài tầm nhìn, tự động cuộn nhẹ tới mục đó
+                var activeItem = navScroll.querySelector('.nav-item-link.active');
+                if (activeItem) {
+                    var rect = activeItem.getBoundingClientRect();
+                    var containerRect = navScroll.getBoundingClientRect();
+                    if (rect.top < containerRect.top || rect.bottom > containerRect.bottom) {
+                        activeItem.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                    }
+                }
             }
-        });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                restoreSidebarScroll();
+
+                var navScroll = document.querySelector('.sidebar-nav-scroll');
+                if (navScroll) {
+                    // Lưu vị trí cuộn khi người dùng cuộn sidebar
+                    navScroll.addEventListener('scroll', function () {
+                        sessionStorage.setItem('adminSidebarScrollTop', navScroll.scrollTop);
+                    }, { passive: true });
+
+                    // Lưu vị trí cuộn ngay khi người dùng nhấn vào bất kỳ link nào trong sidebar
+                    navScroll.querySelectorAll('a').forEach(function(link) {
+                        link.addEventListener('click', function() {
+                            sessionStorage.setItem('adminSidebarScrollTop', navScroll.scrollTop);
+                        });
+                    });
+                }
+
+                // Sidebar toggle cho giao diện mobile
+                var sidebar = document.getElementById('employerSidebar');
+                var overlay = document.getElementById('sidebarOverlay');
+                var toggleBtn = document.getElementById('sidebarToggleBtn');
+
+                if (toggleBtn && sidebar && overlay) {
+                    toggleBtn.addEventListener('click', function () {
+                        sidebar.classList.toggle('show');
+                        overlay.classList.toggle('show');
+                    });
+                    overlay.addEventListener('click', function () {
+                        sidebar.classList.remove('show');
+                        overlay.classList.remove('show');
+                    });
+                }
+
+                // Init Admin Account Menu (Prompt #408)
+                var rootAdm = document.querySelector('.u408-adm');
+                if (rootAdm) {
+                    var av = rootAdm.querySelector('.u408-adm-av'), m = rootAdm.querySelector('.u408-adm-m'), w = rootAdm.querySelector('.u408-adm-w');
+                    if (av && m && w) {
+                        var its = [].slice.call(rootAdm.querySelectorAll('.u408-adm-it'));
+                        var uid = 'u408_adm_' + Math.random().toString(36).slice(2, 7);
+                        m.id = uid; av.setAttribute('aria-controls', uid);
+                        function isOpen() { return rootAdm.classList.contains('is-open'); }
+                        function open(focusAt) {
+                            rootAdm.classList.add('is-open');
+                            m.style.display = 'block';
+                            av.setAttribute('aria-expanded', 'true');
+                            if (focusAt != null && its.length) its[(focusAt + its.length) % its.length].focus({ preventScroll: true });
+                        }
+                        function close(back) {
+                            if (!isOpen()) return;
+                            rootAdm.classList.remove('is-open');
+                            m.style.display = 'none';
+                            av.setAttribute('aria-expanded', 'false');
+                            if (back) av.focus({ preventScroll: true });
+                        }
+                        av.addEventListener('click', function (e) { 
+                            e.stopPropagation();
+                            if (isOpen()) close(); else open(); 
+                        });
+                        av.addEventListener('keydown', function (e) {
+                            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowDown' ? 0 : -1); }
+                            else if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); close(); }
+                        });
+                        m.addEventListener('keydown', function (e) {
+                            var i = its.indexOf(document.activeElement);
+                            if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+                            else if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+                            else if (e.key === 'Home') { e.preventDefault(); its[0].focus(); }
+                            else if (e.key === 'End') { e.preventDefault(); its[its.length - 1].focus(); }
+                            else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+                            else if (e.key === 'Tab') close();
+                        });
+                        its.forEach(function (it) { it.addEventListener('click', function () { close(true); }); });
+                        function outside(e) {
+                            if (!rootAdm.isConnected) { document.removeEventListener('pointerdown', outside, true); return; }
+                            if (isOpen() && !w.contains(e.target)) close();
+                        }
+                        document.addEventListener('pointerdown', outside, true);
+                    }
+                }
+            });
+        })();
+
+        // Global Helper to Show Toast
+        function showAdminToast(msg, type) {
+            var toastEl = document.getElementById('adminToast');
+            var msgEl = document.getElementById('adminToastMessage');
+            if (toastEl && msgEl) {
+                msgEl.textContent = msg;
+                if (type === 'warning') {
+                    toastEl.className = 'toast align-items-center text-bg-warning border-0 rounded-3 shadow';
+                } else if (type === 'danger') {
+                    toastEl.className = 'toast align-items-center text-bg-danger border-0 rounded-3 shadow';
+                } else if (type === 'info') {
+                    toastEl.className = 'toast align-items-center text-bg-primary border-0 rounded-3 shadow';
+                } else {
+                    toastEl.className = 'toast align-items-center text-bg-dark border-0 rounded-3 shadow';
+                }
+                var toast = new bootstrap.Toast(toastEl, { delay: 3500 });
+                toast.show();
+            }
+        }
     </script>
 </div>
 </body>
