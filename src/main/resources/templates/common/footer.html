@@ -1,50 +1,72 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<footer th:fragment="footer" class="bg-dark text-white pt-5 pb-4 mt-5 border-top border-secondary">
-    <div class="container">
-        <div class="row g-4">
+<footer th:fragment="footer" class="main-footer" style="background-color: #102B50; color: #94A3B8; padding: 60px 0 28px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+    <div class="container-xxl px-3 px-xl-4">
+        <div class="row g-4 mb-4">
+            <!-- Brand & Intro -->
             <div class="col-lg-4 col-md-6">
-                <div class="d-flex align-items-center mb-3">
-                    <span class="badge bg-warning text-dark me-2 p-2 rounded-3"><i class="bi bi-briefcase-fill fs-5"></i></span>
-                    <h5 class="fw-bold mb-0 text-white">Uni<span class="text-warning">Work</span></h5>
-                </div>
-                <p class="text-secondary small">
-                    Nền tảng việc làm chuyên biệt dành riêng cho sinh viên Đại học &amp; Cao đẳng. 
-                    Cam kết kết nối cơ hội việc làm uy tín, lịch làm việc linh hoạt, bảo vệ quyền lợi sinh viên.
+                <a th:href="@{/}" class="d-inline-flex align-items-center text-decoration-none mb-3">
+                    <span style="width: 38px; height: 38px; border-radius: 10px; background: #1D4ED8; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; margin-right: 10px; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);">
+                        <i class="bi bi-briefcase-fill fs-6"></i>
+                    </span>
+                    <span class="fs-4 fw-bold text-white" style="font-family: 'Manrope', sans-serif;">
+                        JOB <span style="color: #60A5FA;">PORTAL</span><span style="color: #60A5FA;">.</span>
+                    </span>
+                </a>
+                <p class="text-white-50 small mb-3" style="line-height: 1.65;">
+                    Nền tảng tuyển dụng và kết nối cơ hội nghề nghiệp cao cấp hàng đầu. Đồng hành cùng sinh viên và ứng viên kiến tạo hành trình sự nghiệp vững bền.
                 </p>
                 <div class="d-flex gap-2">
-                    <span class="badge bg-secondary">Spring Boot 3</span>
-                    <span class="badge bg-secondary">Thymeleaf</span>
-                    <span class="badge bg-secondary">SQL Server</span>
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white-50 fw-normal px-2.5 py-1.5" style="font-size: 11px;">Spring Boot 3</span>
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white-50 fw-normal px-2.5 py-1.5" style="font-size: 11px;">Thymeleaf MVC</span>
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white-50 fw-normal px-2.5 py-1.5" style="font-size: 11px;">JOB PORTAL Standard</span>
                 </div>
             </div>
+
+            <!-- Dành cho sinh viên / Ứng viên -->
             <div class="col-lg-2 col-md-6 col-6">
-                <h6 class="text-warning fw-bold mb-3">Dành Cho Sinh Viên</h6>
-                <ul class="list-unstyled small text-secondary">
-                    <li class="mb-2"><a th:href="@{/jobs(jobType='Part-time')}" class="text-decoration-none text-secondary">Việc làm theo ca</a></li>
-                    <li class="mb-2"><a th:href="@{/jobs(jobType='Internship')}" class="text-decoration-none text-secondary">Thực tập sinh IT/Kinh tế</a></li>
-                    <li class="mb-2"><a th:href="@{/jobs}" class="text-decoration-none text-secondary">Việc làm gần trường</a></li>
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Dành Cho Ứng Viên</h6>
+                <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
+                    <li><a th:href="@{/jobs}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Tìm việc làm</a></li>
+                    <li><a th:href="@{/jobs(jobType='Part-time')}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Việc bán thời gian</a></li>
+                    <li><a th:href="@{/jobs(jobType='Internship')}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Thực tập sinh</a></li>
+                    <li><a th:href="@{/companies}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Danh sách doanh nghiệp</a></li>
                 </ul>
             </div>
+
+            <!-- Dành cho nhà tuyển dụng -->
             <div class="col-lg-2 col-md-6 col-6">
-                <h6 class="text-warning fw-bold mb-3">Doanh Nghiệp</h6>
-                <ul class="list-unstyled small text-secondary">
-                    <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Đăng tin tuyển dụng</a></li>
-                    <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Tìm hồ sơ sinh viên</a></li>
-                    <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Hợp tác trường học</a></li>
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Nhà Tuyển Dụng</h6>
+                <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
+                    <li><a th:href="@{/employer/jobs}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Đăng tin tuyển dụng</a></li>
+                    <li><a th:href="@{/employer/dashboard}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Quản trị tuyển dụng</a></li>
+                    <li><a th:href="@{/register}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Đăng ký doanh nghiệp</a></li>
+                    <li><a th:href="@{/companies}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Mạng lưới đối tác</a></li>
                 </ul>
             </div>
+
+            <!-- Hỗ trợ & Liên hệ -->
             <div class="col-lg-4 col-md-6">
-                <h6 class="text-warning fw-bold mb-3">Hỗ Trợ Sinh Viên</h6>
-                <p class="text-secondary small mb-2"><i class="bi bi-geo-alt me-2 text-warning"></i>Toà nhà FPT Polytechnic, TP.Cần Thơ</p>
-                <p class="text-secondary small mb-2"><i class="bi bi-envelope me-2 text-warning"></i>support@uniwork.poly.edu.vn</p>
-                <p class="text-secondary small"><i class="bi bi-telephone me-2 text-warning"></i>Hotline: (028) 7300 5588</p>
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Hỗ Trợ &amp; Liên Hệ</h6>
+                <p class="text-white-50 small mb-2"><i class="bi bi-geo-alt me-2 text-primary"></i>Hệ thống tuyển dụng &amp; kết nối nhân tài toàn quốc</p>
+                <p class="text-white-50 small mb-2"><i class="bi bi-envelope me-2 text-primary"></i>support@jobportal.vn</p>
+                <p class="text-white-50 small mb-2"><i class="bi bi-telephone me-2 text-primary"></i>Điện thoại: (028) 7300 5588</p>
+                <p class="text-white-50 small mb-0"><i class="bi bi-shield-check me-2 text-success"></i>Bảo vệ thông tin cá nhân &amp; xác thực doanh nghiệp</p>
             </div>
         </div>
-        <hr class="border-secondary my-4">
-        <div class="text-center text-secondary small">
-            © 2026 UniWork Platform. Đồ án môn học Java 5 - FPT Polytechnic. Kiến trúc Spring Boot &amp; Thymeleaf chuẩn CDIO.
+
+        <hr class="border-white border-opacity-10 my-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-white-50 small">
+            <div>
+                © 2026 JOB PORTAL. Tất cả các quyền được bảo lưu.
+            </div>
+            <div class="d-flex gap-3">
+                <a href="javascript:void(0)" class="text-decoration-none text-white-50">Quy chế hoạt động</a>
+                <a href="javascript:void(0)" class="text-decoration-none text-white-50">Chính sách bảo mật</a>
+                <a href="javascript:void(0)" class="text-decoration-none text-white-50">Điều khoản dịch vụ</a>
+            </div>
         </div>
     </div>
     <!-- Bootstrap 5 Bundle JS CDN -->

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/common/layout :: head('Giám Sát & Kiểm Duyệt Tin')}"></head>
+<body class="employer-portal">
+
+<div class="employer-layout">
+    <div th:replace="~{admin/common/layout :: sidebar('job-moderation')}"></div>
+
+    <div class="employer-main">
+        <div th:replace="~{admin/common/layout :: topbar('Giám Sát & Kiểm Duyệt Tin')}"></div>
+
+        <div class="employer-content">
+            <!-- 1. Tiêu đề và mô tả -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Trung Tâm Giám Sát &amp; Kiểm Duyệt Tin Tuyển Dụng
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Theo dõi trạng thái hiển thị, đối chiếu doanh nghiệp và giám sát tin tuyển dụng trực tiếp từ cơ sở dữ liệu
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. Thống Kê 4 Chỉ Số Kiểm Duyệt (100% từ DB) -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-success);">Tin Đang Hoạt Động</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeJobsCount}">0</div>
+                        <p class="stat-kpi-desc">Bài đăng đang hiển thị</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-warning);">Tin Đã Ẩn</div>
+                        <div class="stat-kpi-value" style="color: var(--state-warning);" th:text="${hiddenJobsCount}">0</div>
+                        <p class="stat-kpi-desc">Tạm ẩn bởi doanh nghiệp hoặc hệ thống</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-danger);">Tin Cần Rà Soát</div>
+                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${flaggedJobs != null ? #lists.size(flaggedJobs) : 0}">0</div>
+                        <p class="stat-kpi-desc">Doanh nghiệp chưa duyệt hoặc hết hạn</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tin Đã Hết Hạn</div>
+                        <div class="stat-kpi-value" th:text="${expiredJobsCount}">0</div>
+                        <p class="stat-kpi-desc">Đã quá hạn nộp hồ sơ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Khu vực Quản lý Tin Cần Kiểm Tra -->
+            <div class="portal-card mb-4">
+                <div class="portal-card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h6 class="portal-card-title mb-1">Danh Sách Tin Tuyển Dụng Cần Kiểm Tra</h6>
+                        <span class="text-secondary" style="font-size: 12px;">Tổng hợp từ các doanh nghiệp đang chờ duyệt, bị khóa hoặc tin hết hạn</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="text" id="moderationSearchInput" class="form-control form-control-sm" placeholder="Tìm theo tiêu đề, doanh nghiệp..." style="width: 260px; font-size: 12.5px;">
+                    </div>
+                </div>
+                <div class="portal-card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0" id="moderationTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 85px;">Mã Tin</th>
+                                    <th>Tiêu Đề &amp; Doanh Nghiệp</th>
+                                    <th style="width: 150px;">Mức Lương</th>
+                                    <th>Ghi Chú Kiểm Tra</th>
+                                    <th class="text-center" style="width: 130px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 140px;">Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:if="${flaggedJobs == null or #lists.isEmpty(flaggedJobs)}">
+                                    <td colspan="6" class="text-center py-5 text-secondary small">
+                                        <i class="bi bi-shield-check fs-2 d-block mb-2 text-success"></i>
+                                        Không có bài đăng nào cần kiểm duyệt hay cảnh báo lúc này.
+                                    </td>
+                                </tr>
+                                <tr th:each="job : ${flaggedJobs}" class="moderation-item-row">
+                                    <td><span class="text-secondary fw-semibold" th:text="'#JOB-' + ${job.id}">#JOB</span></td>
+                                    <td>
+                                        <div class="fw-bold text-dark job-title-text" th:text="${job.title}">Tiêu đề</div>
+                                        <div class="text-secondary small job-company-text" th:text="${job.employer != null ? job.employer.companyName : 'Doanh nghiệp'}">Doanh nghiệp</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge-status badge-neutral" th:text="${job.salaryRange != null ? job.salaryRange : 'Thỏa thuận'}">Thỏa thuận</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-secondary small"
+                                              th:text="${job.employer != null and job.employer.status == 'LOCKED' ? 'Doanh nghiệp đang bị khóa' : (job.employer != null and job.employer.status == 'PENDING' ? 'Doanh nghiệp chờ duyệt' : 'Tin đang ở trạng thái ' + job.status)}">
+                                            Trạng thái
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span th:if="${job.status == 'ACTIVE'}" class="badge-status badge-approved">ACTIVE</span>
+                                        <span th:if="${job.status == 'HIDDEN'}" class="badge-status badge-pending">HIDDEN</span>
+                                        <span th:if="${job.status == 'EXPIRED'}" class="badge-status badge-locked">EXPIRED</span>
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <a th:href="@{'/jobs/' + ${job.id}}" target="_blank" class="btn-act btn-act-view">Xem tin</a>
+                                    </td>
+                                </tr>
+                                <tr id="noModerationRow" style="display: none;">
+                                    <td colspan="6" class="text-center py-4 text-secondary small">
+                                        Không tìm thấy tin tuyển dụng nào phù hợp với từ khóa tìm kiếm.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Quy Chuẩn Kiểm Duyệt -->
+            <div class="portal-card">
+                <div class="portal-card-header">
+                    <h6 class="portal-card-title">Quy Chuẩn Kiểm Duyệt Bài Đăng Bảo Vệ Quyền Lợi Sinh Viên</h6>
+                </div>
+                <div class="portal-card-body">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                <div class="fw-bold mb-1" style="color: var(--navy-primary); font-size: 13px;">1. Tiêu chí mức lương minh bạch</div>
+                                <div class="text-secondary small" style="line-height: 1.6;">
+                                    Kiểm tra tin đăng ghi rõ mức lương theo giờ hoặc theo tháng phù hợp thị trường lao động sinh viên.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                <div class="fw-bold mb-1" style="color: var(--navy-primary); font-size: 13px;">2. Tiêu chí địa điểm rõ ràng</div>
+                                <div class="text-secondary small" style="line-height: 1.6;">
+                                    Cơ sở tuyển dụng cần khai báo địa chỉ thực tế rõ ràng trước khi bài đăng được duyệt hiển thị.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                <div class="fw-bold mb-1" style="color: var(--navy-primary); font-size: 13px;">3. Tiêu chí không thu phí ứng tuyển</div>
+                                <div class="text-secondary small" style="line-height: 1.6;">
+                                    Nghiêm cấm mọi hình thức thu tiền đặt cọc hồ sơ, tiền giữ chân hoặc thu phí phỏng vấn đối với sinh viên.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var searchInput = document.getElementById('moderationSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            var keyword = this.value.trim().toLowerCase();
+            var rows = document.querySelectorAll('.moderation-item-row');
+            var matched = 0;
+
+            rows.forEach(function(row) {
+                var title = row.querySelector('.job-title-text')?.textContent.toLowerCase() || '';
+                var company = row.querySelector('.job-company-text')?.textContent.toLowerCase() || '';
+                if (!keyword || title.includes(keyword) || company.includes(keyword)) {
+                    row.style.display = '';
+                    matched++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            var noRow = document.getElementById('noModerationRow');
+            if (noRow) {
+                noRow.style.display = (rows.length > 0 && matched === 0) ? '' : 'none';
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

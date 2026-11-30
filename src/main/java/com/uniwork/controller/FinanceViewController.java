@@ -116,10 +116,15 @@ public class FinanceViewController {
         List<ServicePackage> packages = servicePackageRepository.findAllByOrderByCreatedAtDesc();
         Long revenueVal = financeTransactionRepository.sumApprovedRevenue();
         long revenue = revenueVal != null ? revenueVal : 0L;
+        long approvedCount = financeTransactionRepository.countByStatus("APPROVED");
+        long rejectedCount = financeTransactionRepository.countByStatus("REJECTED");
 
         model.addAttribute("monthlyRevenue", formatVnd(revenue));
+        model.addAttribute("averageOrderValue", formatVnd(approvedCount > 0 ? revenue / approvedCount : 0L));
         model.addAttribute("pendingCount", financeTransactionRepository.countByStatus("PENDING"));
-        model.addAttribute("soldCount", financeTransactionRepository.countByStatus("APPROVED"));
+        model.addAttribute("soldCount", approvedCount);
+        model.addAttribute("approvedCount", approvedCount);
+        model.addAttribute("rejectedCount", rejectedCount);
         model.addAttribute("transactions", transactions);
         model.addAttribute("packages", packages);
         return "admin/finance";

@@ -1,12 +1,17 @@
 package com.uniwork.controller;
 
 import com.uniwork.entity.Employer;
+import com.uniwork.entity.FinanceTransaction;
+import com.uniwork.entity.JobCategory;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
 import com.uniwork.repository.EmployerRepository;
+import com.uniwork.repository.FinanceTransactionRepository;
 import com.uniwork.repository.JobApplicationRepository;
+import com.uniwork.repository.JobCategoryRepository;
 import com.uniwork.repository.JobPostingRepository;
+import com.uniwork.repository.UserRepository;
 import com.uniwork.service.EmployerService;
 import com.uniwork.service.JobPostingService;
 import com.uniwork.service.UserService;
@@ -18,6 +23,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -37,7 +45,10 @@ public class AdminController {
     private final JobPostingService jobPostingService;
     private final JobPostingRepository jobPostingRepository;
     private final JobApplicationRepository jobApplicationRepository;
+    private final JobCategoryRepository jobCategoryRepository;
+    private final FinanceTransactionRepository financeTransactionRepository;
     private final UserService userService;
+    private final UserRepository userRepository;
 
     private User getAuthenticatedSuperAdmin(HttpSession session) {
         if (session == null)
@@ -67,6 +78,31 @@ public class AdminController {
         long lockedCompanies = employerService.countEmployersByStatus("LOCKED");
         long totalJobs = jobPostingRepository.count();
         long totalApplications = jobApplicationRepository.count();
+        long studentCount = userService.countUsersByRole(Role.STUDENT);
+        long companyAdminCount = userService.countUsersByRole(Role.COMPANY_ADMIN);
+        long adminCount = userService.countUsersByRole(Role.SUPER_ADMIN);
+
+        List<Employer> pendingEmployersList = employerService.getEmployersByStatus("PENDING");
+        List<FinanceTransaction> pendingTransactions = financeTransactionRepository.findAllByOrderByCreatedAtDesc()
+                .stream().filter(t -> "PENDING".equals(t.getStatus())).limit(5).toList();
+
+        List<JobPosting> allJobs = jobPostingRepository.findAll();
+        var allApps = jobApplicationRepository.findAll();
+        List<String> trendLabels = new ArrayList<>();
+        List<Long> trendJobs = new ArrayList<>();
+        List<Long> trendApps = new ArrayList<>();
+        YearMonth currentYm = YearMonth.now();
+        DateTimeFormatter ymFmt = DateTimeFormatter.ofPattern("MM/yyyy");
+        for (int i = 5; i >= 0; i--) {
+            YearMonth ym = currentYm.minusMonths(i);
+            trendLabels.add("T" + ym.format(ymFmt));
+            trendJobs.add(allJobs.stream()
+                    .filter(j -> j.getCreatedAt() != null && YearMonth.from(j.getCreatedAt()).equals(ym))
+                    .count());
+            trendApps.add(allApps.stream()
+                    .filter(a -> a.getAppliedAt() != null && YearMonth.from(a.getAppliedAt()).equals(ym))
+                    .count());
+        }
 
         model.addAttribute("superAdmin", superAdmin);
         model.addAttribute("totalCompanies", totalCompanies);
@@ -76,6 +112,14 @@ public class AdminController {
         model.addAttribute("totalJobs", totalJobs);
         model.addAttribute("totalApplications", totalApplications);
         model.addAttribute("employedRate", calculateEmployedRate(totalApplications));
+        model.addAttribute("studentCount", studentCount);
+        model.addAttribute("companyAdminCount", companyAdminCount);
+        model.addAttribute("adminCount", adminCount);
+        model.addAttribute("pendingEmployersList", pendingEmployersList);
+        model.addAttribute("pendingTransactions", pendingTransactions);
+        model.addAttribute("trendLabels", trendLabels);
+        model.addAttribute("trendJobs", trendJobs);
+        model.addAttribute("trendApps", trendApps);
 
         List<Employer> recentEmployers = employerService.getAllEmployers().stream().limit(6).toList();
         List<JobPosting> latestJobs = jobPostingService.getLatestJobs();
@@ -192,11 +236,46 @@ public class AdminController {
             return "redirect:/login";
 
         List<JobPosting> allJobs = jobPostingRepository.findAll();
+        long activeJobsCount = allJobs.stream().filter(j -> "ACTIVE".equalsIgnoreCase(j.getStatus())).count();
+        long partTimeJobsCount = allJobs.stream().filter(j -> j.getJobType() != null && (j.getJobType().toLowerCase().contains("part") || j.getJobType().toLowerCase().contains("ca xoay"))).count();
+        long internJobsCount = allJobs.stream().filter(j -> j.getJobType() != null && (j.getJobType().toLowerCase().contains("intern") || j.getJobType().toLowerCase().contains("thực tập"))).count();
+
         model.addAttribute("superAdmin", superAdmin);
         model.addAttribute("jobs", allJobs);
         model.addAttribute("totalJobs", allJobs.size());
+        model.addAttribute("activeJobsCount", activeJobsCount);
+        model.addAttribute("partTimeJobsCount", partTimeJobsCount);
+        model.addAttribute("internJobsCount", internJobsCount);
 
         return "admin/jobs/list";
+    }
+
+    /**
+     * Kiểm duyệt & Giám sát bài đăng vi phạm
+     */
+    @GetMapping("/jobs/moderation")
+    public String jobModeration(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        List<JobPosting> allJobs = jobPostingRepository.findAll();
+        long activeJobsCount = allJobs.stream().filter(j -> "ACTIVE".equalsIgnoreCase(j.getStatus())).count();
+        long hiddenJobsCount = allJobs.stream().filter(j -> "HIDDEN".equalsIgnoreCase(j.getStatus())).count();
+        long expiredJobsCount = allJobs.stream().filter(j -> "EXPIRED".equalsIgnoreCase(j.getStatus())).count();
+        List<JobPosting> flaggedJobs = allJobs.stream()
+                .filter(j -> !"ACTIVE".equalsIgnoreCase(j.getStatus())
+                        || (j.getEmployer() != null && ("LOCKED".equalsIgnoreCase(j.getEmployer().getStatus()) || "PENDING".equalsIgnoreCase(j.getEmployer().getStatus()))))
+                .toList();
+
+        model.addAttribute("superAdmin", superAdmin);
+        model.addAttribute("jobs", allJobs);
+        model.addAttribute("totalJobs", allJobs.size());
+        model.addAttribute("activeJobsCount", activeJobsCount);
+        model.addAttribute("hiddenJobsCount", hiddenJobsCount);
+        model.addAttribute("expiredJobsCount", expiredJobsCount);
+        model.addAttribute("flaggedJobs", flaggedJobs);
+
+        return "admin/jobs/moderation";
     }
 
     /**
@@ -261,6 +340,39 @@ public class AdminController {
         model.addAttribute("partTimePct", toPercent(partTimeCount, totalJobsCount));
         model.addAttribute("internPct", toPercent(internCount, totalJobsCount));
         model.addAttribute("otherTypePct", toPercent(otherTypeCount, totalJobsCount));
+
+        List<User> allUsers = userRepository.findAll();
+        List<String> growthLabels = new ArrayList<>();
+        List<Long> growthStudents = new ArrayList<>();
+        List<Long> growthCompanies = new ArrayList<>();
+        YearMonth curYm = YearMonth.now();
+        DateTimeFormatter ymFmt = DateTimeFormatter.ofPattern("MM/yyyy");
+        for (int i = 5; i >= 0; i--) {
+            YearMonth ym = curYm.minusMonths(i);
+            growthLabels.add("T" + ym.format(ymFmt));
+            growthStudents.add(allUsers.stream()
+                    .filter(u -> u.getRole() == Role.STUDENT && u.getCreatedAt() != null && YearMonth.from(u.getCreatedAt()).equals(ym))
+                    .count());
+            growthCompanies.add(allUsers.stream()
+                    .filter(u -> u.getRole() == Role.COMPANY_ADMIN && u.getCreatedAt() != null && YearMonth.from(u.getCreatedAt()).equals(ym))
+                    .count());
+        }
+
+        List<JobCategory> categories = jobCategoryRepository.findAll();
+        List<String> categoryLabels = new ArrayList<>();
+        List<Long> categoryCounts = new ArrayList<>();
+        for (JobCategory cat : categories) {
+            categoryLabels.add(cat.getName());
+            categoryCounts.add(allJobs.stream()
+                    .filter(j -> j.getCategory() != null && cat.getId().equals(j.getCategory().getId()))
+                    .count());
+        }
+
+        model.addAttribute("growthLabels", growthLabels);
+        model.addAttribute("growthStudents", growthStudents);
+        model.addAttribute("growthCompanies", growthCompanies);
+        model.addAttribute("categoryLabels", categoryLabels);
+        model.addAttribute("categoryCounts", categoryCounts);
 
         return "admin/reports";
     }
@@ -396,5 +508,131 @@ public class AdminController {
         }
 
         return "redirect:/admin/users/" + redirectType;
+    }
+
+    /**
+     * Quản lý danh sách tài khoản quản trị (SUPER_ADMIN)
+     */
+    @GetMapping("/users/admins")
+    public String listAdminUsers(@RequestParam(value = "status", defaultValue = "ALL") String status,
+                                 @RequestParam(value = "keyword", required = false) String keyword,
+                                 HttpSession session,
+                                 Model model,
+                                 RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        List<User> adminUsers = userService.searchUsers(Role.SUPER_ADMIN, status, keyword);
+        long totalCount = userService.countUsersByRole(Role.SUPER_ADMIN);
+        long activeCount = userService.countUsersByRoleAndStatus(Role.SUPER_ADMIN, true);
+        long lockedCount = userService.countUsersByRoleAndStatus(Role.SUPER_ADMIN, false);
+
+        model.addAttribute("superAdmin", superAdmin);
+        model.addAttribute("users", adminUsers);
+        model.addAttribute("currentStatus", status.toUpperCase());
+        model.addAttribute("keyword", keyword != null ? keyword.trim() : "");
+        model.addAttribute("totalCount", totalCount);
+        model.addAttribute("activeCount", activeCount);
+        model.addAttribute("lockedCount", lockedCount);
+
+        return "admin/users/admins";
+    }
+
+    /**
+     * Cấu hình hệ thống
+     */
+    @GetMapping("/settings")
+    public String settings(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        model.addAttribute("superAdmin", superAdmin);
+        return "admin/settings";
+    }
+
+    /**
+     * Hồ sơ cá nhân Super Admin
+     */
+    @GetMapping("/profile")
+    public String adminProfile(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) {
+            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Super Admin để truy cập!");
+            return "redirect:/login";
+        }
+
+        User freshUser = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+        model.addAttribute("superAdmin", freshUser);
+        model.addAttribute("user", freshUser);
+        return "admin/profile";
+    }
+
+    /**
+     * Cập nhật thông tin cá nhân Super Admin
+     */
+    @PostMapping("/profile/update")
+    public String updateAdminProfile(@RequestParam("fullName") String fullName,
+                                     @RequestParam(value = "email", required = false) String email,
+                                     @RequestParam(value = "phone", required = false) String phone,
+                                     HttpSession session,
+                                     RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            User user = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+            user.setFullName(fullName);
+            if (email != null && !email.isBlank()) {
+                user.setEmail(email.trim());
+            }
+            if (phone != null && !phone.isBlank()) {
+                user.setPhone(phone.trim());
+            }
+            userRepository.save(user);
+            session.setAttribute("currentUser", user);
+            redirectAttributes.addFlashAttribute("success", "Cập nhật thông tin cá nhân Super Admin thành công!");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi cập nhật: " + ex.getMessage());
+        }
+
+        return "redirect:/admin/profile";
+    }
+
+    /**
+     * Đổi mật khẩu Super Admin
+     */
+    @PostMapping("/profile/change-password")
+    public String changeAdminPassword(@RequestParam("currentPassword") String currentPassword,
+                                      @RequestParam("newPassword") String newPassword,
+                                      @RequestParam("confirmPassword") String confirmPassword,
+                                      HttpSession session,
+                                      RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            User user = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+            if (!user.getPassword().equalsIgnoreCase(currentPassword)) {
+                redirectAttributes.addFlashAttribute("error", "Mật khẩu hiện tại không chính xác!");
+                return "redirect:/admin/profile";
+            }
+            if (!newPassword.equals(confirmPassword)) {
+                redirectAttributes.addFlashAttribute("error", "Mật khẩu mới và xác nhận mật khẩu không trùng khớp!");
+                return "redirect:/admin/profile";
+            }
+            if (newPassword.length() < 6) {
+                redirectAttributes.addFlashAttribute("error", "Mật khẩu mới phải dài từ 6 ký tự trở lên!");
+                return "redirect:/admin/profile";
+            }
+
+            user.setPassword(newPassword);
+            userRepository.save(user);
+            session.setAttribute("currentUser", user);
+            redirectAttributes.addFlashAttribute("success", "Đổi mật khẩu Super Admin thành công!");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi đổi mật khẩu: " + ex.getMessage());
+        }
+
+        return "redirect:/admin/profile";
     }
 }

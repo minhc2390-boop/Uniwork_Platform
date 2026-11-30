@@ -3,19 +3,20 @@
 <head th:replace="~{common/header :: header-head}"></head>
 <body class="bg-light">
 
+<!-- Header dùng chung đồng bộ toàn hệ thống -->
 <nav th:replace="~{common/header :: header-nav}"></nav>
 
-<div class="container py-4">
+<div class="container-xxl px-3 px-xl-4 py-4">
     <!-- Breadcrumb -->
-    <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Trang Chủ</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Danh Sách Việc Làm</li>
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0" style="font-size: 13.5px;">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none" style="color: #64748B;">Trang Chủ</a></li>
+            <li class="breadcrumb-item active fw-semibold" aria-current="page" style="color: #102B50;">Danh Sách Việc Làm</li>
         </ol>
     </nav>
 
-    <!-- Filter Pills Wrapper (VietnamWorks / TopCV Style Filter Chips) -->
-    <div class="filter-pills-wrapper">
+    <!-- Khung Tìm Kiếm & Bộ Lọc Tinh Gọn (Compact Search & Filter Hub) -->
+    <div class="filter-pills-wrapper mb-3" style="background: #ffffff; border-radius: 14px; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(16, 43, 80, 0.04); padding: 14px 18px;">
         <form th:action="@{/jobs}" method="get" id="jobsFilterForm">
             <input type="hidden" name="page" value="0">
             <input type="hidden" name="categoryId" id="inputCategoryId" th:value="${searchDTO.categoryId}">
@@ -26,66 +27,41 @@
             <input type="hidden" name="jobType" id="inputJobType" th:value="${searchDTO.jobType}">
             <input type="hidden" name="postedWithin" id="inputPostedWithin" th:value="${searchDTO.postedWithin}">
 
-            <!-- Thanh tìm kiếm từ khóa hiện đại -->
-            <div class="search-input-unified">
-                <i class="bi bi-search search-icon-prefix"></i>
+            <!-- Thanh tìm kiếm gọn gàng -->
+            <div class="search-input-unified position-relative mb-2.5">
+                <i class="bi bi-search search-icon-prefix position-absolute" style="left: 15px; top: 50%; transform: translateY(-50%); font-size: 15px; color: #94A3B8; pointer-events: none;"></i>
                 <input type="text" name="keyword" class="form-control" 
-                       placeholder="Tìm kiếm công việc, doanh nghiệp, kỹ năng hoặc địa điểm tại TP. Cần Thơ..." 
+                       style="height: 42px; padding-left: 42px; padding-right: 120px; border-radius: 10px; border: 1px solid #CBD5E1; font-size: 14px; background-color: #F8FAFC;"
+                       placeholder="Nhập vị trí, kỹ năng, công ty hoặc quận/huyện tại Cần Thơ..." 
                        th:value="${searchDTO.keyword}">
-                <button type="submit" class="btn btn-primary btn-search-submit" title="Tìm kiếm">
-                    <i class="bi bi-search me-1"></i><span class="btn-search-text">Tìm kiếm</span>
+                <button type="submit" class="btn btn-primary position-absolute d-flex align-items-center justify-content-center" 
+                        style="right: 5px; top: 50%; transform: translateY(-50%); height: 32px; padding: 0 18px; border-radius: 8px; font-weight: 600; font-size: 13px; background-color: #1D4ED8; border-color: #1D4ED8;" title="Tìm kiếm">
+                    <span>Tìm việc</span>
                 </button>
             </div>
 
-            <!-- Quick Chips Gợi ý nhanh cho Sinh viên (Học hỏi phong cách Upzi) -->
-            <div class="quick-chips-row">
-                <a th:href="@{/jobs(experience='chưa có kinh nghiệm')}" class="quick-chip-item"
-                   th:classappend="${searchDTO.experience == 'chưa có kinh nghiệm'} ? 'active' : ''">
-                    <i class="bi bi-mortarboard text-primary"></i> Không yêu cầu kinh nghiệm
-                </a>
-                <a th:href="@{/jobs(jobType='Part-time')}" class="quick-chip-item"
-                   th:classappend="${searchDTO.jobType == 'Part-time'} ? 'active' : ''">
-                    <i class="bi bi-clock-history text-info"></i> Part-time sinh viên
-                </a>
-                <a th:href="@{/jobs(jobType='Internship')}" class="quick-chip-item"
-                   th:classappend="${searchDTO.jobType == 'Internship'} ? 'active' : ''">
-                    <i class="bi bi-award text-success"></i> Thực tập sinh
-                </a>
-                <a th:href="@{/jobs(jobType='Ca xoay')}" class="quick-chip-item"
-                   th:classappend="${searchDTO.jobType == 'Ca xoay'} ? 'active' : ''">
-                    <i class="bi bi-arrow-repeat text-warning"></i> Ca xoay linh hoạt
-                </a>
-                <a th:href="@{/jobs(keyword='Ninh Kiều')}" class="quick-chip-item"
-                   th:classappend="${searchDTO.keyword == 'Ninh Kiều'} ? 'active' : ''">
-                    <i class="bi bi-geo-alt text-danger"></i> Quận Ninh Kiều
-                </a>
-            </div>
-
-            <!-- Thanh 7 Filter Pills Dropdowns (Khớp 100% giao diện yêu cầu) -->
-            <div class="filter-pills-scrollable">
+            <!-- Thanh Bộ Lọc Tinh Gọn (Filter Pills) -->
+            <div class="filter-pills-scrollable d-flex align-items-center gap-1.5 flex-wrap pt-2 border-top border-light-subtle">
                 
                 <!-- 1. Ngành nghề -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.categoryId != null} ? 'active' : ''">
-                        <i class="bi bi-grid-fill"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.categoryId != null} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-grid-fill text-muted" style="font-size: 11px;"></i>
                         <span>Ngành nghề</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1" style="max-height: 280px; overflow-y: auto;">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('categoryId', '')"
-                               th:classappend="${searchDTO.categoryId == null} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('categoryId', '')"
+                               th:classappend="${searchDTO.categoryId == null} ? 'active fw-bold' : ''">
                                 <span>Tất cả ngành nghề</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.categoryId == null}"></i>
                             </a>
                         </li>
                         <li th:each="cat : ${categories}">
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" 
-                               th:onclick="'applyFilter(\'categoryId\', \'' + ${cat.id} + '\')'"
-                               th:classappend="${searchDTO.categoryId == cat.id} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" 
+                                th:onclick="'applyFilter(\'categoryId\', \'' + ${cat.id} + '\')'"
+                                th:classappend="${searchDTO.categoryId == cat.id} ? 'active fw-bold' : ''">
                                 <span th:text="${cat.name}">Tên ngành nghề</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.categoryId == cat.id}"></i>
                             </a>
                         </li>
                     </ul>
@@ -93,39 +69,34 @@
 
                 <!-- 2. Cấp bậc -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.level != null and !searchDTO.level.isEmpty()} ? 'active' : ''">
-                        <i class="bi bi-stack"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.level != null and !searchDTO.level.isEmpty()} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-stack text-muted" style="font-size: 11px;"></i>
                         <span>Cấp bậc</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('level', '')"
-                               th:classappend="${searchDTO.level == null or searchDTO.level.isEmpty()} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('level', '')"
+                               th:classappend="${searchDTO.level == null or searchDTO.level.isEmpty()} ? 'active fw-bold' : ''">
                                 <span>Tất cả cấp bậc</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.level == null or searchDTO.level.isEmpty()}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('level', 'thực tập')"
-                               th:classappend="${searchDTO.level == 'thực tập'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('level', 'thực tập')"
+                               th:classappend="${searchDTO.level == 'thực tập'} ? 'active fw-bold' : ''">
                                 <span>Thực tập sinh (Intern)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.level == 'thực tập'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('level', 'nhân viên')"
-                               th:classappend="${searchDTO.level == 'nhân viên'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('level', 'nhân viên')"
+                               th:classappend="${searchDTO.level == 'nhân viên'} ? 'active fw-bold' : ''">
                                 <span>Nhân viên (Staff)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.level == 'nhân viên'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('level', 'trưởng')"
-                               th:classappend="${searchDTO.level == 'trưởng'} ? 'active' : ''">
-                                <span>Trưởng ca / Giám sát</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.level == 'trưởng'}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('level', 'quản lý')"
+                               th:classappend="${searchDTO.level == 'quản lý'} ? 'active fw-bold' : ''">
+                                <span>Trưởng nhóm / Quản lý ca</span>
                             </a>
                         </li>
                     </ul>
@@ -133,39 +104,34 @@
 
                 <!-- 3. Kinh nghiệm -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.experience != null and !searchDTO.experience.isEmpty()} ? 'active' : ''">
-                        <i class="bi bi-stopwatch"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.experience != null and !searchDTO.experience.isEmpty()} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-briefcase text-muted" style="font-size: 11px;"></i>
                         <span>Kinh nghiệm</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('experience', '')"
-                               th:classappend="${searchDTO.experience == null or searchDTO.experience.isEmpty()} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('experience', '')"
+                               th:classappend="${searchDTO.experience == null or searchDTO.experience.isEmpty()} ? 'active fw-bold' : ''">
                                 <span>Tất cả kinh nghiệm</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.experience == null or searchDTO.experience.isEmpty()}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('experience', 'không yêu cầu')"
-                               th:classappend="${searchDTO.experience == 'không yêu cầu'} ? 'active' : ''">
-                                <span>Không yêu cầu kinh nghiệm</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.experience == 'không yêu cầu'}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('experience', 'chưa có kinh nghiệm')"
+                               th:classappend="${searchDTO.experience == 'chưa có kinh nghiệm'} ? 'active fw-bold' : ''">
+                                <span>Chưa có kinh nghiệm</span>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('experience', 'dưới 1 năm')"
-                               th:classappend="${searchDTO.experience == 'dưới 1 năm'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('experience', 'dưới 1 năm')"
+                               th:classappend="${searchDTO.experience == 'dưới 1 năm'} ? 'active fw-bold' : ''">
                                 <span>Dưới 1 năm</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.experience == 'dưới 1 năm'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('experience', '1 năm')"
-                               th:classappend="${searchDTO.experience == '1 năm'} ? 'active' : ''">
-                                <span>1 - 2 năm kinh nghiệm</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.experience == '1 năm'}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('experience', '1 - 2 năm')"
+                               th:classappend="${searchDTO.experience == '1 - 2 năm'} ? 'active fw-bold' : ''">
+                                <span>1 - 2 năm</span>
                             </a>
                         </li>
                     </ul>
@@ -173,39 +139,34 @@
 
                 <!-- 4. Mức lương -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.salary != null and !searchDTO.salary.isEmpty()} ? 'active' : ''">
-                        <i class="bi bi-cash-coin"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.salary != null and !searchDTO.salary.isEmpty()} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-cash-stack text-muted" style="font-size: 11px;"></i>
                         <span>Mức lương</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('salary', '')"
-                               th:classappend="${searchDTO.salary == null or searchDTO.salary.isEmpty()} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('salary', '')"
+                               th:classappend="${searchDTO.salary == null or searchDTO.salary.isEmpty()} ? 'active fw-bold' : ''">
                                 <span>Tất cả mức lương</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.salary == null or searchDTO.salary.isEmpty()}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('salary', 'giờ')"
-                               th:classappend="${searchDTO.salary == 'giờ'} ? 'active' : ''">
-                                <span>Lương theo giờ (20k - 38k/h)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.salary == 'giờ'}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('salary', 'giờ')"
+                               th:classappend="${searchDTO.salary == 'giờ'} ? 'active fw-bold' : ''">
+                                <span>Lương theo giờ (20k - 35k/h)</span>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('salary', 'tháng')"
-                               th:classappend="${searchDTO.salary == 'tháng'} ? 'active' : ''">
-                                <span>Lương theo tháng (5 - 8 triệu)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.salary == 'tháng'}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('salary', 'tháng')"
+                               th:classappend="${searchDTO.salary == 'tháng'} ? 'active fw-bold' : ''">
+                                <span>Lương tháng (5 - 8 triệu)</span>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('salary', 'thỏa thuận')"
-                               th:classappend="${searchDTO.salary == 'thỏa thuận'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('salary', 'thỏa thuận')"
+                               th:classappend="${searchDTO.salary == 'thỏa thuận'} ? 'active fw-bold' : ''">
                                 <span>Lương thỏa thuận</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.salary == 'thỏa thuận'}"></i>
                             </a>
                         </li>
                     </ul>
@@ -213,39 +174,28 @@
 
                 <!-- 5. Học vấn -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.education != null and !searchDTO.education.isEmpty()} ? 'active' : ''">
-                        <i class="bi bi-mortarboard-fill"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.education != null and !searchDTO.education.isEmpty()} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-mortarboard-fill text-muted" style="font-size: 11px;"></i>
                         <span>Học vấn</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('education', '')"
-                               th:classappend="${searchDTO.education == null or searchDTO.education.isEmpty()} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('education', '')"
+                               th:classappend="${searchDTO.education == null or searchDTO.education.isEmpty()} ? 'active fw-bold' : ''">
                                 <span>Tất cả học vấn</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.education == null or searchDTO.education.isEmpty()}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('education', 'sinh viên')"
-                               th:classappend="${searchDTO.education == 'sinh viên'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('education', 'sinh viên')"
+                               th:classappend="${searchDTO.education == 'sinh viên'} ? 'active fw-bold' : ''">
                                 <span>Sinh viên ĐH / Cao đẳng</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.education == 'sinh viên'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('education', 'thpt')"
-                               th:classappend="${searchDTO.education == 'thpt'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('education', 'thpt')"
+                               th:classappend="${searchDTO.education == 'thpt'} ? 'active fw-bold' : ''">
                                 <span>Tốt nghiệp THPT</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.education == 'thpt'}"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('education', 'không yêu cầu')"
-                               th:classappend="${searchDTO.education == 'không yêu cầu'} ? 'active' : ''">
-                                <span>Không yêu cầu bằng cấp</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.education == 'không yêu cầu'}"></i>
                             </a>
                         </li>
                     </ul>
@@ -253,100 +203,75 @@
 
                 <!-- 6. Loại công việc -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.jobType != null and !searchDTO.jobType.isEmpty()} ? 'active' : ''">
-                        <i class="bi bi-briefcase-fill"></i>
-                        <span>Loại công việc</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.jobType != null and !searchDTO.jobType.isEmpty()} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-clock text-muted" style="font-size: 11px;"></i>
+                        <span>Hình thức</span>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('jobType', '')"
-                               th:classappend="${searchDTO.jobType == null or searchDTO.jobType.isEmpty()} ? 'active' : ''">
-                                <span>Tất cả loại công việc</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.jobType == null or searchDTO.jobType.isEmpty()}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('jobType', '')"
+                               th:classappend="${searchDTO.jobType == null or searchDTO.jobType.isEmpty()} ? 'active fw-bold' : ''">
+                                <span>Tất cả hình thức</span>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('jobType', 'Part-time')"
-                               th:classappend="${searchDTO.jobType == 'Part-time'} ? 'active' : ''">
-                                <span>Bán thời gian (Part-time)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.jobType == 'Part-time'}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('jobType', 'Part-time')"
+                               th:classappend="${searchDTO.jobType == 'Part-time'} ? 'active fw-bold' : ''">
+                                <span>Part-time (Bán thời gian)</span>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('jobType', 'Internship')"
-                               th:classappend="${searchDTO.jobType == 'Internship'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('jobType', 'Internship')"
+                               th:classappend="${searchDTO.jobType == 'Internship'} ? 'active fw-bold' : ''">
                                 <span>Thực tập sinh (Internship)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.jobType == 'Internship'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('jobType', 'Ca xoay')"
-                               th:classappend="${searchDTO.jobType == 'Ca xoay'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('jobType', 'Ca xoay')"
+                               th:classappend="${searchDTO.jobType == 'Ca xoay'} ? 'active fw-bold' : ''">
                                 <span>Ca xoay linh hoạt</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.jobType == 'Ca xoay'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('jobType', 'Remote')"
-                               th:classappend="${searchDTO.jobType == 'Remote'} ? 'active' : ''">
-                                <span>Việc làm từ xa (Remote)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.jobType == 'Remote'}"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('jobType', 'Full-time')"
-                               th:classappend="${searchDTO.jobType == 'Full-time'} ? 'active' : ''">
-                                <span>Toàn thời gian (Full-time)</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.jobType == 'Full-time'}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('jobType', 'Full-time')"
+                               th:classappend="${searchDTO.jobType == 'Full-time'} ? 'active fw-bold' : ''">
+                                <span>Full-time (Toàn thời gian)</span>
                             </a>
                         </li>
                     </ul>
                 </div>
 
-                <!-- 7. Đăng trong -->
+                <!-- 7. Thời gian đăng -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.postedWithin != null and !searchDTO.postedWithin.isEmpty()} ? 'active' : ''">
-                        <i class="bi bi-calendar-event"></i>
-                        <span>Đăng trong</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.postedWithin != null and !searchDTO.postedWithin.isEmpty()} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-calendar-event text-muted" style="font-size: 11px;"></i>
+                        <span>Thời gian</span>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('postedWithin', '')"
-                               th:classappend="${searchDTO.postedWithin == null or searchDTO.postedWithin.isEmpty()} ? 'active' : ''">
-                                <span>Tất cả thời gian</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.postedWithin == null or searchDTO.postedWithin.isEmpty()}"></i>
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('postedWithin', '')"
+                               th:classappend="${searchDTO.postedWithin == null or searchDTO.postedWithin.isEmpty()} ? 'active fw-bold' : ''">
+                                <span>Mọi thời gian</span>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('postedWithin', '1d')"
-                               th:classappend="${searchDTO.postedWithin == '1d'} ? 'active' : ''">
-                                <span>24 giờ qua</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.postedWithin == '1d'}"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('postedWithin', '3d')"
-                               th:classappend="${searchDTO.postedWithin == '3d'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('postedWithin', '3d')"
+                               th:classappend="${searchDTO.postedWithin == '3d'} ? 'active fw-bold' : ''">
                                 <span>3 ngày qua</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.postedWithin == '3d'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('postedWithin', '7d')"
-                               th:classappend="${searchDTO.postedWithin == '7d'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('postedWithin', '7d')"
+                               th:classappend="${searchDTO.postedWithin == '7d'} ? 'active fw-bold' : ''">
                                 <span>7 ngày qua</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.postedWithin == '7d'}"></i>
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('postedWithin', '30d')"
-                               th:classappend="${searchDTO.postedWithin == '30d'} ? 'active' : ''">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('postedWithin', '30d')"
+                               th:classappend="${searchDTO.postedWithin == '30d'} ? 'active fw-bold' : ''">
                                 <span>30 ngày qua</span>
-                                <i class="bi bi-check2" th:if="${searchDTO.postedWithin == '30d'}"></i>
                             </a>
                         </li>
                     </ul>
@@ -354,20 +279,19 @@
 
                 <!-- 8. Lọc theo Công ty (Dữ liệu động từ DB) -->
                 <div class="dropdown">
-                    <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.keyword != null and !searchDTO.keyword.isEmpty() and employers != null and !#lists.isEmpty(employers.?[companyName != null and companyName.toLowerCase().contains(#root.searchDTO.keyword.toLowerCase())])} ? 'active' : ''">
-                        <i class="bi bi-buildings"></i>
+                    <button class="btn btn-sm btn-light border rounded-pill dropdown-toggle px-2.5 py-1 fw-medium d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            th:style="${searchDTO.keyword != null and !searchDTO.keyword.isEmpty() and employers != null and !#lists.isEmpty(employers.?[companyName != null and companyName.toLowerCase().contains(#root.searchDTO.keyword.toLowerCase())])} ? 'background-color: #EFF6FF; border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; font-size: 12.5px;' : 'color: #334155; font-size: 12.5px;'">
+                        <i class="bi bi-buildings text-muted" style="font-size: 11px;"></i>
                         <span>Công ty</span>
-                        <i class="bi bi-chevron-down filter-pill-chevron"></i>
                     </button>
-                    <ul class="dropdown-menu filter-dropdown-menu">
+                    <ul class="dropdown-menu shadow-lg border-0 rounded-3 mt-1 py-1" style="max-height: 280px; overflow-y: auto;">
                         <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('keyword', '')">
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)" onclick="applyFilter('keyword', '')">
                                 <span>Tất cả công ty</span>
                             </a>
                         </li>
                         <li th:each="emp : ${employers}">
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)"
+                            <a class="dropdown-item py-1.5 small" href="javascript:void(0)"
                                th:attr="data-company=${emp.companyName}"
                                onclick="applyFilter('keyword', this.getAttribute('data-company'))">
                                 <span th:text="${emp.companyName}">Tên công ty</span>
@@ -377,11 +301,10 @@
                 </div>
 
                 <!-- Nút Xóa lọc nếu có filter đang kích hoạt -->
-                <a th:if="${searchDTO.hasActiveFilters()}" th:href="@{/jobs}" class="filter-pill-clear-btn" title="Xóa tất cả bộ lọc">
+                <a th:if="${searchDTO.hasActiveFilters()}" th:href="@{/jobs}" class="btn btn-sm btn-outline-danger rounded-pill px-2.5 py-1 ms-auto fw-semibold d-inline-flex align-items-center gap-1" title="Xóa tất cả bộ lọc" style="font-size: 12px;">
                     <i class="bi bi-x-circle-fill"></i>
                     <span>Xóa lọc</span>
                 </a>
-
             </div>
         </form>
     </div>
@@ -407,108 +330,113 @@
         }
     </script>
 
-    <!-- Job Results Count & Pagination Summary -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <!-- Job Results Count & Summary Bar -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 px-1">
         <div>
-            <h5 class="fw-bold mb-1">
-                Tuyển dụng <span class="text-primary fw-bolder" th:text="${totalElements}">0</span> việc làm mới nhất
+            <h5 class="fw-bold mb-0.5" style="color: #102B50;">
+                Tìm thấy <span class="text-primary fw-bolder" th:text="${totalElements}">0</span> cơ hội việc làm phù hợp
             </h5>
-            <p class="text-muted small mb-0">Việc làm part-time, ca xoay &amp; thực tập có trợ cấp dành riêng cho sinh viên TP. Cần Thơ</p>
+            <p class="text-muted small mb-0">Cơ hội việc làm chất lượng cao từ các doanh nghiệp và nhà tuyển dụng hàng đầu</p>
         </div>
-        <div class="text-muted small" th:if="${totalPages > 0}">
+        <div class="text-muted small fw-medium" th:if="${totalPages > 0}">
             Trang <strong class="text-dark" th:text="${currentPage + 1}">1</strong> / <span th:text="${totalPages}">1</span>
             (10 việc làm/trang)
         </div>
     </div>
 
-    <!-- Job List (Học hỏi bố cục thẻ hiện đại, thân thiện sinh viên từ Upzi) -->
+    <!-- Job List Cards (Thiết Kế Thẻ Chuyên Nghiệp, Sang Trọng) -->
     <div class="row g-3">
+        <!-- Empty State khi không tìm thấy kết quả -->
         <div class="col-12 text-center py-5" th:if="${#lists.isEmpty(jobs)}">
-            <div class="p-5 bg-white rounded-4 shadow-sm">
-                <i class="bi bi-inbox fs-1 text-muted"></i>
-                <h5 class="fw-bold mt-3 text-secondary">Không tìm thấy công việc nào phù hợp!</h5>
-                <p class="text-muted small">Hãy thử tìm kiếm với từ khóa khác hoặc xóa bớt bộ lọc.</p>
-                <a th:href="@{/jobs}" class="btn btn-outline-primary btn-sm rounded-pill px-4">Xem tất cả việc làm</a>
+            <div class="p-5 bg-white rounded-4 shadow-sm border" style="border-color: #E2E8F0 !important;">
+                <div class="mb-3">
+                    <span style="width: 64px; height: 64px; border-radius: 50%; background: #F1F5F9; display: inline-flex; align-items: center; justify-content: center; color: #94A3B8;">
+                        <i class="bi bi-inbox fs-2"></i>
+                    </span>
+                </div>
+                <h5 class="fw-bold text-dark mb-2">Không tìm thấy công việc nào phù hợp!</h5>
+                <p class="text-secondary small mb-4" style="max-width: 450px; margin: 0 auto;">Hãy thử tìm kiếm với từ khóa khác, giảm bớt điều kiện lọc hoặc xem tất cả danh mục việc làm đang tuyển.</p>
+                <a th:href="@{/jobs}" class="btn btn-primary rounded-pill px-4 fw-semibold" style="background-color: #1D4ED8;">Xem tất cả việc làm</a>
             </div>
         </div>
 
+        <!-- Render Danh Sách Thẻ Việc Làm -->
         <div class="col-12" th:each="job : ${jobs}">
-            <div class="student-job-card">
+            <div class="student-job-card" style="background: #ffffff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 22px 24px; transition: all 0.25s ease; box-shadow: 0 2px 8px rgba(16, 43, 80, 0.04);">
                 <div class="d-flex align-items-start gap-3">
                     <!-- Logo Doanh Nghiệp -->
-                    <div class="job-card-logo-wrap">
+                    <div class="job-card-logo-wrap" style="width: 58px; height: 58px; min-width: 58px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
                         <img th:if="${job.employer != null and job.employer.companyLogo != null and !job.employer.companyLogo.isEmpty()}" 
                              th:src="${job.employer.companyLogo}" 
                              onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-                             class="job-card-logo-img" alt="Logo">
+                             style="width: 100%; height: 100%; object-fit: cover;" alt="Logo">
                         <div class="job-card-logo-fallback" 
                              th:style="${job.employer != null and job.employer.companyLogo != null and !job.employer.companyLogo.isEmpty()} ? 'display:none;' : 'display:flex;'"
-                             th:text="${job.employer != null and job.employer.companyName != null and job.employer.companyName.length() >= 2 ? #strings.substring(job.employer.companyName, 0, 2).toUpperCase() : 'UW'}">
-                            UW
+                             style="width: 100%; height: 100%; background: #102B50; color: #ffffff; font-weight: 800; font-size: 17px; align-items: center; justify-content: center;"
+                             th:text="${job.employer != null and job.employer.companyName != null and job.employer.companyName.length() >= 2 ? #strings.substring(job.employer.companyName, 0, 2).toUpperCase() : 'JP'}">
+                            JP
                         </div>
                     </div>
 
                     <!-- Tiêu đề & Thông tin Doanh Nghiệp -->
                     <div class="flex-grow-1 min-w-0">
-                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                            <span class="badge bg-primary bg-opacity-10 text-primary px-2.5 py-0.5 rounded-pill fw-semibold" style="font-size:11.5px;" th:text="${job.jobType}">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1.5">
+                            <span class="badge rounded-pill fw-semibold" style="background-color: #EFF6FF; color: #1D4ED8; font-size: 11.5px; padding: 4px 10px;" th:text="${job.jobType}">
                                 Part-time
                             </span>
-                            <span class="badge bg-secondary bg-opacity-10 text-secondary px-2.5 py-0.5 rounded-pill fw-medium" style="font-size:11.5px;" 
-                                  th:text="${job.category != null ? job.category.name : 'Chung'}">
+                            <span class="badge rounded-pill fw-medium" style="background-color: #F1F5F9; color: #475569; font-size: 11.5px; padding: 4px 10px;" 
+                                  th:text="${job.category != null ? job.category.name : 'Đa ngành nghề'}">
                                 Ngành nghề
                             </span>
                         </div>
-                        <h5 class="job-card-title text-truncate">
-                            <a th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.title}">
+                        <h5 class="job-card-title mb-1 text-truncate" style="font-size: 17.5px; font-weight: 750;">
+                            <a th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.title}" style="color: #102B50; text-decoration: none; transition: color 0.15s ease;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#102B50'">
                                 Tiêu đề việc làm
                             </a>
                         </h5>
-                        <div class="job-card-company text-truncate">
-                            <i class="bi bi-building text-secondary"></i>
-                            <span th:text="${job.employer != null ? job.employer.companyName : 'Doanh nghiệp Cần Thơ'}">Tên công ty</span>
-                            <i class="bi bi-patch-check-fill text-primary" title="Doanh nghiệp đã xác thực"></i>
+                        <div class="job-card-company text-truncate d-flex align-items-center gap-1.5" style="font-size: 13.5px; color: #64748B; font-weight: 500;">
+                            <i class="bi bi-building"></i>
+                            <span th:text="${job.employer != null ? job.employer.companyName : 'Doanh nghiệp uy tín'}">Tên công ty</span>
+                            <i class="bi bi-patch-check-fill text-primary" title="Doanh nghiệp đã xác thực trên hệ thống"></i>
                         </div>
                     </div>
 
                     <!-- Nút Lưu Tin Tuyển Dụng (Bookmark) -->
-                    <button type="button" class="job-card-bookmark-btn" onclick="toggleBookmark(this)" th:data-job-id="${job.id}" title="Lưu tin việc làm này">
+                    <button type="button" class="job-card-bookmark-btn" onclick="toggleBookmark(this)" th:data-job-id="${job.id}" title="Lưu tin việc làm này"
+                            style="background: transparent; border: none; width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 19px; cursor: pointer; transition: all 0.2s ease; flex-shrink: 0;">
                         <i class="bi bi-heart"></i>
                     </button>
                 </div>
 
-                <!-- Danh Sách Thông Số Công Việc (Specs & Gen Z Badges) -->
-                <div class="job-card-specs-list mt-2">
-                    <div class="job-card-spec-item">
-                        <i class="bi bi-cash-stack text-success"></i>
-                        <span class="job-card-salary-text" th:text="${job.salaryRange}">25.000đ - 35.000đ / giờ</span>
-                        <span th:if="${job.jobType == 'Part-time'}" class="badge-student-tag tag-parttime">Phù hợp lịch học 🎓</span>
-                        <span th:if="${job.jobType == 'Internship'}" class="badge-student-tag tag-intern">Thực tập có lương 🌟</span>
-                        <span th:if="${job.jobType == 'Ca xoay'}" class="badge-student-tag tag-shift">Ca xoay linh hoạt ⚡</span>
-                        <span th:unless="${job.jobType == 'Part-time' or job.jobType == 'Internship' or job.jobType == 'Ca xoay'}" class="badge-student-tag tag-salary">Lương chuẩn sinh viên 🔥</span>
+                <!-- Danh Sách Thông Số Công Việc (Specs & Highlights) -->
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-3 pt-2.5 border-top border-light" style="font-size: 13.5px; color: #334155;">
+                    <div class="d-flex align-items-center gap-1.5">
+                        <i class="bi bi-cash-stack text-success fs-6"></i>
+                        <span class="fw-bold text-dark" th:text="${job.salaryRange}">Thỏa thuận</span>
                     </div>
-                    <div class="job-card-spec-item">
-                        <i class="bi bi-geo-alt-fill text-danger"></i>
+                    <div class="d-flex align-items-center gap-1.5 text-secondary">
+                        <i class="bi bi-geo-alt-fill text-danger fs-6"></i>
                         <span th:text="${job.location}">TP. Cần Thơ</span>
                     </div>
-                    <div class="job-card-spec-item">
-                        <i class="bi bi-clock-history text-warning"></i>
-                        <span th:text="${job.shiftSchedule != null ? job.shiftSchedule : 'Đăng ký ca theo tuần theo lịch học'}">Ca sáng (07:00 - 11:30)</span>
+                    <div class="d-flex align-items-center gap-1.5 text-secondary" th:if="${job.shiftSchedule != null}">
+                        <i class="bi bi-clock-history text-warning fs-6"></i>
+                        <span th:text="${job.shiftSchedule}">Lịch làm linh hoạt</span>
                     </div>
                 </div>
 
                 <!-- Chân Card: Trạng thái & Nút Ứng Tuyển Nhanh -->
-                <div class="job-card-footer">
-                    <div class="job-card-meta">
-                        <span class="job-urgency-badge">
-                            <i class="bi bi-lightning-charge-fill"></i>Ứng tuyển nhanh
+                <div class="d-flex align-items-center justify-content-between pt-3 mt-2 border-top border-light">
+                    <div class="d-flex align-items-center gap-2 small text-muted">
+                        <span class="badge rounded-pill" style="background-color: #FEF3C7; color: #B45309; font-size: 11px; padding: 4px 8px;">
+                            <i class="bi bi-lightning-charge-fill me-1"></i>Tuyển gấp
                         </span>
-                        <span class="d-none d-sm-inline text-muted">•</span>
+                        <span class="d-none d-sm-inline">•</span>
                         <span class="d-none d-sm-inline" th:if="${job.deadline != null}">
                             <i class="bi bi-calendar-check me-1"></i>Hạn nộp: <span th:text="${#temporals.format(job.deadline, 'dd/MM/yyyy')}">20/12/2026</span>
                         </span>
                     </div>
-                    <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn-job-apply-card">
+                    <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-sm rounded-pill px-3.5 py-1.5 fw-semibold text-white shadow-sm d-inline-flex align-items-center gap-1.5" 
+                       style="background-color: #1D4ED8; font-size: 13px; text-decoration: none;">
                         <span>Ứng tuyển ngay</span>
                         <i class="bi bi-arrow-right"></i>
                     </a>
@@ -517,27 +445,83 @@
         </div>
     </div>
 
+    <!-- Script Bookmark với LocalStorage & Toast thông báo -->
     <script>
+        function getSavedJobs() {
+            try {
+                return JSON.parse(localStorage.getItem('jobportal_saved_jobs') || '[]');
+            } catch(e) { return []; }
+        }
+        function setSavedJobs(jobs) {
+            try {
+                localStorage.setItem('jobportal_saved_jobs', JSON.stringify(jobs));
+            } catch(e) {}
+        }
+        function showBookmarkToast(message) {
+            var toast = document.getElementById('bookmarkToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'bookmarkToast';
+                toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#102B50;color:#ffffff;padding:12px 20px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(16,43,80,0.25);z-index:9999;transition:all 0.3s ease;display:flex;align-items:center;gap:8px;';
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = '<i class="bi bi-bookmark-check-fill text-warning"></i> ' + message;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+            setTimeout(function() {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+            }, 2600);
+        }
         function toggleBookmark(btn) {
+            var jobId = btn.getAttribute('data-job-id');
             var icon = btn.querySelector('i');
+            var saved = getSavedJobs();
             if (icon.classList.contains('bi-heart')) {
                 icon.classList.remove('bi-heart');
                 icon.classList.add('bi-heart-fill');
+                icon.style.color = '#EF4444';
                 btn.classList.add('active');
+                if (jobId && !saved.includes(jobId)) {
+                    saved.push(jobId);
+                    setSavedJobs(saved);
+                }
+                showBookmarkToast('Đã lưu việc làm vào danh sách quan tâm!');
             } else {
                 icon.classList.remove('bi-heart-fill');
                 icon.classList.add('bi-heart');
+                icon.style.color = '#94A3B8';
                 btn.classList.remove('active');
+                if (jobId) {
+                    saved = saved.filter(function(id) { return id !== jobId; });
+                    setSavedJobs(saved);
+                }
+                showBookmarkToast('Đã bỏ lưu việc làm khỏi danh sách!');
             }
         }
+        document.addEventListener('DOMContentLoaded', function() {
+            var saved = getSavedJobs();
+            document.querySelectorAll('.job-card-bookmark-btn').forEach(function(btn) {
+                var jId = btn.getAttribute('data-job-id');
+                if (jId && saved.includes(jId)) {
+                    var icon = btn.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('bi-heart');
+                        icon.classList.add('bi-heart-fill');
+                        icon.style.color = '#EF4444';
+                    }
+                    btn.classList.add('active');
+                }
+            });
+        });
     </script>
 
-    <!-- Phân Trang (Pagination 10 jobs/trang) -->
-    <nav th:if="${totalPages > 1}" aria-label="Job pagination" class="mt-4 pt-2">
-        <ul class="pagination justify-content-center flex-wrap gap-1 mb-0">
+    <!-- Phân Trang (Pagination) -->
+    <nav th:if="${totalPages > 1}" aria-label="Job pagination" class="mt-4 pt-3">
+        <ul class="pagination justify-content-center flex-wrap gap-1.5 mb-0">
             <!-- Nút Về Trang Đầu -->
             <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
-                <a class="page-link rounded-3 px-3 shadow-sm"
+                <a class="page-link rounded-3 px-3 shadow-sm border"
                    th:href="@{/jobs(page=0, keyword=${searchDTO.keyword}, categoryId=${searchDTO.categoryId}, level=${searchDTO.level}, experience=${searchDTO.experience}, salary=${searchDTO.salary}, education=${searchDTO.education}, jobType=${searchDTO.jobType}, postedWithin=${searchDTO.postedWithin})}"
                    title="Trang đầu">
                     <i class="bi bi-chevron-double-left"></i>
@@ -546,7 +530,7 @@
 
             <!-- Nút Trang Trước -->
             <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
-                <a class="page-link rounded-3 px-3 shadow-sm"
+                <a class="page-link rounded-3 px-3 shadow-sm border"
                    th:href="@{/jobs(page=${currentPage - 1}, keyword=${searchDTO.keyword}, categoryId=${searchDTO.categoryId}, level=${searchDTO.level}, experience=${searchDTO.experience}, salary=${searchDTO.salary}, education=${searchDTO.education}, jobType=${searchDTO.jobType}, postedWithin=${searchDTO.postedWithin})}">
                     <i class="bi bi-chevron-left me-1"></i>Trước
                 </a>
@@ -555,14 +539,15 @@
             <!-- Danh Sách Các Số Trang -->
             <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
                 th:classappend="${currentPage == i} ? 'active'">
-                <a class="page-link rounded-3 px-3 shadow-sm fw-semibold"
+                <a class="page-link rounded-3 px-3 shadow-sm border fw-semibold"
+                   th:style="${currentPage == i} ? 'background-color: #1D4ED8; border-color: #1D4ED8; color: #ffffff;' : 'color: #102B50;'"
                    th:href="@{/jobs(page=${i}, keyword=${searchDTO.keyword}, categoryId=${searchDTO.categoryId}, level=${searchDTO.level}, experience=${searchDTO.experience}, salary=${searchDTO.salary}, education=${searchDTO.education}, jobType=${searchDTO.jobType}, postedWithin=${searchDTO.postedWithin})}"
                    th:text="${i + 1}">1</a>
             </li>
 
             <!-- Nút Trang Kế Tiếp -->
             <li class="page-item" th:classappend="${currentPage >= totalPages - 1} ? 'disabled'">
-                <a class="page-link rounded-3 px-3 shadow-sm"
+                <a class="page-link rounded-3 px-3 shadow-sm border"
                    th:href="@{/jobs(page=${currentPage + 1}, keyword=${searchDTO.keyword}, categoryId=${searchDTO.categoryId}, level=${searchDTO.level}, experience=${searchDTO.experience}, salary=${searchDTO.salary}, education=${searchDTO.education}, jobType=${searchDTO.jobType}, postedWithin=${searchDTO.postedWithin})}">
                     Sau<i class="bi bi-chevron-right ms-1"></i>
                 </a>
@@ -570,7 +555,7 @@
 
             <!-- Nút Đến Trang Cuối -->
             <li class="page-item" th:classappend="${currentPage >= totalPages - 1} ? 'disabled'">
-                <a class="page-link rounded-3 px-3 shadow-sm"
+                <a class="page-link rounded-3 px-3 shadow-sm border"
                    th:href="@{/jobs(page=${totalPages - 1}, keyword=${searchDTO.keyword}, categoryId=${searchDTO.categoryId}, level=${searchDTO.level}, experience=${searchDTO.experience}, salary=${searchDTO.salary}, education=${searchDTO.education}, jobType=${searchDTO.jobType}, postedWithin=${searchDTO.postedWithin})}"
                    title="Trang cuối">
                     <i class="bi bi-chevron-double-right"></i>
@@ -580,6 +565,7 @@
     </nav>
 </div>
 
+<!-- Footer dùng chung toàn hệ thống -->
 <footer th:replace="~{common/footer :: footer}"></footer>
 </body>
 </html>

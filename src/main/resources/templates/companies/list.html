@@ -15,27 +15,46 @@
     </nav>
 
     <!-- Banner Danh bạ Doanh Nghiệp -->
-    <div class="card border-0 rounded-4 shadow-sm mb-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff;">
-        <div class="card-body p-4 p-md-5">
+    <div class="companies-banner-card mb-4">
+        <!-- Background Real Photo (Toà nhà & tập đoàn hiện đại, hiển thị sắc nét) -->
+        <img th:src="@{/images/company-banner.jpg}" alt="Tập đoàn doanh nghiệp đối tác" class="companies-banner-bg">
+        <div class="companies-banner-overlay"></div>
+        
+        <div class="companies-banner-content p-4 p-md-5">
             <div class="row align-items-center">
-                <div class="col-12 col-md-8">
-                    <span class="badge bg-warning text-dark px-3 py-1.5 rounded-pill fw-bold mb-3">
-                        <i class="bi bi-patch-check-fill me-1"></i>ĐỐI TÁC CHÍNH THỨC TẠI TP. CẦN THƠ
-                    </span>
-                    <h2 class="fw-bold text-white mb-2">Khám Phá Các Nhà Tuyển Dụng Hàng Đầu</h2>
-                    <p class="text-white-50 mb-4" style="max-width: 600px; font-size: 14.5px;">
-                        Danh sách các chuỗi nhà hàng, quán cà phê, công ty công nghệ và hệ thống giáo dục tại TP. Cần Thơ đã được Super Admin kiểm duyệt minh bạch, an toàn cho sinh viên làm việc.
+                <div class="col-12 col-lg-7">
+                    <div class="companies-banner-badge">
+                        <i class="bi bi-patch-check-fill text-primary"></i>
+                        <span>ĐỐI TÁC DOANH NGHIỆP XÁC THỰC</span>
+                    </div>
+                    <h2 class="companies-banner-title">Khám Phá Các Nhà Tuyển Dụng Hàng Đầu</h2>
+                    <p class="companies-banner-desc">
+                        Danh sách các doanh nghiệp, tập đoàn công nghệ và chuỗi thương hiệu uy tín trên hệ thống JOB PORTAL đã được kiểm duyệt minh bạch, an toàn cho ứng viên ứng tuyển.
                     </p>
-                    <form th:action="@{/companies}" method="get" class="d-flex gap-2" style="max-width: 500px;">
-                        <div class="input-group">
-                            <span class="input-group-text bg-white border-0 text-muted"><i class="bi bi-search"></i></span>
-                            <input type="text" name="keyword" th:value="${keyword}" class="form-control border-0 py-2.5" placeholder="Tìm tên công ty, quán cafe, quận/huyện...">
-                            <button type="submit" class="btn btn-primary px-4 fw-bold">Tìm Kiếm</button>
+                    <form th:action="@{/companies}" method="get" class="companies-search-form">
+                        <div class="input-group companies-search-wrap">
+                            <span class="input-group-text bg-transparent border-0 text-muted ps-3"><i class="bi bi-search"></i></span>
+                            <input type="text" name="keyword" th:value="${keyword}" class="form-control" placeholder="Tìm tên công ty, lĩnh vực hoạt động, địa điểm...">
+                            <button type="submit" class="btn btn-search">Tìm Kiếm</button>
                         </div>
                     </form>
                 </div>
-                <div class="col-12 col-md-4 text-center mt-4 mt-md-0 d-none d-md-block">
-                    <i class="bi bi-buildings text-white-50" style="font-size: 120px; opacity: 0.3;"></i>
+                <div class="col-12 col-lg-5 d-none d-lg-flex justify-content-end align-items-center pe-lg-3">
+                    <div class="companies-floating-stat-badge">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <span class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-25 text-primary rounded-3 p-2">
+                                <i class="bi bi-buildings-fill fs-4"></i>
+                            </span>
+                            <div>
+                                <h6 class="fw-bold text-white mb-0"><span th:text="${totalCompanies}">0</span> Doanh Nghiệp</h6>
+                                <span class="text-white-50 small">Tuyển dụng trên sàn UniWork</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 pt-2 border-top border-white border-opacity-10 small fw-semibold">
+                            <i class="bi bi-patch-check-fill text-warning"></i>
+                            <span class="text-white-50">Đối tác doanh nghiệp xác thực</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -58,27 +77,27 @@
             </div>
         </div>
         <div th:each="comp : ${companies}" class="col-12 col-md-6 col-lg-4">
-            <div class="card h-100 border-0 rounded-4 shadow-sm hover-shadow transition" style="border: 1px solid rgba(0,0,0,0.06) !important;">
+            <div class="card h-100 border-0 rounded-4 shadow-sm hover-shadow transition company-item-card">
                 <div class="card-body p-4 d-flex flex-column">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 56px; height: 56px; min-width: 56px; background: #0284c7; font-size: 20px;">
+                        <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm company-logo-avatar">
                             <i class="bi bi-building"></i>
                         </div>
                         <div class="overflow-hidden">
                             <h6 class="fw-bold text-dark text-truncate mb-1" th:text="${comp.companyName}">Tên công ty</h6>
-                            <span th:if="${comp.status == 'APPROVED'}" class="badge bg-success-subtle text-success small" style="font-size: 10.5px;">
+                            <span th:if="${comp.status == 'APPROVED'}" class="badge bg-success-subtle text-success small company-badge-status">
                                 <i class="bi bi-check-circle-fill me-1"></i>Đã Kiểm Duyệt
                             </span>
-                            <span th:if="${comp.status == 'PENDING'}" class="badge bg-warning-subtle text-warning small" style="font-size: 10.5px;">
+                            <span th:if="${comp.status == 'PENDING'}" class="badge bg-warning-subtle text-warning small company-badge-status">
                                 <i class="bi bi-hourglass-split me-1"></i>Chờ Duyệt
                             </span>
-                            <span th:if="${comp.status == 'LOCKED'}" class="badge bg-danger-subtle text-danger small" style="font-size: 10.5px;">
+                            <span th:if="${comp.status == 'LOCKED'}" class="badge bg-danger-subtle text-danger small company-badge-status">
                                 <i class="bi bi-slash-circle-fill me-1"></i>Tạm Khóa
                             </span>
                         </div>
                     </div>
 
-                    <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;" th:text="${comp.description != null ? comp.description : 'Đơn vị tuyển dụng sinh viên làm thêm và thực tập uy tín tại TP. Cần Thơ.'}">
+                    <p class="text-secondary small mb-3 flex-grow-1 company-desc-clamp" th:text="${comp.description != null ? comp.description : 'Đơn vị tuyển dụng sinh viên làm thêm và thực tập uy tín tại TP. Cần Thơ.'}">
                         Mô tả tóm tắt về doanh nghiệp...
                     </p>
 

@@ -1,108 +1,142 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{admin/common/layout :: head('Báo Cáo Tổng Sàn Cần Thơ')}"></head>
+<head th:replace="~{admin/common/layout :: head('Báo Cáo Thống Kê Sàn')}"></head>
 <body class="employer-portal">
 
 <div class="employer-layout">
     <div th:replace="~{admin/common/layout :: sidebar('reports')}"></div>
 
     <div class="employer-main">
-        <div th:replace="~{admin/common/layout :: topbar('Báo Cáo & Thống Kê Tổng Sàn Tuyển Dụng Sinh Viên Cần Thơ')}"></div>
+        <div th:replace="~{admin/common/layout :: topbar('Báo Cáo Thống Kê Sàn')}"></div>
 
         <div class="employer-content">
+            <!-- 1. Tiêu đề và mô tả -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
-                    <h4 class="fw-bold mb-1" style="color: var(--navy-primary);">Báo Cáo Tổng Hợp Toàn Thành Phố</h4>
-                    <p class="text-secondary small mb-0">Số liệu thống kê trực tiếp từ cơ sở dữ liệu hệ thống UniWork</p>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Báo Cáo &amp; Phân Tích Thống Kê Toàn Sàn
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Số liệu thống kê trực tiếp từ cơ sở dữ liệu hệ thống UniWork
+                    </p>
                 </div>
-                <div>
-                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="window.print()">
-                        <i class="bi bi-printer me-1"></i>In báo cáo
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn-act btn-act-reset px-3 py-2" onclick="window.print()">
+                        In báo cáo
                     </button>
                 </div>
             </div>
 
-            <!-- 4 Thống kê chính (100% từ Database) -->
+            <!-- 2. Các Chỉ Số Tổng Hợp (100% từ DB) -->
             <div class="row g-3 mb-4">
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Doanh Nghiệp</div>
-                        <div class="display-5 fw-bold text-dark" th:text="${totalCompanies}">0</div>
-                        <div class="small text-muted mt-2">Đơn vị đăng ký trên sàn</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Doanh Nghiệp</div>
+                        <div class="stat-kpi-value" th:text="${totalCompanies}">0</div>
+                        <p class="stat-kpi-desc">Đơn vị đăng ký trên sàn</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Tin Tuyển Dụng</div>
-                        <div class="display-5 fw-bold text-primary" th:text="${totalJobs}">0</div>
-                        <div class="small text-muted mt-2">Bài đăng hiện có</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Tin Tuyển Dụng</div>
+                        <div class="stat-kpi-value" style="color: var(--navy-primary);" th:text="${totalJobs}">0</div>
+                        <p class="stat-kpi-desc">Bài đăng hiện có</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Lượt Ứng Tuyển</div>
-                        <div class="display-5 fw-bold text-warning" th:text="${totalApplications}">0</div>
-                        <div class="small text-muted mt-2">Hồ sơ đã nộp trên sàn</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Lượt Nộp Đơn Ứng Tuyển</div>
+                        <div class="stat-kpi-value" style="color: var(--brand-gold);" th:text="${totalApplications}">0</div>
+                        <p class="stat-kpi-desc">Hồ sơ đã nộp trên sàn</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
-                    <div class="portal-card mb-0 text-center p-4 border-success border">
-                        <div class="text-success small text-uppercase fw-bold mb-2">Tỷ Lệ Được Nhận Việc</div>
-                        <div class="display-5 fw-bold text-success" th:text="${employedRate}">0%</div>
-                        <div class="small text-muted mt-2">Tính theo đơn đã duyệt nhận</div>
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-success);">Tỷ Lệ Nhận Việc Thành Công</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${employedRate}">0%</div>
+                        <p class="stat-kpi-desc">Tính theo đơn đã duyệt nhận</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Bảng phân bố theo khu vực & loại hình thực tế -->
+            <!-- 3. Khu Vực Biểu Đồ Analytics (100% từ DB) -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-lg-7">
+                    <div class="portal-card mb-0 h-100">
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Tăng Trưởng Tài Khoản Sinh Viên &amp; Doanh Nghiệp (6 Tháng)</h6>
+                            <span class="badge-status badge-neutral">Dữ liệu thực tế</span>
+                        </div>
+                        <div class="portal-card-body">
+                            <canvas id="growthAnalyticsChart" style="max-height: 270px; width: 100%;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="portal-card mb-0 h-100">
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Cơ Cấu Ngành Nghề Tuyển Dụng</h6>
+                        </div>
+                        <div class="portal-card-body d-flex flex-column justify-content-center">
+                            <canvas id="jobCategoryChart" style="max-height: 220px; width: 100%;"></canvas>
+                            <div class="mt-3 pt-3 border-top text-center small text-secondary">
+                                Thống kê dựa trên <strong th:text="${totalJobs}">0</strong> tin tuyển dụng hiện có trong hệ thống
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Thống Kê Địa Bàn & Cơ Cấu Làm Việc (100% từ DB) -->
             <div class="row g-4">
                 <div class="col-12 col-lg-7">
-                    <div class="portal-card mb-0">
+                    <div class="portal-card mb-0 h-100">
                         <div class="portal-card-header">
-                            <h6 class="fw-bold mb-0">Phân Bố Tin Tuyển Dụng Theo Khu Vực Cần Thơ</h6>
+                            <h6 class="portal-card-title">Phân Bố Tin Tuyển Dụng Theo Khu Vực Cần Thơ</h6>
                         </div>
                         <div class="portal-card-body">
                             <div class="d-flex flex-column gap-3">
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Ninh Kiều</span>
-                                        <span class="text-primary" th:text="${ninhKieuPct + '% (' + ninhKieuCount + ' tin)'}">0% (0 tin)</span>
+                                        <span class="text-dark">Quận Ninh Kiều</span>
+                                        <span style="color: var(--navy-primary);" th:text="${ninhKieuPct + '% (' + ninhKieuCount + ' tin)'}">0% (0 tin)</span>
                                     </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-primary" role="progressbar" th:style="'width: ' + ${ninhKieuPct} + '%;'"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Cái Răng</span>
-                                        <span class="text-info" th:text="${caiRangPct + '% (' + caiRangCount + ' tin)'}">0% (0 tin)</span>
-                                    </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-info" role="progressbar" th:style="'width: ' + ${caiRangPct} + '%;'"></div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" th:style="'width: ' + ${ninhKieuPct} + '%; background: var(--navy-primary); border-radius: var(--radius-pill);'"></div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Bình Thủy</span>
-                                        <span class="text-success" th:text="${binhThuyPct + '% (' + binhThuyCount + ' tin)'}">0% (0 tin)</span>
+                                        <span class="text-dark">Quận Cái Răng</span>
+                                        <span style="color: var(--brand-gold);" th:text="${caiRangPct + '% (' + caiRangCount + ' tin)'}">0% (0 tin)</span>
                                     </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-success" role="progressbar" th:style="'width: ' + ${binhThuyPct} + '%;'"></div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" th:style="'width: ' + ${caiRangPct} + '%; background: var(--brand-gold); border-radius: var(--radius-pill);'"></div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận/Huyện Khác</span>
+                                        <span class="text-dark">Quận Bình Thủy</span>
+                                        <span style="color: #64748B;" th:text="${binhThuyPct + '% (' + binhThuyCount + ' tin)'}">0% (0 tin)</span>
+                                    </div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" th:style="'width: ' + ${binhThuyPct} + '%; background: #64748B; border-radius: var(--radius-pill);'"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between small fw-bold mb-1">
+                                        <span class="text-dark">Quận/Huyện Khác</span>
                                         <span class="text-secondary" th:text="${otherDistrictPct + '% (' + otherDistrictCount + ' tin)'}">0% (0 tin)</span>
                                     </div>
-                                    <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-secondary" role="progressbar" th:style="'width: ' + ${otherDistrictPct} + '%;'"></div>
+                                    <div class="progress" style="height: 8px; background: #F1F5F9; border-radius: var(--radius-pill);">
+                                        <div class="progress-bar" th:style="'width: ' + ${otherDistrictPct} + '%; background: #CBD5E1; border-radius: var(--radius-pill);'"></div>
                                     </div>
                                 </div>
                             </div>
@@ -110,27 +144,29 @@
                     </div>
                 </div>
 
-                <!-- Phân loại hình thức làm việc -->
                 <div class="col-12 col-lg-5">
-                    <div class="portal-card mb-0">
+                    <div class="portal-card mb-0 h-100">
                         <div class="portal-card-header">
-                            <h6 class="fw-bold mb-0">Cơ Cấu Hình Thức Làm Việc</h6>
+                            <h6 class="portal-card-title">Cơ Cấu Hình Thức Làm Việc</h6>
                         </div>
                         <div class="portal-card-body">
-                            <ul class="list-group list-group-flush small">
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-clock me-2 text-primary"></i>Part-time / Ca xoay linh hoạt</span>
-                                    <span class="badge bg-primary-subtle text-primary rounded-pill" th:text="${partTimePct + '%'}">0%</span>
+                            <ul class="list-group list-group-flush small" style="border: none;">
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2.5 border-bottom">
+                                    <span class="text-dark fw-medium">Part-time / Ca xoay linh hoạt</span>
+                                    <span class="badge-status badge-active" th:text="${partTimePct + '%'}">0%</span>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-laptop me-2 text-info"></i>Thực tập sinh (Internship)</span>
-                                    <span class="badge bg-info-subtle text-info rounded-pill" th:text="${internPct + '%'}">0%</span>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2.5 border-bottom">
+                                    <span class="text-dark fw-medium">Thực tập sinh doanh nghiệp (Internship)</span>
+                                    <span class="badge-status badge-neutral" th:text="${internPct + '%'}">0%</span>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-calendar-check me-2 text-success"></i>Hình thức khác</span>
-                                    <span class="badge bg-success-subtle text-success rounded-pill" th:text="${otherTypePct + '%'}">0%</span>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2.5 border-bottom">
+                                    <span class="text-dark fw-medium">Hình thức khác</span>
+                                    <span class="badge-status badge-neutral" th:text="${otherTypePct + '%'}">0%</span>
                                 </li>
                             </ul>
+                            <div class="mt-4 p-3 rounded-3 text-center small text-secondary" style="background: var(--navy-light); border: 1px solid var(--border-color); line-height: 1.6;">
+                                Tổng hợp tự động từ dữ liệu <strong th:text="${totalCompanies}">0</strong> doanh nghiệp đối tác trong cơ sở dữ liệu.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -139,6 +175,87 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
+<script th:inline="javascript">
+document.addEventListener("DOMContentLoaded", function() {
+    var growthLabels = /*[[${growthLabels}]]*/ [];
+    var growthStudents = /*[[${growthStudents}]]*/ [];
+    var growthCompanies = /*[[${growthCompanies}]]*/ [];
+    var categoryLabels = /*[[${categoryLabels}]]*/ [];
+    var categoryCounts = /*[[${categoryCounts}]]*/ [];
+
+    var ctxGrowth = document.getElementById('growthAnalyticsChart');
+    if (ctxGrowth) {
+        new Chart(ctxGrowth, {
+            type: 'bar',
+            data: {
+                labels: growthLabels,
+                datasets: [
+                    {
+                        label: 'Sinh viên mới',
+                        data: growthStudents,
+                        backgroundColor: '#172F50',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Doanh nghiệp mới',
+                        data: growthCompanies,
+                        backgroundColor: '#C6A36A',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 12, font: { family: 'Inter', size: 12 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#EDF2F7' },
+                        ticks: { stepSize: 1, precision: 0, font: { family: 'Inter', size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter', size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+
+    var ctxCat = document.getElementById('jobCategoryChart');
+    if (ctxCat) {
+        new Chart(ctxCat, {
+            type: 'pie',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    data: categoryCounts,
+                    backgroundColor: ['#172F50', '#C6A36A', '#64748B', '#CBD5E1'],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 10, font: { family: 'Inter', size: 11 } }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>

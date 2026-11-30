@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đăng Ký - Job Portal</title>
+  <!-- Google Fonts thống nhất Manrope & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/style.css}" href="css/style.css">
+  <link rel="stylesheet" th:href="@{/css/components.css}" href="css/components.css">
+  <script th:src="@{/js/components.js}" src="js/components.js" defer></script>
 </head>
 <body class="login-full-page">
   <div class="login-page-overlay">
@@ -58,56 +64,77 @@
           <div th:if="${error}" style="padding: 12px; border-radius: 6px; background-color: #fee2e2; color: #b91c1c; border: 1px solid #f87171; margin-bottom: 15px; font-size: 14px;" th:text="${error}"></div>
           <div th:if="${success}" style="padding: 12px; border-radius: 6px; background-color: #dcfce7; color: #15803d; border: 1px solid #86efac; margin-bottom: 15px; font-size: 14px;" th:text="${success}"></div>
 
-          <form class="login-main-form" th:action="@{/register}" method="POST" autocomplete="off">
+          <!-- Lucian UX/UI Prompt #025 Registration Form -->
+          <form class="login-main-form u025" th:action="@{/register}" method="POST" autocomplete="off">
             <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="regFullName">Họ và tên</label>
-                <input type="text" id="regFullName" name="fullName" th:value="${fullName}" class="form-control" placeholder="Nguyễn Văn A" required autocomplete="off">
+              <div class="u025-f">
+                <div class="u025-box">
+                  <input class="u025-in" type="text" id="regFullName" name="fullName" th:value="${fullName}" required autocomplete="name">
+                  <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                  <label class="u025-lab" for="regFullName">Họ và tên</label>
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="regUsername">Tên đăng nhập (Username)</label>
-                <input type="text" id="regUsername" name="username" th:value="${username}" class="form-control" placeholder="nguyenvana" required autocomplete="off">
+              <div class="u025-f">
+                <div class="u025-box">
+                  <input class="u025-in" type="text" id="regUsername" name="username" th:value="${username}" required autocomplete="username">
+                  <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                  <label class="u025-lab" for="regUsername">Tên đăng nhập</label>
+                </div>
               </div>
             </div>
 
             <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="regEmail">Email</label>
-                <input type="email" id="regEmail" name="email" th:value="${email}" class="form-control" placeholder="vidu@congty.com" required autocomplete="off">
+              <div class="u025-f" data-mail>
+                <div class="u025-box">
+                  <input class="u025-in" type="email" id="regEmail" name="email" th:value="${email}" required autocomplete="email" inputmode="email">
+                  <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                  <label class="u025-lab" for="regEmail">Email liên hệ</label>
+                  <span class="u025-ok" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7.3l2.7 2.7L11 4.5"/></svg></span>
+                </div>
+                <div class="u025-help"><span class="u025-msg" aria-live="polite"></span></div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="regPhone">Số điện thoại</label>
-                <input type="text" id="regPhone" name="phone" th:value="${phone}" class="form-control" placeholder="0901234567" autocomplete="off">
+              <div class="u025-f">
+                <div class="u025-box">
+                  <input class="u025-in" type="text" id="regPhone" name="phone" th:value="${phone}" autocomplete="tel">
+                  <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                  <label class="u025-lab" for="regPhone">Số điện thoại</label>
+                </div>
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="regRole">Vai trò tài khoản</label>
-              <select id="regRole" name="role" class="form-control" required>
+              <label class="form-label" for="regRole" style="font-size: 13px; font-weight: 600; color: #202B3C; margin-bottom: 4px; display: block;">Vai trò tài khoản</label>
+              <select id="regRole" name="role" class="form-control" required style="height: 52px; border-radius: 12px; border: 1.5px solid #CBD5E1; font-family: 'Inter', sans-serif; font-size: 14.5px;">
                 <option value="STUDENT" th:selected="${role == null or role == 'STUDENT'}">Tôi là Sinh viên tìm việc</option>
                 <option value="COMPANY_ADMIN" th:selected="${role == 'COMPANY_ADMIN'}">Tôi là Doanh nghiệp / Quán cafe tuyển dụng</option>
               </select>
             </div>
 
             <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="regPassword">Mật khẩu</label>
-                <input type="password" id="regPassword" name="password" class="form-control" placeholder="Tối thiểu 6 ký tự" required autocomplete="new-password">
+              <div class="u025-f">
+                <div class="u025-box">
+                  <input class="u025-in" type="password" id="regPassword" name="password" required autocomplete="new-password">
+                  <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                  <label class="u025-lab" for="regPassword">Mật khẩu (≥6 ký tự)</label>
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="regConfirmPassword">Xác nhận mật khẩu</label>
-                <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" required autocomplete="new-password">
+              <div class="u025-f">
+                <div class="u025-box">
+                  <input class="u025-in" type="password" id="regConfirmPassword" name="confirmPassword" required autocomplete="new-password">
+                  <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
+                  <label class="u025-lab" for="regConfirmPassword">Xác nhận mật khẩu</label>
+                </div>
               </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-top: 4px;">
               <label class="form-checkbox-label">
                 <input type="checkbox" id="regTerms" required checked>
                 <span>Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật</span>
               </label>
             </div>
 
-            <button type="submit" class="login-btn-submit">TẠO TÀI KHOẢN</button>
+            <button type="submit" class="login-btn-submit u025-btn">TẠO TÀI KHOẢN</button>
           </form>
 
           <p class="login-switch-prompt">

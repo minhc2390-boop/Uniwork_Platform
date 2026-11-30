@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/common/layout :: head('Hồ Sơ Quản Trị Viên')}"></head>
+<body class="employer-portal">
+
+<div class="employer-layout">
+    <div th:replace="~{admin/common/layout :: sidebar('profile')}"></div>
+
+    <div class="employer-main">
+        <div th:replace="~{admin/common/layout :: topbar('Hồ Sơ Quản Trị Viên')}"></div>
+
+        <div class="employer-content">
+            <!-- Flash Message Alerts -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #DCFCE7; color: #15803D; font-size: 13.5px;">
+                <span th:text="${success}">Thành công</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #FEE2E2; color: #B91C1C; font-size: 13.5px;">
+                <span th:text="${error}">Lỗi</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Page Heading -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Hồ Sơ &amp; Bảo Mật Quản Trị Viên Tối Cao
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Quản lý định danh tài khoản Super Admin, thiết lập bảo mật và cập nhật mật khẩu đăng nhập hệ thống
+                    </p>
+                </div>
+                <div>
+                    <span class="badge-status badge-approved py-2 px-3 fw-bold" style="font-size: 12px;">
+                        Tài khoản Super Admin hoạt động
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Cột Trái: Thông tin tài khoản & Cập nhật họ tên -->
+                <div class="col-12 col-lg-7">
+                    <div class="portal-card mb-4">
+                        <div class="portal-card-header d-flex justify-content-between align-items-center">
+                            <h6 class="portal-card-title">Thông Tin Định Danh Quản Trị</h6>
+                            <span class="badge-status badge-neutral">ID: #<span th:text="${superAdmin.id}">1</span></span>
+                        </div>
+                        <div class="portal-card-body">
+                            <form th:action="@{/admin/profile/update}" method="post">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-12 col-sm-6">
+                                        <label class="form-label small fw-semibold text-secondary">Tên đăng nhập (Username)</label>
+                                        <input type="text" class="form-control form-control-sm form-control-readonly" th:value="${superAdmin.username}" readonly>
+                                        <div class="form-text text-muted" style="font-size: 11px;">Tên định danh cố định trong hệ thống</div>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <label class="form-label small fw-semibold text-secondary">Vai trò phân quyền</label>
+                                        <input type="text" class="form-control form-control-sm form-control-readonly fw-bold text-primary" value="SUPER_ADMIN (Quản trị viên tối cao)" readonly>
+                                        <div class="form-text text-muted" style="font-size: 11px;">Toàn quyền quản trị phân hệ</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-secondary">Họ và tên hiển thị</label>
+                                    <input type="text" name="fullName" class="form-control form-control-sm" th:value="${superAdmin.fullName != null ? superAdmin.fullName : 'Quản Trị Viên Tối Cao'}" required style="font-size: 13.5px;">
+                                </div>
+
+                                <div class="row g-3 mb-4">
+                                    <div class="col-12 col-sm-6">
+                                        <label class="form-label small fw-semibold text-secondary">Địa chỉ Email</label>
+                                        <input type="email" name="email" class="form-control form-control-sm" th:value="${superAdmin.email}" style="font-size: 13.5px;">
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <label class="form-label small fw-semibold text-secondary">Số điện thoại liên hệ</label>
+                                        <input type="text" name="phone" class="form-control form-control-sm" th:value="${superAdmin.phone != null ? superAdmin.phone : '0292.7300.888'}" style="font-size: 13.5px;">
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end">
+                                    <button type="submit" class="btn-act btn-act-primary px-3 py-2 fw-semibold">
+                                        Lưu Thông Tin Cá Nhân
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Đặc quyền Quản trị viên -->
+                    <div class="portal-card">
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Phạm Vi Quyền Hạn Quản Trị Hệ Thống</h6>
+                        </div>
+                        <div class="portal-card-body">
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <div class="p-3 rounded-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                        <div class="fw-bold small text-dark mb-1">Kiểm Duyệt Sàn Toàn Diện</div>
+                                        <div class="text-secondary" style="font-size: 12px; line-height: 1.5;">
+                                            Duyệt và kích hoạt doanh nghiệp mới, thẩm định tính minh bạch tin tuyển dụng sinh viên.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="p-3 rounded-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                        <div class="fw-bold small text-dark mb-1">Chế Tài 1-Click Khóa Cơ Sở</div>
+                                        <div class="text-secondary" style="font-size: 12px; line-height: 1.5;">
+                                            Khóa ngay lập tức cơ sở có hành vi thu phí cọc hoặc lừa đảo sinh viên trên địa bàn TP. Cần Thơ.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="p-3 rounded-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                        <div class="fw-bold small text-dark mb-1">Tài Chính &amp; Gói Dịch Vụ</div>
+                                        <div class="text-secondary" style="font-size: 12px; line-height: 1.5;">
+                                            Quản lý dòng tiền nạp, duyệt gói đăng tuyển và xác nhận hóa đơn của các đối tác doanh nghiệp.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="p-3 rounded-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                        <div class="fw-bold small text-dark mb-1">Cấu Hình Vận Hành</div>
+                                        <div class="text-secondary" style="font-size: 12px; line-height: 1.5;">
+                                            Thiết lập thông số website, từ khóa nhạy cảm chặn tự động và phân quyền tài khoản quản trị.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Phải: Đổi mật khẩu & Trạng thái bảo mật -->
+                <div class="col-12 col-lg-5">
+                    <div class="portal-card mb-4">
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Đổi Mật Khẩu Đăng Nhập</h6>
+                        </div>
+                        <div class="portal-card-body">
+                            <form th:action="@{/admin/profile/change-password}" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-secondary">Mật khẩu hiện tại</label>
+                                    <input type="password" name="currentPassword" class="form-control form-control-sm" placeholder="Nhập mật khẩu đang dùng" required style="font-size: 13.5px;">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-secondary">Mật khẩu mới</label>
+                                    <input type="password" name="newPassword" class="form-control form-control-sm" placeholder="Tối thiểu 6 ký tự" minlength="6" required style="font-size: 13.5px;">
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label small fw-semibold text-secondary">Xác nhận mật khẩu mới</label>
+                                    <input type="password" name="confirmPassword" class="form-control form-control-sm" placeholder="Nhập lại mật khẩu mới" minlength="6" required style="font-size: 13.5px;">
+                                </div>
+
+                                <button type="submit" class="btn-act btn-act-reset w-100 py-2 fw-semibold justify-content-center">
+                                    Cập Nhật Mật Khẩu Mới
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Trạng thái phiên làm việc & Bảo mật -->
+                    <div class="portal-card">
+                        <div class="portal-card-header">
+                            <h6 class="portal-card-title">Trạng Thái An Ninh Phiên Đăng Nhập</h6>
+                        </div>
+                        <div class="portal-card-body">
+                            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                                <span class="small text-secondary">Mã tài khoản quản trị:</span>
+                                <span class="small fw-bold text-dark" th:text="'UID-' + ${superAdmin.id}">UID-1</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                                <span class="small text-secondary">Trạng thái xác thực:</span>
+                                <span class="badge-status badge-approved">Đã xác thực</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                                <span class="small text-secondary">Bảo vệ phiên Session:</span>
+                                <span class="small fw-semibold text-dark">60 phút</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                                <span class="small text-secondary">Giao thức bảo mật:</span>
+                                <span class="small fw-semibold text-dark">HTTPS / Strict SSL</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="small text-secondary">Ngày khởi tạo tài khoản:</span>
+                                <span class="small text-muted" th:text="${superAdmin.createdAt != null ? #temporals.format(superAdmin.createdAt, 'dd/MM/yyyy HH:mm') : '19/11/2026'}">19/11/2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,143 +1,194 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{admin/common/layout :: head('Kiểm Duyệt & Quản Lý Doanh Nghiệp')}"></head>
+<head th:replace="~{admin/common/layout :: head('Quản Lý Công Ty')}"></head>
 <body class="employer-portal">
 
 <div class="employer-layout">
     <div th:replace="~{admin/common/layout :: sidebar('companies')}"></div>
 
     <div class="employer-main">
-        <div th:replace="~{admin/common/layout :: topbar('Kiểm Duyệt & Giám Sát Doanh Nghiệp Tuyển Dụng')}"></div>
+        <div th:replace="~{admin/common/layout :: topbar('Quản Lý Công Ty')}"></div>
 
         <div class="employer-content">
-            <!-- Thông báo flash -->
-            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
-                <i class="bi bi-check-circle-fill me-2"></i><span th:text="${success}">Thành công</span>
+            <!-- Flash Message Alerts -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #DCFCE7; color: #15803D; font-size: 13.5px;">
+                <span th:text="${success}">Thành công</span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-            <div th:if="${warning}" class="alert alert-warning alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${warning}">Cảnh báo</span>
+            <div th:if="${warning}" class="alert alert-warning alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #FEF3C7; color: #B45309; font-size: 13.5px;">
+                <span th:text="${warning}">Cảnh báo</span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
-                <i class="bi bi-x-circle-fill me-2"></i><span th:text="${error}">Lỗi</span>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-none border-0 mb-4" role="alert" style="background: #FEE2E2; color: #B91C1C; font-size: 13.5px;">
+                <span th:text="${error}">Lỗi</span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
 
-            <!-- Header & Filter Tabs -->
+            <!-- 1. Tiêu đề và mô tả -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
-                    <h4 class="fw-bold mb-1" style="color: var(--navy-primary);">Quản Lý & Kiểm Duyệt Doanh Nghiệp</h4>
-                    <p class="text-secondary small mb-0">Phê duyệt đối tác mới tại Cần Thơ và kích hoạt chế tài 1-click khóa cơ sở nếu phát hiện tin đa cấp / lừa đảo</p>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Quản Lý &amp; Kiểm Duyệt Doanh Nghiệp
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Phê duyệt hồ sơ đối tác pháp nhân, giám sát hoạt động tuyển dụng và kích hoạt chế tài bảo vệ sinh viên
+                    </p>
                 </div>
             </div>
 
-            <!-- Tab Filter -->
-            <div class="portal-card mb-4">
-                <div class="portal-card-body p-3">
-                    <div class="d-flex flex-wrap align-items-center gap-2">
-                        <a th:href="@{/admin/companies(status='ALL')}" class="btn btn-sm"
-                           th:classappend="${currentStatus == 'ALL' ? 'btn-dark' : 'btn-outline-secondary'}" style="border-radius: 20px;">
-                            <i class="bi bi-collection me-1"></i>Tất cả (<span th:text="${totalCount}">0</span>)
-                        </a>
-                        <a th:href="@{/admin/companies(status='PENDING')}" class="btn btn-sm"
-                           th:classappend="${currentStatus == 'PENDING' ? 'btn-warning text-dark fw-bold' : 'btn-outline-warning'}" style="border-radius: 20px;">
-                            <i class="bi bi-hourglass-split me-1"></i>Chờ duyệt (<span th:text="${pendingCount}">0</span>)
-                        </a>
-                        <a th:href="@{/admin/companies(status='APPROVED')}" class="btn btn-sm"
-                           th:classappend="${currentStatus == 'APPROVED' ? 'btn-success text-white fw-bold' : 'btn-outline-success'}" style="border-radius: 20px;">
-                            <i class="bi bi-check-circle me-1"></i>Đã phê duyệt (<span th:text="${approvedCount}">0</span>)
-                        </a>
-                        <a th:href="@{/admin/companies(status='LOCKED')}" class="btn btn-sm"
-                           th:classappend="${currentStatus == 'LOCKED' ? 'btn-danger text-white fw-bold' : 'btn-outline-danger'}" style="border-radius: 20px;">
-                            <i class="bi bi-slash-circle me-1"></i>Đã khóa (<span th:text="${lockedCount}">0</span>)
-                        </a>
+            <!-- 2. Thẻ Thống Kê Công Ty -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Số Doanh Nghiệp</div>
+                        <div class="stat-kpi-value" th:text="${totalCount}">9</div>
+                        <p class="stat-kpi-desc">Đối tác đã đăng ký trên sàn</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-warning);">Hồ Sơ Chờ Phê Duyệt</div>
+                        <div class="stat-kpi-value" style="color: var(--state-warning);" th:text="${pendingCount}">1</div>
+                        <p class="stat-kpi-desc">Yêu cầu xác minh giấy phép</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-success);">Đang Hoạt Động Hợp Lệ</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${approvedCount}">7</div>
+                        <p class="stat-kpi-desc">Được phép đăng tin tuyển dụng</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-danger);">Đang Bị Khóa Hoạt Động</div>
+                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${lockedCount}">1</div>
+                        <p class="stat-kpi-desc">Vi phạm chính sách sàn</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Bảng danh sách Doanh nghiệp -->
+            <!-- 3. Thanh tìm kiếm & Bộ lọc trạng thái -->
+            <div class="portal-card mb-4">
+                <div class="portal-card-body p-3">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <a th:href="@{/admin/companies(status='ALL')}" class="admin-filter-pill"
+                               th:classappend="${currentStatus == 'ALL' ? 'active' : ''}">
+                                Tất cả (<span th:text="${totalCount}">9</span>)
+                            </a>
+                            <a th:href="@{/admin/companies(status='PENDING')}" class="admin-filter-pill"
+                               th:classappend="${currentStatus == 'PENDING' ? 'active' : ''}">
+                                Chờ duyệt (<span th:text="${pendingCount}">1</span>)
+                            </a>
+                            <a th:href="@{/admin/companies(status='APPROVED')}" class="admin-filter-pill"
+                               th:classappend="${currentStatus == 'APPROVED' ? 'active' : ''}">
+                                Đã phê duyệt (<span th:text="${approvedCount}">7</span>)
+                            </a>
+                            <a th:href="@{/admin/companies(status='LOCKED')}" class="admin-filter-pill"
+                               th:classappend="${currentStatus == 'LOCKED' ? 'active' : ''}">
+                                Đã khóa (<span th:text="${lockedCount}">1</span>)
+                            </a>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="text" id="companyTableSearch" class="form-control form-control-sm"
+                                   placeholder="Tìm kiếm công ty, địa chỉ, email..." style="min-width: 250px; font-size: 13px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Bảng Danh Sách Công Ty -->
             <div class="portal-card">
                 <div class="portal-card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" style="font-size: 13.5px; min-width: 820px;">
-                            <thead class="table-light">
+                        <table class="table align-middle mb-0" id="companiesTable">
+                            <thead>
                                 <tr>
-                                    <th style="width: 50px;">Mã</th>
-                                    <th>Tên Doanh Nghiệp & Thương Hiệu</th>
-                                    <th>Địa chỉ tại Cần Thơ</th>
-                                    <th>Thông tin Liên hệ</th>
-                                    <th class="text-center text-nowrap" style="width: 120px;">Trạng thái</th>
-                                    <th class="text-center text-nowrap" style="width: 220px;">Chế tài Super Admin</th>
+                                    <th style="width: 70px;">Mã</th>
+                                    <th>Tên Doanh Nghiệp</th>
+                                    <th>Thông Tin Liên Hệ</th>
+                                    <th>Địa Chỉ Tại Cần Thơ</th>
+                                    <th style="width: 120px;">Ngày Tạo</th>
+                                    <th class="text-center" style="width: 120px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 190px;">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr th:if="${companies.empty}">
-                                    <td colspan="6" class="text-center py-5 text-muted">
-                                        <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
-                                        Không có doanh nghiệp nào thuộc trạng thái này.
+                                    <td colspan="7" class="text-center py-5 text-secondary">
+                                        Không tìm thấy doanh nghiệp nào thuộc trạng thái này.
                                     </td>
                                 </tr>
                                 <tr th:each="comp : ${companies}">
-                                    <td class="text-secondary fw-semibold" th:text="'#' + ${comp.id}">#1</td>
+                                    <td><span class="text-secondary fw-semibold" style="font-size: 12px;" th:text="'#' + ${comp.id}">#1</span></td>
                                     <td>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 42px; height: 42px; min-width: 42px; background: #0284c7;">
-                                                <i class="bi bi-building"></i>
-                                            </div>
-                                            <div>
-                                                <a th:href="@{'/companies/' + ${comp.id}}" class="fw-bold text-dark text-decoration-none" th:text="${comp.companyName}">Highlands Coffee</a>
-                                                <div class="text-secondary small mt-0.5" th:if="${comp.website}">
-                                                    <a th:href="${comp.website}" target="_blank" class="text-decoration-none text-muted" th:text="${comp.website}"><i class="bi bi-link-45deg"></i></a>
-                                                </div>
-                                            </div>
+                                        <div class="fw-bold text-dark text-truncate" style="max-width: 260px;" th:text="${comp.companyName}">Highlands Coffee</div>
+                                        <div class="text-secondary small mt-0.5" th:if="${comp.website}">
+                                            <a th:href="${comp.website}" target="_blank" class="text-decoration-none text-muted" style="font-size: 11.5px;" th:text="${comp.website}">https://website.com</a>
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="text-truncate" style="max-width: 240px;" th:text="${comp.address}">Quận Ninh Kiều, Cần Thơ</div>
+                                        <div style="font-size: 13px;" th:text="${comp.contactEmail != null ? comp.contactEmail : 'Chưa có email'}">email@domain.com</div>
+                                        <div class="text-secondary small" style="font-size: 11.5px;" th:text="${comp.contactPhone != null ? comp.contactPhone : 'Chưa có SĐT'}">02923...</div>
                                     </td>
                                     <td>
-                                        <div><i class="bi bi-envelope me-1 text-secondary"></i><span th:text="${comp.contactEmail != null ? comp.contactEmail : 'Chưa có'}">email</span></div>
-                                        <div class="small text-muted"><i class="bi bi-telephone me-1 text-secondary"></i><span th:text="${comp.contactPhone != null ? comp.contactPhone : 'Chưa có'}">phone</span></div>
+                                        <div class="text-secondary text-truncate" style="max-width: 220px; font-size: 13px;" th:text="${comp.address}">Quận Ninh Kiều, Cần Thơ</div>
+                                    </td>
+                                    <td class="text-secondary text-nowrap" style="font-size: 12.5px;">
+                                        20/11/2026
                                     </td>
                                     <td class="text-center text-nowrap">
-                                        <span th:if="${comp.status == 'APPROVED'}" class="badge-approved">ĐÃ DUYỆT</span>
-                                        <span th:if="${comp.status == 'PENDING'}" class="badge-pending">CHỜ DUYỆT</span>
-                                        <span th:if="${comp.status == 'LOCKED'}" class="badge-locked">ĐÃ KHÓA</span>
+                                        <span th:if="${comp.status == 'APPROVED'}" class="badge-status badge-approved">Đã duyệt</span>
+                                        <span th:if="${comp.status == 'PENDING'}" class="badge-status badge-pending">Chờ duyệt</span>
+                                        <span th:if="${comp.status == 'LOCKED'}" class="badge-status badge-locked">Đã khóa</span>
                                     </td>
-                                    <td class="text-center">
-                                        <div class="d-flex align-items-center justify-content-center gap-1.5">
-                                            <!-- Nút Duyệt hồ sơ -->
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex align-items-center gap-1.5 justify-content-end">
+                                            <!-- Duyệt hồ sơ -->
                                             <form th:if="${comp.status == 'PENDING'}" th:action="@{/admin/companies/{id}/approve(id=${comp.id})}" method="post">
-                                                <button type="submit" class="btn btn-sm btn-success px-2.5 py-1 fw-bold" style="font-size: 11.5px;">
-                                                    <i class="bi bi-check-lg me-1"></i>Duyệt hồ sơ
-                                                </button>
+                                                <button type="submit" class="btn-act btn-act-approve">Duyệt hồ sơ</button>
                                             </form>
 
-                                            <!-- Nút Khóa 1-click -->
+                                            <!-- Khóa tài khoản -->
                                             <form th:if="${comp.status == 'APPROVED'}" th:action="@{/admin/companies/{id}/lock(id=${comp.id})}" method="post"
-                                                  onsubmit="return confirm('CẢNH BÁO: Bạn đang kích hoạt chế tài KHÓA 1-CLICK đối với doanh nghiệp này để bảo vệ sinh viên Cần Thơ. Tiếp tục?');">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger px-2.5 py-1" style="font-size: 11.5px;" title="Khóa ngay nếu có dấu hiệu đa cấp/lừa đảo">
-                                                    <i class="bi bi-slash-circle me-1"></i>Khóa 1-Click
-                                                </button>
+                                                  onsubmit="return confirm('Khóa cơ sở tuyển dụng này để bảo vệ sinh viên Cần Thơ?');">
+                                                <button type="submit" class="btn-act btn-act-lock">Khóa</button>
                                             </form>
 
-                                            <!-- Nút Mở khóa -->
+                                            <!-- Mở khóa -->
                                             <form th:if="${comp.status == 'LOCKED'}" th:action="@{/admin/companies/{id}/unlock(id=${comp.id})}" method="post">
-                                                <button type="submit" class="btn btn-sm btn-outline-secondary px-2.5 py-1" style="font-size: 11.5px;">
-                                                    <i class="bi bi-unlock me-1"></i>Mở khóa
-                                                </button>
+                                                <button type="submit" class="btn-act btn-act-unlock">Mở khóa</button>
                                             </form>
 
-                                            <!-- Nút xem trang công ty công khai -->
-                                            <a th:href="@{'/companies/' + ${comp.id}}" target="_blank" class="btn btn-sm btn-light border px-2 py-1" title="Xem hồ sơ">
-                                                <i class="bi bi-box-arrow-up-right"></i>
+                                            <!-- Xem chi tiết -->
+                                            <a th:href="@{'/companies/' + ${comp.id}}" target="_blank" class="btn-act btn-act-view">
+                                                Chi tiết
                                             </a>
                                         </div>
                                     </td>
                                 </tr>
+                                <tr id="noCompanySearchRow" style="display: none;">
+                                    <td colspan="7" class="text-center py-5 text-secondary">
+                                        Không tìm thấy doanh nghiệp nào khớp với từ khóa tìm kiếm.
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Phân Trang Chuẩn Enterprise -->
+                    <div class="admin-pagination-box">
+                        <div>Hiển thị <strong>1 - 9</strong> trong tổng số <strong th:text="${totalCount}">9</strong> doanh nghiệp</div>
+                        <div class="admin-pagination-nav">
+                            <button type="button" class="page-link-btn" disabled>Trước</button>
+                            <button type="button" class="page-link-btn active">1</button>
+                            <button type="button" class="page-link-btn" disabled>Sau</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -145,6 +196,36 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var searchInput = document.getElementById("companyTableSearch");
+    var table = document.getElementById("companiesTable");
+    var noRow = document.getElementById("noCompanySearchRow");
+
+    if (searchInput && table) {
+        searchInput.addEventListener("input", function () {
+            var keyword = this.value.toLowerCase().trim();
+            var rows = table.querySelectorAll("tbody tr:not(#noCompanySearchRow)");
+            var visibleCount = 0;
+
+            rows.forEach(function (row) {
+                var text = row.textContent.toLowerCase();
+                if (keyword === "" || text.indexOf(keyword) !== -1) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            if (noRow) {
+                noRow.style.display = (visibleCount === 0 && keyword !== "") ? "" : "none";
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>

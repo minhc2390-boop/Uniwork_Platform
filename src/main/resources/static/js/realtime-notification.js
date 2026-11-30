@@ -247,6 +247,18 @@
     };
   }
 
+  function closeSSE() {
+    if (eventSource) {
+      try {
+        eventSource.close();
+      } catch (e) {}
+      eventSource = null;
+    }
+  }
+
+  window.addEventListener('beforeunload', closeSSE);
+  window.addEventListener('pagehide', closeSSE);
+
   // Thoát ký tự HTML chống XSS
   function escapeHtml(str) {
     return str
@@ -259,8 +271,14 @@
 
   // Khởi động khi trang web nạp xong
   document.addEventListener('DOMContentLoaded', function () {
+    const notifBtn = document.getElementById('notifDropdownBtn');
+    if (!notifBtn) {
+      // Người dùng chưa đăng nhập hoặc không có chuông thông báo -> Không mở SSE để tránh chiếm dụng socket kết nối
+      return;
+    }
+
     loadRecentNotifications();
-    initSSE();
+    setTimeout(initSSE, 800);
 
     // Hỗ trợ toggle dropdown tùy biến (dành cho trang index.html không dùng Bootstrap dropdown)
     const notifBtn = document.getElementById('notifDropdownBtn');

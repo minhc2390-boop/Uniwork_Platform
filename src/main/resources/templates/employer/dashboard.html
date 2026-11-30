@@ -45,27 +45,26 @@
 
                 <div class="hero-dashboard-banner">
                     <img th:src="@{/images/employer-banner.jpg}" src="/images/employer-banner.jpg" alt="Employer Recruitment Banner" class="hero-banner-bg-img">
-                    <div class="hero-banner-overlay"></div>
                     <div class="hero-banner-content-full">
-                        <div>
-                            <span class="badge mb-2 px-3 py-1.5 rounded-pill" style="background: rgba(20, 43, 74, 0.08); color: var(--navy-primary); font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">
-                                CỔNG DOANH NGHIỆP TUYỂN DỤNG
+                        <div class="hero-banner-text-block">
+                            <span class="hero-badge-employer mb-2">
+                                <i class="bi bi-building me-1"></i> CỔNG DOANH NGHIỆP TUYỂN DỤNG
                             </span>
-                            <h2 class="fw-bold mb-2" style="color: var(--navy-primary);" th:text="${employer != null ? employer.companyName : 'Doanh Nghiệp Tuyển Dụng'}">Công Ty Tuyển Dụng</h2>
-                            <p class="text-secondary mb-3" style="max-width: 720px;">
+                            <h2 class="hero-company-title" th:text="${employer != null ? employer.companyName : 'Doanh Nghiệp Tuyển Dụng'}">Công Ty Tuyển Dụng</h2>
+                            <p class="hero-company-desc">
                                 Chào mừng bạn trở lại với hệ thống quản trị tuyển dụng Job Portal. Quản lý các vị trí việc làm, tiếp nhận hồ sơ và kết nối ứng viên sinh viên Cần Thơ hiệu quả.
                             </p>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                            <a th:href="@{/employer/jobs/create}" class="btn btn-primary-custom">Đăng tin tuyển dụng</a>
-                            <a th:href="@{/employer/applications}" class="btn btn-outline-custom">Danh sách ứng viên</a>
-                        </div>
-                        <div class="d-flex flex-wrap align-items-center gap-3 pt-2 border-top text-secondary small">
-                            <div>Trụ sở: <strong class="text-dark" th:text="${employer != null and employer.address != null ? employer.address : 'TP. Cần Thơ'}">TP. Cần Thơ</strong></div>
-                            <div>&bull;</div>
-                            <div>Email: <strong class="text-dark" th:text="${employer != null and employer.contactEmail != null ? employer.contactEmail : (currentUser != null ? currentUser.email : 'hr@company.com')}">hr@company.com</strong></div>
-                            <div>&bull;</div>
-                            <span class="badge bg-success-subtle text-success">Đã kích hoạt</span>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <a th:href="@{/employer/jobs/create}" class="btn btn-primary-custom"><i class="bi bi-plus-circle me-1.5"></i> Đăng tin tuyển dụng</a>
+                                <a th:href="@{/employer/applications}" class="btn btn-outline-custom"><i class="bi bi-people me-1.5"></i> Danh sách ứng viên</a>
+                            </div>
+                            <div class="hero-company-meta">
+                                <div class="meta-item"><span class="meta-label">Trụ sở:</span> <strong th:text="${employer != null and employer.address != null ? employer.address : 'TP. Cần Thơ'}">TP. Cần Thơ</strong></div>
+                                <span class="meta-dot">&bull;</span>
+                                <div class="meta-item"><span class="meta-label">Email:</span> <strong th:text="${employer != null and employer.contactEmail != null ? employer.contactEmail : (currentUser != null ? currentUser.email : 'hr@company.com')}">hr@company.com</strong></div>
+                                <span class="meta-dot">&bull;</span>
+                                <span class="badge bg-success-subtle text-success fw-semibold">Đã kích hoạt</span>
+                            </div>
                         </div>
                     </div>
                 </div>

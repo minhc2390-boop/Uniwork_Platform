@@ -13,8 +13,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
@@ -42,11 +47,12 @@ public class ApplicationController {
      */
     @PostMapping("/{jobId}/apply")
     public String applyForJob(@PathVariable("jobId") Long jobId,
-            @RequestParam(value = "coverLetter", required = false) String coverLetter,
-            @RequestParam(value = "studentScheduleNotes", required = false) String studentScheduleNotes,
-            @RequestParam(value = "cvUrl", required = false) String cvUrl,
-            HttpSession session,
-            RedirectAttributes redirectAttributes) {
+                              @RequestParam(value = "coverLetter", required = false) String coverLetter,
+                              @RequestParam(value = "studentScheduleNotes", required = false) String studentScheduleNotes,
+                              @RequestParam(value = "cvUrl", required = false) String cvUrl,
+                              @RequestParam(value = "cvFile", required = false) MultipartFile cvFile,
+                              HttpSession session,
+                              RedirectAttributes redirectAttributes) {
 
         // 1. Kiểm tra đăng nhập
         User currentUser = (User) session.getAttribute("currentUser");
@@ -72,6 +78,28 @@ public class ApplicationController {
 
         // 4. Tạo DTO và lưu đơn ứng tuyển
         try {
+            // Xử lý tệp CV upload trực tiếp từ máy (Prompt #432 Animation)
+            if (cvFile != null && !cvFile.isEmpty()) {
+                try {
+                    Path uploadPath = Paths.get("uploads", "cv").toAbsolutePath().normalize();
+                    if (!Files.exists(uploadPath)) {
+                        Files.createDirectories(uploadPath);
+                    }
+                    String originalFilename = cvFile.getOriginalFilename();
+                    String ext = "";
+                    if (originalFilename != null && originalFilename.lastIndexOf('.') > 0) {
+                        ext = originalFilename.substring(originalFilename.lastIndexOf('.')).toLowerCase();
+                    }
+                    String safeName = UUID.randomUUID() + (ext.isEmpty() ? ".pdf" : ext);
+                    Path targetLocation = uploadPath.resolve(safeName);
+                    Files.copy(cvFile.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
+                    cvUrl = "/uploads/cv/" + safeName;
+                    log.info("Đã lưu tệp CV tải lên của sinh viên '{}' thành công: {}", currentUser.getUsername(), cvUrl);
+                } catch (Exception ex) {
+                    log.error("Lỗi khi lưu tệp CV tải lên: {}", ex.getMessage());
+                }
+            }
+
             JobApplicationDTO dto = new JobApplicationDTO();
             dto.setJobPostingId(jobId);
             dto.setStudentId(currentUser.getId());

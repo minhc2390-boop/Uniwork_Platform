@@ -2,22 +2,6 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head th:replace="~{common/header :: header-head}"></head>
-<style>
-    @media (max-width: 576px) {
-        .job-quick-info {
-            flex-direction: column;
-            gap: 12px !important;
-        }
-
-        .job-quick-info .border-start {
-            border-left: none !important;
-            border-top: 1px solid #e2e8f0;
-            padding-left: 0 !important;
-            padding-top: 8px;
-        }
-    }
-</style>
-
 <body class="bg-light">
 
     <nav th:replace="~{common/header :: header-nav}"></nav>
@@ -163,32 +147,33 @@
                             th:text="${job.employer.website}">Website</a></p>
                     <p class="text-muted small mb-0"><i class="bi bi-envelope me-2 text-warning"></i><span
                             th:text="${job.employer.contactEmail}">Email</span></p>
+                    <a th:href="@{'/companies/' + ${job.employer.id}}" class="btn btn-outline-primary btn-sm rounded-pill w-100 mt-3 fw-semibold">
+                        <i class="bi bi-buildings me-1"></i>Xem Hồ Sơ Doanh Nghiệp
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal Nộp Hồ Sơ — VY: form thật POST về backend -->
-    <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 shadow">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold" id="applyModalLabel">
-                        <i class="bi bi-send-check text-primary me-2"></i>Nộp Hồ Sơ Ứng Tuyển
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <!-- Form thật submit POST /jobs/{id}/apply -->
-                    <form th:action="@{/jobs/{id}/apply(id=${job.id})}" method="post">
-                        <!-- Thông tin tự động từ session (hiển thị để sinh viên xác nhận) -->
-                        <div class="alert alert-info border-0 small py-2 mb-3" th:if="${currentUser != null}">
-                            <i class="bi bi-person-check-fill me-1"></i>
-                            Nộp với tư cách: <strong
-                                th:text="${currentUser.fullName != null ? currentUser.fullName : currentUser.username}">Sinh
-                                viên</strong>
-                            — <span th:text="${currentUser.email}">email</span>
-                        </div>
+<!-- Modal Nộp Hồ Sơ — VY: form thật POST về backend -->
+<div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="applyModalLabel">
+                    <i class="bi bi-send-check text-primary me-2"></i>Nộp Hồ Sơ Ứng Tuyển
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Form thật submit POST /jobs/{id}/apply -->
+                <form th:action="@{/jobs/{id}/apply(id=${job.id})}" method="post" enctype="multipart/form-data">
+                    <!-- Thông tin tự động từ session (hiển thị để sinh viên xác nhận) -->
+                    <div class="alert alert-info border-0 small py-2 mb-3" th:if="${currentUser != null}">
+                        <i class="bi bi-person-check-fill me-1"></i>
+                        Nộp với tư cách: <strong th:text="${currentUser.fullName != null ? currentUser.fullName : currentUser.username}">Sinh viên</strong>
+                        — <span th:text="${currentUser.email}">email</span>
+                    </div>
 
                         <div class="mb-3">
                             <label class="form-label fw-semibold small">
@@ -207,13 +192,138 @@
                                 placeholder="Rảnh ca tối 2, 4, 6 và cả ngày Chủ Nhật...">
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold small">
-                                <i class="bi bi-link-45deg me-1 text-warning"></i>Link CV online (TopCV / Google Drive):
-                            </label>
-                            <input type="text" name="cvUrl" class="form-control rounded-3"
-                                placeholder="https://topcv.vn/cv/... hoặc Google Drive link">
+                    <!-- Khu vực Tải lên File Hồ Sơ / CV (Áp dụng Prompt #432 Lucian UX/UI Animation) -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-file-earmark-arrow-up me-1 text-primary"></i>Tải lên CV / Hồ sơ ứng tuyển:</span>
+                            <span class="text-muted fw-normal" style="font-size: 11px;">Hỗ trợ PDF, DOCX, PNG (Tối đa 10MB)</span>
+                        </label>
+                        <input type="hidden" name="cvUrl" id="u432CvUrl" value="">
+                        
+                        <!-- Lucian UX/UI Prompt #432 File Upload Component -->
+                        <div class="ux u432">
+                          <div class="u432-dz" tabindex="0" role="button" aria-label="Tải lên tệp CV hoặc hồ sơ ứng tuyển">
+                            <div class="u432-idle">
+                              <span class="u432-ar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 16V5M7 9.5 12 4.5l5 5"/><path d="M5 15v2.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+                              </span>
+                              <b>Kéo và thả tệp CV của bạn vào đây</b>
+                              <b aria-hidden="true">Thả tay để tải tệp lên ngay</b>
+                              <small>hoặc <button type="button" class="u432-br" tabindex="-1">chọn từ thiết bị</button> • Tối đa 10MB</small>
+                            </div>
+                            <div class="u432-up" aria-hidden="true">
+                              <div class="u432-st">
+                                <svg class="u432-ring" viewBox="0 0 100 100">
+                                  <circle class="tk" cx="50" cy="50" r="46"/>
+                                  <circle class="pg" cx="50" cy="50" r="46"/>
+                                </svg>
+                                <svg class="u432-doc" viewBox="0 0 50 62">
+                                  <path class="pp" d="M6 1h26l15 15v39a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6z"/>
+                                  <path class="fd" d="M32 1v10a5 5 0 0 0 5 5h10z"/>
+                                  <rect class="ln" x="9" y="22" width="24" height="3" rx="1.5"/>
+                                  <rect class="ln" x="9" y="29" width="30" height="3" rx="1.5"/>
+                                  <rect class="tg" x="-4" y="40" width="28" height="14" rx="3.5"/>
+                                  <text x="10" y="50" text-anchor="middle">PDF</text>
+                                </svg>
+                                <span class="u432-ok">
+                                  <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                                </span>
+                              </div>
+                              <p class="u432-nm"></p>
+                              <button type="button" class="u432-change-btn">Chọn tệp khác</button>
+                            </div>
+                            <input class="u432-file" id="u432FileInput" name="cvFile" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" tabindex="-1" aria-hidden="true">
+                          </div>
+                          <p class="u432-live" role="status"></p>
                         </div>
+
+                        <script>
+                        (function () {
+                          var root = document.querySelector('.u432');
+                          if (!root) return;
+                          var q = function (s) { return root.querySelector(s); };
+                          var dz = q('.u432-dz'), ring = q('.u432-ring .pg'), nm = q('.u432-nm'), tag = q('.u432-doc .tg'), tagT = q('.u432-doc text'), file = q('.u432-file'), live = q('.u432-live'), changeBtn = q('.u432-change-btn');
+                          var cvUrlInput = document.getElementById('u432CvUrl');
+                          var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                          var T = { ok: 'Đã sẵn sàng nộp', big: 'Vượt quá 10MB cho phép' };
+                          var COL = { pdf: '#E5484D', png: '#8E4EC6', jpg: '#0090FF', jpeg: '#0090FF', doc: '#2B63D9', docx: '#2B63D9', zip: '#C27A12' };
+                          var busy = false, raf = 0;
+                          function size(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + 'KB' : (b / 1048576).toFixed(1) + 'MB'; }
+                          function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+                          
+                          function upload(f) {
+                            if (busy || !f) return;
+                            busy = true;
+                            var ext = (/\.([a-z0-9]+)$/i.exec(f.name) || [, 'file'])[1].toLowerCase();
+                            tag.style.setProperty('--c', COL[ext] || '#1D4ED8');
+                            tagT.textContent = ext.slice(0, 4).toUpperCase();
+                            root.classList.remove('is-done', 'is-out', 'is-err', 'is-drag');
+                            root.classList.add('is-up');
+                            ring.style.strokeDashoffset = 289;
+                            var tooBig = f.size > 10485760;
+                            nm.innerHTML = esc(f.name) + ' <small>0%</small>';
+                            var t0 = performance.now() + (rm ? 0 : 350), dur = rm ? 200 : 1200;
+                            cancelAnimationFrame(raf);
+                            (function step(now) {
+                              if (!root.isConnected) return;
+                              var k = Math.max(0, Math.min(1, (now - t0) / dur)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                              if (tooBig) e = Math.min(e, .18);
+                              ring.style.strokeDashoffset = (289 * (1 - e)).toFixed(1);
+                              var percentText = Math.round(e * 100) + '%';
+                              var smallEl = nm.querySelector('small');
+                              if (smallEl) smallEl.textContent = ' ' + percentText;
+                              if (k < 1) { raf = requestAnimationFrame(step); return; }
+                              if (tooBig) { 
+                                root.classList.add('is-err'); 
+                                if (smallEl) smallEl.textContent = ' • ' + T.big; 
+                                live.textContent = T.big; 
+                                if (cvUrlInput) cvUrlInput.value = '';
+                                busy = false;
+                              } else { 
+                                root.classList.add('is-done'); 
+                                if (smallEl) smallEl.textContent = ' • ' + size(f.size); 
+                                live.textContent = f.name + ' ' + T.ok; 
+                                if (cvUrlInput) cvUrlInput.value = f.name;
+                                busy = false;
+                              }
+                            })(performance.now());
+                          }
+
+                          dz.addEventListener('click', function (e) { 
+                            if (!busy && e.target !== file) file.click(); 
+                          });
+                          dz.addEventListener('keydown', function (e) { 
+                            if ((e.key === 'Enter' || e.key === ' ') && !busy) { 
+                              e.preventDefault(); 
+                              file.click(); 
+                            } 
+                          });
+                          if (changeBtn) {
+                            changeBtn.addEventListener('click', function (e) {
+                              e.stopPropagation();
+                              file.click();
+                            });
+                          }
+                          file.addEventListener('change', function () { 
+                            if (file.files && file.files[0]) {
+                              upload(file.files[0]); 
+                            }
+                          });
+                          var depth = 0;
+                          dz.addEventListener('dragenter', function (e) { e.preventDefault(); depth++; if (!busy) root.classList.add('is-drag'); });
+                          dz.addEventListener('dragover', function (e) { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; });
+                          dz.addEventListener('dragleave', function () { depth = Math.max(0, depth - 1); if (!depth) root.classList.remove('is-drag'); });
+                          dz.addEventListener('drop', function (e) { 
+                            e.preventDefault(); 
+                            depth = 0; 
+                            root.classList.remove('is-drag'); 
+                            if (e.dataTransfer && e.dataTransfer.files.length) {
+                              upload(e.dataTransfer.files[0]); 
+                            }
+                          });
+                        })();
+                        </script>
+                    </div>
 
                         <div class="alert alert-warning border-0 small mb-0 py-2">
                             <i class="bi bi-shield-check me-1"></i>Hệ thống cam kết bảo mật thông tin sinh viên và không
