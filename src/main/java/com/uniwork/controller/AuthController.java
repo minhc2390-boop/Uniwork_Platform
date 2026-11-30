@@ -17,7 +17,9 @@ import java.util.Optional;
 
 /**
  * Controller xử lý xác thực, đăng nhập, đăng ký và phân quyền hệ thống UniWork
- * @author Cao Trần Duy Minh - PC11166 (Nghiệp vụ Đăng ký & Đăng nhập Hệ thống UniWork)
+ * 
+ * @author Cao Trần Duy Minh - PC11166 (Nghiệp vụ Đăng ký & Đăng nhập Hệ thống
+ *         UniWork)
  */
 @Controller
 @RequiredArgsConstructor
@@ -76,13 +78,15 @@ public class AuthController {
             return "redirect:" + redirectAfterLogin;
         }
 
-        // Phân luồng mặc định theo vai trò tài khoản: Luôn đưa về trang TỔNG QUAN (Dashboard)
+        // Phân luồng mặc định theo vai trò tài khoản: Luôn đưa về trang TỔNG QUAN
+        // (Dashboard)
         if (currentUser.getRole() == Role.SUPER_ADMIN) {
             return "redirect:/admin/dashboard";
         } else if (currentUser.getRole() == Role.COMPANY_ADMIN) {
             return "redirect:/employer/dashboard";
         } else {
-            // Sinh viên đăng nhập thành công sẽ được chuyển thẳng tới Sàn việc làm (/jobs) để tìm việc & ứng tuyển
+            // Sinh viên đăng nhập thành công sẽ được chuyển thẳng tới Sàn việc làm (/jobs)
+            // để tìm việc & ứng tuyển
             return "redirect:/jobs";
         }
     }
@@ -141,7 +145,8 @@ public class AuthController {
                 try {
                     employerService.getOrCreateEmployerForUser(savedUser);
                 } catch (Exception ex) {
-                    log.warn("Không thể tự động tạo hồ sơ Doanh nghiệp cho '{}': {}", savedUser.getUsername(), ex.getMessage());
+                    log.warn("Không thể tự động tạo hồ sơ Doanh nghiệp cho '{}': {}", savedUser.getUsername(),
+                            ex.getMessage());
                 }
             }
 
@@ -170,7 +175,8 @@ public class AuthController {
     }
 
     // Giữ lại dữ liệu người dùng đã nhập khi biểu mẫu phát sinh lỗi
-    private void preserveFormData(Model model, String fullName, String username, String email, String phone, String role) {
+    private void preserveFormData(Model model, String fullName, String username, String email, String phone,
+            String role) {
         model.addAttribute("fullName", fullName);
         model.addAttribute("username", username);
         model.addAttribute("email", email);

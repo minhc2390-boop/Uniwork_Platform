@@ -22,6 +22,7 @@ import java.util.UUID;
 /**
  * Controller Luồng Sinh Viên Nộp Đơn Ứng Tuyển
  * Tích hợp gửi thông báo thời gian thực (SSE) đến Nhà tuyển dụng
+ * 
  * @author VY - Company Admin Portal (Phần Tuyển dụng & Quản lý ứng viên)
  * @author Cao Trần Duy Minh - PC11166 (Tích hợp Real-time Notifications)
  */
@@ -41,11 +42,11 @@ public class ApplicationController {
      */
     @PostMapping("/{jobId}/apply")
     public String applyForJob(@PathVariable("jobId") Long jobId,
-                              @RequestParam(value = "coverLetter", required = false) String coverLetter,
-                              @RequestParam(value = "studentScheduleNotes", required = false) String studentScheduleNotes,
-                              @RequestParam(value = "cvUrl", required = false) String cvUrl,
-                              HttpSession session,
-                              RedirectAttributes redirectAttributes) {
+            @RequestParam(value = "coverLetter", required = false) String coverLetter,
+            @RequestParam(value = "studentScheduleNotes", required = false) String studentScheduleNotes,
+            @RequestParam(value = "cvUrl", required = false) String cvUrl,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
 
         // 1. Kiểm tra đăng nhập
         User currentUser = (User) session.getAttribute("currentUser");
@@ -88,7 +89,8 @@ public class ApplicationController {
                 JobPosting job = jobPostingService.getJobById(jobId);
                 if (job != null && job.getEmployer() != null && job.getEmployer().getUser() != null) {
                     String employerUsername = job.getEmployer().getUser().getUsername();
-                    String studentName = currentUser.getFullName() != null ? currentUser.getFullName() : currentUser.getUsername();
+                    String studentName = currentUser.getFullName() != null ? currentUser.getFullName()
+                            : currentUser.getUsername();
                     NotificationDTO notif = NotificationDTO.builder()
                             .id(UUID.randomUUID().toString())
                             .title("Có hồ sơ ứng tuyển mới!")

@@ -331,8 +331,8 @@
                                             <span th:text="${app.student != null and app.student.fullName != null and !app.student.fullName.isEmpty() ? #strings.substring(app.student.fullName, 0, 1) : 'U'}">U</span>
                                         </div>
                                         <div>
-                                            <div class="fw-bold text-dark" th:text="${app.student != null ? app.student.fullName : 'Sinh viên'}">Họ tên</div>
-                                            <small class="text-muted" th:text="'@' + ${app.student != null ? app.student.username : 'username'}">@username</small>
+                                            <a th:href="@{/employer/applicants/{id}(id=${app.id})}" class="fw-bold text-dark text-decoration-none" th:text="${app.student != null ? app.student.fullName : 'Sinh viên'}">Họ tên</a>
+                                            <small class="text-muted d-block" th:text="'@' + ${app.student != null ? app.student.username : 'username'}">@username</small>
                                         </div>
                                     </div>
                                 </td>
@@ -399,6 +399,11 @@
                                 <!-- Thao tác -->
                                 <td class="text-end">
                                     <div class="d-inline-flex align-items-center gap-1 justify-content-end">
+                                        <!-- Chi tiết hồ sơ -->
+                                        <a th:href="@{/employer/applicants/{id}(id=${app.id})}" class="btn btn-outline-secondary btn-sm px-2 py-1" style="font-size: 11.5px;" title="Xem chi tiết hồ sơ">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+
                                         <!-- Mời PV -->
                                         <form th:if="${app.status == 'PENDING' or app.status == 'REVIEWING'}" 
                                               th:action="@{/employer/applications/{id}/status(id=${app.id})}" method="POST" class="d-inline m-0">
@@ -482,6 +487,9 @@
                         </div>
 
                         <div class="d-flex flex-wrap gap-1 justify-content-between pt-2 border-top">
+                            <a th:href="@{/employer/applicants/{id}(id=${app.id})}" class="btn btn-outline-secondary btn-sm flex-fill text-center">
+                                <i class="bi bi-eye me-1"></i>Chi tiết
+                            </a>
                             <a th:if="${app.cvUrl != null and !app.cvUrl.isEmpty()}" th:href="${app.cvUrl}" target="_blank" class="btn btn-outline-primary btn-sm flex-fill text-center">
                                 <i class="bi bi-file-earmark-person me-1"></i>Xem CV
                             </a>

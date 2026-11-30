@@ -4,6 +4,7 @@ import com.uniwork.dto.JobSearchDTO;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
+import com.uniwork.service.EmployerService;
 import com.uniwork.service.JobApplicationService;
 import com.uniwork.service.JobCategoryService;
 import com.uniwork.service.JobPostingService;
@@ -16,8 +17,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @Controller
 @RequestMapping("/jobs")
 @RequiredArgsConstructor
@@ -26,11 +25,12 @@ public class JobController {
     private final JobPostingService jobPostingService;
     private final JobCategoryService jobCategoryService;
     private final JobApplicationService jobApplicationService;
+    private final EmployerService employerService;
 
     @GetMapping
     public String listJobs(@ModelAttribute JobSearchDTO searchDTO,
-                           @RequestParam(value = "page", defaultValue = "0") int page,
-                           Model model) {
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            Model model) {
         if (page < 0) {
             page = 0;
         }
@@ -45,6 +45,9 @@ public class JobController {
         model.addAttribute("totalElements", jobPage.getTotalElements());
         model.addAttribute("pageSize", pageSize);
         model.addAttribute("categories", jobCategoryService.getAllActiveCategories());
+        model.addAttribute("employers", employerService.getAllEmployers().stream()
+                .filter(e -> !"LOCKED".equalsIgnoreCase(e.getStatus()))
+                .toList());
         model.addAttribute("searchDTO", searchDTO);
         return "jobs/list";
     }

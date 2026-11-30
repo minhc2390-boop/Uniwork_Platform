@@ -129,35 +129,38 @@
                     <div class="portal-card h-100 mb-0">
                         <div class="portal-card-header">
                             <h6 class="fw-bold mb-0">Hoạt động gần đây</h6>
-                            <span class="badge bg-light text-secondary">Thời gian thực</span>
+                            <span class="badge bg-light text-secondary">Dữ liệu thực tế</span>
                         </div>
                         <div class="portal-card-body">
-                            <div class="activity-timeline-item">
+                            <div th:if="${#lists.isEmpty(recentApplications) and #lists.isEmpty(recentJobs)}"
+                                 class="text-center py-4 text-secondary small">
+                                <i class="bi bi-inbox fs-3 d-block mb-2 text-muted"></i>
+                                Chưa có hoạt động tuyển dụng nào.
+                            </div>
+
+                            <div th:each="app : ${recentApplications}" class="activity-timeline-item">
+                                <div class="activity-timeline-dot"
+                                     th:style="${app.status == 'ACCEPTED' ? 'background: var(--success);' : (app.status == 'INTERVIEW' ? 'background: var(--warning);' : (app.status == 'REJECTED' ? 'background: #dc3545;' : ''))}"></div>
+                                <div class="small fw-bold text-dark"
+                                     th:text="${app.status == 'ACCEPTED' ? 'Đã chấp nhận ứng viên' : (app.status == 'INTERVIEW' ? 'Đã mời phỏng vấn' : (app.status == 'REJECTED' ? 'Đã từ chối hồ sơ' : (app.status == 'REVIEWING' ? 'Đang xem xét hồ sơ' : 'Ứng viên mới nộp hồ sơ')))}">
+                                    Ứng viên mới nộp hồ sơ
+                                </div>
+                                <div class="text-secondary small">
+                                    <a th:href="@{/employer/applicants/{id}(id=${app.id})}" class="text-decoration-none fw-semibold text-dark"
+                                       th:text="${app.student != null ? app.student.fullName : 'Ứng viên'}">Ứng viên</a>
+                                    <span>ứng tuyển vị trí</span>
+                                    <span class="fw-medium" th:text="${app.jobPosting != null ? app.jobPosting.title : ''}">Vị trí</span>.
+                                </div>
+                                <div class="text-muted" style="font-size: 11px;"
+                                     th:text="${app.appliedAt != null ? #temporals.format(app.appliedAt, 'dd/MM/yyyy HH:mm') : ''}"></div>
+                            </div>
+
+                            <div th:if="${#lists.isEmpty(recentApplications)}" th:each="job : ${recentJobs}" class="activity-timeline-item">
                                 <div class="activity-timeline-dot"></div>
-                                <div class="small fw-bold text-dark">Ứng viên mới nộp hồ sơ</div>
-                                <div class="text-secondary small">Nguyễn Hoàng Nam ứng tuyển vị trí Nhân viên pha chế ca tối.</div>
-                                <div class="text-muted" style="font-size: 11px;">10 phút trước</div>
-                            </div>
-
-                            <div class="activity-timeline-item">
-                                <div class="activity-timeline-dot" style="background: var(--success);"></div>
-                                <div class="small fw-bold text-dark">Đã duyệt lịch phỏng vấn</div>
-                                <div class="text-secondary small">Lê Thị Mai được duyệt vào vòng phỏng vấn trực tiếp.</div>
-                                <div class="text-muted" style="font-size: 11px;">2 giờ trước</div>
-                            </div>
-
-                            <div class="activity-timeline-item">
-                                <div class="activity-timeline-dot" style="background: var(--warning);"></div>
-                                <div class="small fw-bold text-dark">Gia hạn bài đăng thành công</div>
-                                <div class="text-secondary small">Tin Tuyển dụng ca linh hoạt được gia hạn thêm 30 ngày.</div>
-                                <div class="text-muted" style="font-size: 11px;">Hôm qua lúc 16:30</div>
-                            </div>
-
-                            <div class="activity-timeline-item">
-                                <div class="activity-timeline-dot" style="background: var(--accent-champagne);"></div>
-                                <div class="small fw-bold text-dark">Đánh giá 5 sao từ sinh viên</div>
-                                <div class="text-secondary small">Trần Văn An để lại nhận xét tích cực về môi trường làm việc.</div>
-                                <div class="text-muted" style="font-size: 11px;">2 ngày trước</div>
+                                <div class="small fw-bold text-dark">Tin tuyển dụng gần đây</div>
+                                <div class="text-secondary small" th:text="${job.title}">Tiêu đề công việc</div>
+                                <div class="text-muted" style="font-size: 11px;"
+                                     th:text="${job.createdAt != null ? #temporals.format(job.createdAt, 'dd/MM/yyyy HH:mm') : ''}"></div>
                             </div>
                         </div>
                     </div>
@@ -272,18 +275,18 @@
 
 <div th:replace="~{employer/common/layout :: scripts}"></div>
 
-<script>
+<script th:inline="javascript">
     document.addEventListener('DOMContentLoaded', function () {
         var ctx = document.getElementById('recruitmentChart');
         if (!ctx) return;
 
-        var labels7Days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-        var views7Days = [35, 48, 62, 54, 78, 95, 80];
-        var apps7Days = [4, 7, 9, 6, 12, 16, 11];
+        var labels7Days = /*[[${chartLabels7Days}]]*/ [];
+        var jobs7Days = /*[[${chartJobs7Days}]]*/ [];
+        var apps7Days = /*[[${chartApps7Days}]]*/ [];
 
         var labels30Days = ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'];
-        var views30Days = [240, 310, 280, 390];
-        var apps30Days = [28, 42, 35, 52];
+        var jobs30Days = /*[[${chartJobs30Days}]]*/ [0, 0, 0, 0];
+        var apps30Days = /*[[${chartApps30Days}]]*/ [0, 0, 0, 0];
 
         var chart = new Chart(ctx, {
             type: 'line',
@@ -291,8 +294,8 @@
                 labels: labels7Days,
                 datasets: [
                     {
-                        label: 'Lượt xem tin tuyển dụng',
-                        data: views7Days,
+                        label: 'Tin tuyển dụng mới',
+                        data: jobs7Days,
                         borderColor: '#142B4A',
                         backgroundColor: 'rgba(20, 43, 74, 0.08)',
                         tension: 0.35,
@@ -337,6 +340,10 @@
                     },
                     y: {
                         beginAtZero: true,
+                        ticks: {
+                            stepSize: 1,
+                            precision: 0
+                        },
                         grid: { color: '#E5E7EB' }
                     }
                 }
@@ -351,7 +358,7 @@
                 btn7.classList.add('active');
                 btn30.classList.remove('active');
                 chart.data.labels = labels7Days;
-                chart.data.datasets[0].data = views7Days;
+                chart.data.datasets[0].data = jobs7Days;
                 chart.data.datasets[1].data = apps7Days;
                 chart.update();
             });
@@ -360,7 +367,7 @@
                 btn30.classList.add('active');
                 btn7.classList.remove('active');
                 chart.data.labels = labels30Days;
-                chart.data.datasets[0].data = views30Days;
+                chart.data.datasets[0].data = jobs30Days;
                 chart.data.datasets[1].data = apps30Days;
                 chart.update();
             });

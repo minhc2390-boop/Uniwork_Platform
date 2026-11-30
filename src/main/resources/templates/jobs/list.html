@@ -352,10 +352,10 @@
                     </ul>
                 </div>
 
-                <!-- 8. Lọc theo Công ty (Highlands Coffee, FPT...) -->
+                <!-- 8. Lọc theo Công ty (Dữ liệu động từ DB) -->
                 <div class="dropdown">
                     <button class="filter-pill-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                            th:classappend="${searchDTO.keyword != null and (searchDTO.keyword.toLowerCase().contains('highlands') or searchDTO.keyword.toLowerCase().contains('fpt') or searchDTO.keyword.toLowerCase().contains('lotte') or searchDTO.keyword.toLowerCase().contains('vus'))} ? 'active' : ''">
+                            th:classappend="${searchDTO.keyword != null and !searchDTO.keyword.isEmpty() and employers != null and !#lists.isEmpty(employers.?[companyName != null and companyName.toLowerCase().contains(#root.searchDTO.keyword.toLowerCase())])} ? 'active' : ''">
                         <i class="bi bi-buildings"></i>
                         <span>Công ty</span>
                         <i class="bi bi-chevron-down filter-pill-chevron"></i>
@@ -366,24 +366,11 @@
                                 <span>Tất cả công ty</span>
                             </a>
                         </li>
-                        <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('keyword', 'Highlands Coffee')">
-                                <span>Highlands Coffee Cần Thơ</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('keyword', 'FPT')">
-                                <span>FPT Software Cần Thơ</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('keyword', 'Lotte Mart')">
-                                <span>Lotte Mart Cần Thơ</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)" onclick="applyFilter('keyword', 'VUS')">
-                                <span>Anh Văn Hội Việt Mỹ (VUS)</span>
+                        <li th:each="emp : ${employers}">
+                            <a class="dropdown-item filter-dropdown-item" href="javascript:void(0)"
+                               th:attr="data-company=${emp.companyName}"
+                               onclick="applyFilter('keyword', this.getAttribute('data-company'))">
+                                <span th:text="${emp.companyName}">Tên công ty</span>
                             </a>
                         </li>
                     </ul>

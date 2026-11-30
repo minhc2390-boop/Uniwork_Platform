@@ -10,99 +10,66 @@
         <div th:replace="~{employer/common/layout :: topbar('Tài Chính & Gói Dịch Vụ Tuyển Dụng')}"></div>
 
         <div class="employer-content">
-            <!-- Thẻ Trạng thái tài khoản hiện tại -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><span th:text="${success}">Thành công</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${error}">Lỗi</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Thẻ Trạng thái tài khoản hiện tại (100% từ DB) -->
             <div class="portal-card mb-4 bg-white border shadow-sm">
                 <div class="portal-card-body p-4">
                     <div class="row align-items-center g-3">
                         <div class="col-12 col-md-3">
                             <div class="text-secondary small fw-semibold">Gói Dịch Vụ Đang Dùng</div>
-                            <div class="h5 fw-bold text-primary mb-0 mt-1">Gói Cơ Bản (Standard)</div>
+                            <div class="h5 fw-bold text-primary mb-0 mt-1" th:text="${activePackageName}">Chưa đăng ký gói</div>
                         </div>
                         <div class="col-12 col-md-3">
-                            <div class="text-secondary small fw-semibold">Lượt Đăng Tin Còn Lại</div>
-                            <div class="h4 fw-bold text-dark mb-0 mt-1">5 lượt</div>
+                            <div class="text-secondary small fw-semibold">Lượt Đăng Tin Theo Gói</div>
+                            <div class="h4 fw-bold text-dark mb-0 mt-1" th:text="${remainingQuota + ' lượt'}">0 lượt</div>
                         </div>
                         <div class="col-12 col-md-3">
                             <div class="text-secondary small fw-semibold">Thời Hạn Sử Dụng</div>
-                            <div class="h5 fw-bold text-dark mb-0 mt-1">31/12/2026</div>
+                            <div class="h5 fw-bold text-dark mb-0 mt-1" th:text="${expiryDate}">—</div>
                         </div>
                         <div class="col-12 col-md-3 text-md-end">
                             <a href="#packagesSection" class="btn btn-primary rounded-pill px-3 py-2 fw-bold shadow-sm">
-                                <i class="bi bi-arrow-up-circle me-1"></i>Nâng cấp gói ngay
+                                <i class="bi bi-arrow-up-circle me-1"></i>Xem gói dịch vụ
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bảng Báo Giá 3 Gói Dịch Vụ Tuyển Dụng -->
+            <!-- Danh sách Gói dịch vụ thật từ DB -->
             <div id="packagesSection" class="mb-4">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                     <h5 class="fw-bold mb-0" style="color: var(--navy-primary);">
-                        <i class="bi bi-gem me-2 text-primary"></i>Bảng Giá Các Gói Dịch Vụ Tuyển Dụng
+                        <i class="bi bi-gem me-2 text-primary"></i>Các Gói Dịch Vụ Tuyển Dụng
                     </h5>
-                    <span class="badge bg-light text-secondary border">Áp dụng cho doanh nghiệp tại TP. Cần Thơ</span>
                 </div>
 
-                <div class="row g-4">
-                    <!-- Gói Khởi Đầu -->
-                    <div class="col-12 col-lg-4">
+                <div th:if="${packages == null or #lists.isEmpty(packages)}" class="portal-card p-5 text-center text-muted">
+                    <i class="bi bi-box-seam fs-2 d-block mb-2 text-secondary"></i>
+                    Hiện chưa có gói dịch vụ nào đang mở bán trên hệ thống.
+                </div>
+
+                <div class="row g-4" th:if="${packages != null and not #lists.isEmpty(packages)}">
+                    <div class="col-12 col-lg-4" th:each="pkg : ${packages}">
                         <div class="portal-card h-100 p-4 border d-flex flex-column">
-                            <div class="fw-bold text-dark fs-5 mb-1">Gói Khởi Đầu</div>
-                            <div class="text-secondary small mb-3">Phù hợp hộ kinh doanh &amp; quán cà phê</div>
-                            <div class="display-6 fw-bold text-primary mb-1">199.000đ</div>
-                            <div class="text-muted small pb-3 border-bottom mb-3">Thời hạn sử dụng: 30 ngày</div>
+                            <div class="fw-bold text-dark fs-5 mb-1" th:text="${pkg.name}">Tên gói</div>
+                            <div class="text-secondary small mb-3" th:text="${pkg.description}">Mô tả</div>
+                            <div class="display-6 fw-bold text-primary mb-1" th:text="${#numbers.formatInteger(pkg.price, 1, 'POINT') + 'đ'}">0đ</div>
+                            <div class="text-muted small pb-3 border-bottom mb-3" th:text="'Thời hạn sử dụng: ' + ${pkg.durationDays} + ' ngày'">Thời hạn</div>
                             <ul class="list-unstyled mb-4 flex-grow-1 small" style="line-height: 2;">
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>3 lượt</strong> đăng tin tuyển dụng mới</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Hiển thị tin tuyển dụng trong 30 ngày</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Hỗ trợ duyệt tin trong giờ hành chính</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Nhận hồ sơ ứng tuyển trực tuyến</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong th:text="${pkg.jobQuota + ' lượt'}">0 lượt</strong> đăng tin tuyển dụng</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Thời hạn gói <strong th:text="${pkg.durationDays + ' ngày'}">30 ngày</strong></li>
                             </ul>
                             <button type="button" class="btn btn-outline-primary rounded-pill w-100 py-2 fw-bold btn-buy-package"
-                                    data-package="Gói Khởi Đầu" data-price="199.000đ">
-                                Đăng ký gói
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Gói Tuyển Gấp (Nổi bật) -->
-                    <div class="col-12 col-lg-4">
-                        <div class="portal-card h-100 p-4 border-primary border-2 shadow d-flex flex-column position-relative" style="background: #FAFCFF;">
-                            <span class="badge bg-danger position-absolute top-0 end-0 m-3 px-2.5 py-1.5 rounded-pill">PHỔ BIẾN NHẤT</span>
-                            <div class="fw-bold text-dark fs-5 mb-1">Gói Tuyển Gấp</div>
-                            <div class="text-secondary small mb-3">Tối ưu tuyển dụng sinh viên ca gấp</div>
-                            <div class="display-6 fw-bold text-danger mb-1">499.000đ</div>
-                            <div class="text-muted small pb-3 border-bottom mb-3">Thời hạn sử dụng: 30 ngày</div>
-                            <ul class="list-unstyled mb-4 flex-grow-1 small" style="line-height: 2;">
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>10 lượt</strong> đăng tin tuyển dụng mới</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Ưu tiên đẩy tin lên đầu trang danh sách</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Huy hiệu "Tuyển Gấp" thu hút sinh viên</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Hỗ trợ duyệt tin siêu tốc trong 15 phút</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Thông báo ứng viên nộp đơn tức thì</li>
-                            </ul>
-                            <button type="button" class="btn btn-danger rounded-pill w-100 py-2 fw-bold shadow-sm btn-buy-package"
-                                    data-package="Gói Tuyển Gấp" data-price="499.000đ">
-                                Đăng ký ngay
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Gói Doanh Nghiệp -->
-                    <div class="col-12 col-lg-4">
-                        <div class="portal-card h-100 p-4 border d-flex flex-column">
-                            <div class="fw-bold text-dark fs-5 mb-1">Gói Doanh Nghiệp</div>
-                            <div class="text-secondary small mb-3">Giải pháp tuyển dụng quy mô lớn</div>
-                            <div class="display-6 fw-bold text-dark mb-1">1.299.000đ</div>
-                            <div class="text-muted small pb-3 border-bottom mb-3">Thời hạn sử dụng: 90 ngày</div>
-                            <ul class="list-unstyled mb-4 flex-grow-1 small" style="line-height: 2;">
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>30 lượt</strong> đăng tin tuyển dụng</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Mở khóa xem thông tin <strong>50 hồ sơ CV</strong></li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Vị trí hiển thị ưu tiên tại trang chủ</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Huy hiệu doanh nghiệp uy tín xác thực</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Chuyên viên CSKH hỗ trợ riêng 24/7</li>
-                            </ul>
-                            <button type="button" class="btn btn-outline-primary rounded-pill w-100 py-2 fw-bold btn-buy-package"
-                                    data-package="Gói Doanh Nghiệp" data-price="1.299.000đ">
+                                    th:attr="data-package-id=${pkg.id},data-package=${pkg.name},data-price=${#numbers.formatInteger(pkg.price, 1, 'POINT') + 'đ'}">
                                 Đăng ký gói
                             </button>
                         </div>
@@ -110,7 +77,7 @@
                 </div>
             </div>
 
-            <!-- Bảng Lịch sử Giao dịch -->
+            <!-- Bảng Lịch sử Giao dịch (100% từ DB) -->
             <div class="portal-card">
                 <div class="portal-card-header d-flex justify-content-between align-items-center">
                     <h6 class="fw-bold mb-0" style="color: var(--navy-primary);">
@@ -130,40 +97,22 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td><strong class="text-primary">INV-20261121-001</strong></td>
-                                    <td class="fw-semibold">Gói Tuyển Gấp</td>
-                                    <td class="fw-bold text-dark">499.000đ</td>
-                                    <td class="text-muted small">21/11/2026 09:15</td>
-                                    <td class="text-center text-nowrap"><span class="badge-pending">Chờ duyệt</span></td>
+                                <tr th:if="${transactions == null or #lists.isEmpty(transactions)}">
+                                    <td colspan="5" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
+                                        Chưa có giao dịch đăng ký gói nào.
+                                    </td>
                                 </tr>
-                                <tr>
-                                    <td><strong class="text-primary">INV-20261015-089</strong></td>
-                                    <td class="fw-semibold">Gói Khởi Đầu</td>
-                                    <td class="fw-bold text-dark">199.000đ</td>
-                                    <td class="text-muted small">15/10/2026 14:30</td>
-                                    <td class="text-center text-nowrap"><span class="badge-approved">Đã duyệt</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong class="text-primary">INV-20260901-042</strong></td>
-                                    <td class="fw-semibold">Gói Doanh Nghiệp</td>
-                                    <td class="fw-bold text-dark">1.299.000đ</td>
-                                    <td class="text-muted small">01/09/2026 10:00</td>
-                                    <td class="text-center text-nowrap"><span class="badge-approved">Đã duyệt</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong class="text-primary">INV-20260812-018</strong></td>
-                                    <td class="fw-semibold">Gói Tuyển Gấp</td>
-                                    <td class="fw-bold text-dark">499.000đ</td>
-                                    <td class="text-muted small">12/08/2026 16:45</td>
-                                    <td class="text-center text-nowrap"><span class="badge-locked">Từ chối</span></td>
-                                </tr>
-                                <tr>
-                                    <td><strong class="text-primary">INV-20260705-004</strong></td>
-                                    <td class="fw-semibold">Gói Khởi Đầu</td>
-                                    <td class="fw-bold text-dark">199.000đ</td>
-                                    <td class="text-muted small">05/07/2026 08:20</td>
-                                    <td class="text-center text-nowrap"><span class="badge-approved">Đã duyệt</span></td>
+                                <tr th:each="tx : ${transactions}">
+                                    <td><strong class="text-primary" th:text="${tx.invoiceCode}">INV</strong></td>
+                                    <td class="fw-semibold" th:text="${tx.packageName}">Tên gói</td>
+                                    <td class="fw-bold text-dark" th:text="${#numbers.formatInteger(tx.amount, 1, 'POINT') + 'đ'}">0đ</td>
+                                    <td class="text-muted small" th:text="${tx.createdAt != null ? #temporals.format(tx.createdAt, 'dd/MM/yyyy HH:mm') : '-'}">-</td>
+                                    <td class="text-center text-nowrap">
+                                        <span th:if="${tx.status == 'PENDING'}" class="badge-pending">Chờ duyệt</span>
+                                        <span th:if="${tx.status == 'APPROVED'}" class="badge-approved">Đã duyệt</span>
+                                        <span th:if="${tx.status == 'REJECTED'}" class="badge-locked">Từ chối</span>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -174,60 +123,41 @@
     </div>
 </div>
 
-<!-- Modal Thanh Toán Giả Lập -->
+<!-- Modal Xác nhận Đăng ký Gói Dịch vụ thật -->
 <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
             <div class="modal-header border-bottom px-4 pt-4 pb-3">
                 <h5 class="modal-title fw-bold" id="paymentModalLabel" style="color: var(--navy-primary);">
-                    <i class="bi bi-credit-card me-2 text-primary"></i>Thông Tin Chuyển Khoản Thanh Toán
+                    <i class="bi bi-credit-card me-2 text-primary"></i>Xác Nhận Đăng Ký Gói Dịch Vụ
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body px-4 py-3">
-                <div class="p-3 bg-light rounded-3 mb-3 border">
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="text-secondary small">Gói dịch vụ đăng ký:</span>
-                        <strong class="text-dark" id="modalPackageName">Gói Tuyển Gấp</strong>
+            <form th:action="@{/employer/finance/subscribe}" method="post">
+                <input type="hidden" name="packageId" id="modalPackageId">
+                <div class="modal-body px-4 py-3">
+                    <div class="p-3 bg-light rounded-3 mb-3 border">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-secondary small">Gói dịch vụ đăng ký:</span>
+                            <strong class="text-dark" id="modalPackageName">—</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-0">
+                            <span class="text-secondary small">Số tiền:</span>
+                            <span class="h5 fw-bold text-danger mb-0" id="modalPackagePrice">0đ</span>
+                        </div>
                     </div>
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="text-secondary small">Số tiền cần thanh toán:</span>
-                        <span class="h5 fw-bold text-danger mb-0" id="modalPackagePrice">499.000đ</span>
-                    </div>
-                </div>
-
-                <div class="p-3 rounded-3 border" style="background: #FAFCFE;">
-                    <div class="small fw-bold text-primary mb-2">
-                        <i class="bi bi-bank me-1"></i>Tài khoản ngân hàng tiếp nhận:
-                    </div>
-                    <div class="d-flex justify-content-between py-1 border-bottom small">
-                        <span class="text-secondary">Ngân hàng:</span>
-                        <strong class="text-dark">Vietcombank (Chi nhánh Cần Thơ)</strong>
-                    </div>
-                    <div class="d-flex justify-content-between py-1 border-bottom small">
-                        <span class="text-secondary">Số tài khoản:</span>
-                        <strong class="text-dark fs-6 text-primary">1029384756</strong>
-                    </div>
-                    <div class="d-flex justify-content-between py-1 border-bottom small">
-                        <span class="text-secondary">Chủ tài khoản:</span>
-                        <strong class="text-dark">UNIWORK CAN THO CO., LTD</strong>
-                    </div>
-                    <div class="d-flex justify-content-between py-1 small">
-                        <span class="text-secondary">Nội dung chuyển khoản:</span>
-                        <strong class="text-danger">INV-20261121-001</strong>
+                    <div>
+                        <label class="form-label small fw-semibold">Ghi chú / Mã giao dịch (nếu có)</label>
+                        <input type="text" name="note" class="form-control form-control-sm" placeholder="Nhập nội dung chuyển khoản hoặc ghi chú...">
                     </div>
                 </div>
-
-                <div class="alert alert-info border-info-subtle mt-3 mb-0 small p-2.5">
-                    <i class="bi bi-info-circle me-1"></i>Hệ thống sẽ tự động duyệt và kích hoạt quyền lợi gói trong vòng 15 phút sau khi nhận được chuyển khoản.
+                <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
+                    <button type="button" class="btn btn-sm btn-outline-secondary px-3" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-sm btn-success px-3 fw-bold">
+                        <i class="bi bi-check-circle me-1"></i>Gửi yêu cầu đăng ký
+                    </button>
                 </div>
-            </div>
-            <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
-                <button type="button" class="btn btn-sm btn-outline-secondary px-3" data-bs-dismiss="modal">Đóng</button>
-                <button type="button" class="btn btn-sm btn-success px-3 fw-bold" id="btnConfirmPayment">
-                    <i class="bi bi-check-circle me-1"></i>Tôi đã chuyển khoản
-                </button>
-            </div>
+            </form>
         </div>
     </div>
 </div>
@@ -236,27 +166,20 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     var paymentModalEl = document.getElementById("paymentModal");
+    if (!paymentModalEl) return;
     var paymentModal = new bootstrap.Modal(paymentModalEl);
-    var packageNameEl = document.getElementById("modalPackageName");
-    var packagePriceEl = document.getElementById("modalPackagePrice");
+    var pkgIdEl = document.getElementById("modalPackageId");
+    var pkgNameEl = document.getElementById("modalPackageName");
+    var pkgPriceEl = document.getElementById("modalPackagePrice");
 
     document.querySelectorAll(".btn-buy-package").forEach(function (btn) {
         btn.addEventListener("click", function () {
-            var pkgName = btn.getAttribute("data-package");
-            var pkgPrice = btn.getAttribute("data-price");
-            if (packageNameEl) packageNameEl.textContent = pkgName;
-            if (packagePriceEl) packagePriceEl.textContent = pkgPrice;
+            if (pkgIdEl) pkgIdEl.value = btn.getAttribute("data-package-id");
+            if (pkgNameEl) pkgNameEl.textContent = btn.getAttribute("data-package");
+            if (pkgPriceEl) pkgPriceEl.textContent = btn.getAttribute("data-price");
             paymentModal.show();
         });
     });
-
-    var confirmBtn = document.getElementById("btnConfirmPayment");
-    if (confirmBtn) {
-        confirmBtn.addEventListener("click", function () {
-            alert("Yêu cầu thanh toán của bạn đã được ghi nhận. Quản trị viên Super Admin sẽ đối soát và kích hoạt gói trong vòng 15 phút.");
-            paymentModal.hide();
-        });
-    }
 });
 </script>
 </body>

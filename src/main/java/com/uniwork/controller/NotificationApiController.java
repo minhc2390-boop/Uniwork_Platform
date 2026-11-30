@@ -19,6 +19,7 @@ import java.util.UUID;
 
 /**
  * REST API phục vụ kết nối luồng thông báo thời gian thực (SSE Stream)
+ * 
  * @author Cao Trần Duy Minh - PC11166 (Trưởng nhóm / Lead Backend)
  */
 @RestController
@@ -62,32 +63,5 @@ public class NotificationApiController {
             notificationService.markAllAsRead(currentUser.getUsername());
         }
         return ResponseEntity.ok(ApiResponse.success("Đã đánh dấu đã đọc!"));
-    }
-
-    /**
-     * API gửi thông báo thử nghiệm (phục vụ kiểm tra trực tiếp và demo)
-     */
-    @PostMapping("/test")
-    public ResponseEntity<ApiResponse<String>> testNotification(HttpSession session) {
-        User currentUser = (User) session.getAttribute("currentUser");
-        String username = currentUser != null ? currentUser.getUsername() : "khach_demo";
-
-        NotificationDTO testNotif = NotificationDTO.builder()
-                .id(UUID.randomUUID().toString())
-                .title("Thông báo thời gian thực UniWork!")
-                .message("Hệ thống thông báo Realtime qua Server-Sent Events (SSE) đang hoạt động ổn định và tức thì.")
-                .type("primary")
-                .targetUrl("/jobs")
-                .createdAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm - dd/MM/yyyy")))
-                .unread(true)
-                .build();
-
-        if (currentUser != null) {
-            notificationService.sendToUser(username, testNotif);
-        } else {
-            notificationService.broadcast(testNotif);
-        }
-
-        return ResponseEntity.ok(ApiResponse.success("Đã kích hoạt gửi thông báo Realtime mẫu!"));
     }
 }

@@ -22,6 +22,7 @@ import java.util.Objects;
 
 /**
  * Controller Quản lý hồ sơ cá nhân và đổi mật khẩu
+ * 
  * @author Cao Trần Duy Minh - PC11166
  */
 @Controller
@@ -41,7 +42,8 @@ public class ProfileController {
         if (sessionUser == null || sessionUser.getId() == null) {
             return "redirect:/login";
         }
-        // Lấy dữ liệu mới nhất từ csdl ra để hiển thị (đảm bảo null-safety cho @NonNull Long id)
+        // Lấy dữ liệu mới nhất từ csdl ra để hiển thị (đảm bảo null-safety cho @NonNull
+        // Long id)
         Long userId = Objects.requireNonNull(sessionUser.getId());
         User currentUser = userRepository.findById(userId).orElse(sessionUser);
         model.addAttribute("user", currentUser);
@@ -52,7 +54,8 @@ public class ProfileController {
             try {
                 myApplications = jobApplicationService.getApplicationsByStudent(currentUser.getId());
             } catch (Exception ex) {
-                log.warn("Không thể tải danh sách ứng tuyển của sinh viên {}: {}", currentUser.getUsername(), ex.getMessage());
+                log.warn("Không thể tải danh sách ứng tuyển của sinh viên {}: {}", currentUser.getUsername(),
+                        ex.getMessage());
             }
         }
         model.addAttribute("myApplications", myApplications);

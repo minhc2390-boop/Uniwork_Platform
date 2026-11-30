@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Job Portal - Nền tảng tuyển dụng và kết nối cơ hội nghề nghiệp cao cấp hàng đầu Việt Nam. Tìm kiếm việc làm chất lượng từ các doanh nghiệp uy tín.">
-  <meta name="keywords" content="tuyển dụng, việc làm, job portal, tìm việc, nghề nghiệp, FPT, VNG, Viettel">
+  <meta name="keywords" content="tuyển dụng, việc làm, job portal, tìm việc, sinh viên, Cần Thơ">
   <meta property="og:title" content="Job Portal - Nền Tảng Tuyển Dụng & Cơ Hội Nghề Nghiệp Cao Cấp">
-  <meta property="og:description" content="Khám phá hàng ngàn công việc chất lượng cao từ các doanh nghiệp uy tín hàng đầu Việt Nam.">
+  <meta property="og:description" content="Khám phá các cơ hội việc làm part-time, ca xoay và thực tập từ doanh nghiệp uy tín.">
   <meta property="og:image" content="images/job-hero.jpg">
   <meta property="og:type" content="website">
   <title>Job Portal - Nền Tảng Tuyển Dụng & Cơ Hội Nghề Nghiệp Cao Cấp</title>
@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" th:href="@{/css/style.css}" href="css/style.css">
 </head>
 <body>
@@ -87,11 +88,6 @@
               <div id="notifList" style="padding: 8px;">
                 <div id="notifEmpty" style="text-align: center; color: #94a3b8; font-size: 12.5px; padding: 20px 0;">Không có thông báo mới</div>
               </div>
-              <div style="padding: 8px; border-top: 1px solid #e2e8f0; text-align: center; background: #f8fafc; border-radius: 0 0 12px 12px;">
-                <button type="button" id="btnTestNotif" class="btn btn-outline" style="width: 100%; padding: 4px 8px; font-size: 11.5px; border-color: #0284c7; color: #0284c7;">
-                  <i data-lucide="zap" style="width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px;"></i>Thử gửi thông báo mẫu
-                </button>
-              </div>
             </div>
           </div>
 
@@ -138,15 +134,11 @@
               <a th:href="@{/jobs}" href="jobs.html" class="btn btn-white"><i data-lucide="search" style="width:16px;height:16px;margin-right:6px;"></i> Khám phá việc làm</a>
               <a th:href="@{/employer/jobs}" class="btn btn-outline-white">Dành cho nhà tuyển dụng <i data-lucide="arrow-right" style="width:16px;height:16px;margin-left:6px;"></i></a>
             </div>
-            <!-- Trusted Logos -->
-            <div class="hero-trusted">
-              <span class="hero-trusted-label">Tin tưởng bởi:</span>
+            <!-- Trusted Logos (Chỉ hiển thị doanh nghiệp thật từ DB) -->
+            <div class="hero-trusted" th:if="${featuredEmployers != null and not #lists.isEmpty(featuredEmployers)}">
+              <span class="hero-trusted-label">Đối tác tiêu biểu:</span>
               <div class="hero-trusted-logos">
-                <span class="trusted-logo-item">FPT</span>
-                <span class="trusted-logo-item">VNG</span>
-                <span class="trusted-logo-item">Viettel</span>
-                <span class="trusted-logo-item">Shopee</span>
-                <span class="trusted-logo-item">Tiki</span>
+                <span class="trusted-logo-item" th:each="emp : ${featuredEmployers}" th:text="${emp.companyName}">Doanh nghiệp</span>
               </div>
             </div>
           </div>
@@ -192,219 +184,88 @@
       </div>
     </section>
 
-    <!-- Stats Section -->
+    <!-- Stats Section (Số liệu thật từ Database) -->
     <section class="stats-section">
       <div class="container">
         <div class="stats-grid">
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="file-text"></i></div>
-            <div class="stat-number" data-count="10000">0</div>
-            <div class="stat-title">Việc làm chất lượng</div>
-            <div class="stat-desc">Tuyển dụng liên tục từ các doanh nghiệp</div>
+            <div class="stat-number" th:attr="data-count=${totalJobs != null ? totalJobs : 0}" th:text="${totalJobs != null ? totalJobs : 0}">0</div>
+            <div class="stat-title">Việc làm đang mở</div>
+            <div class="stat-desc">Tin tuyển dụng đang hiển thị trên hệ thống</div>
           </div>
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="building-2"></i></div>
-            <div class="stat-number" data-count="3500">0</div>
+            <div class="stat-number" th:attr="data-count=${totalEmployers != null ? totalEmployers : 0}" th:text="${totalEmployers != null ? totalEmployers : 0}">0</div>
             <div class="stat-title">Doanh nghiệp đối tác</div>
-            <div class="stat-desc">Các tập đoàn và thương hiệu hàng đầu</div>
+            <div class="stat-desc">Đơn vị tuyển dụng đã tham gia sàn</div>
           </div>
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="users"></i></div>
-            <div class="stat-number" data-count="120000">0</div>
-            <div class="stat-title">Ứng viên tiềm năng</div>
-            <div class="stat-desc">Đã tham gia kết nối cơ hội nghề nghiệp</div>
+            <div class="stat-number" th:attr="data-count=${totalStudents != null ? totalStudents : 0}" th:text="${totalStudents != null ? totalStudents : 0}">0</div>
+            <div class="stat-title">Sinh viên tham gia</div>
+            <div class="stat-desc">Tài khoản sinh viên đã đăng ký</div>
           </div>
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="layers"></i></div>
-            <div class="stat-number" data-count="50">0</div>
-            <div class="stat-title">Ngành nghề đa dạng</div>
-            <div class="stat-desc">Bao phủ đầy đủ các lĩnh vực then chốt</div>
+            <div class="stat-number" th:attr="data-count=${totalCategories != null ? totalCategories : 0}" th:text="${totalCategories != null ? totalCategories : 0}">0</div>
+            <div class="stat-title">Ngành nghề hoạt động</div>
+            <div class="stat-desc">Danh mục công việc đang hỗ trợ</div>
           </div>
         </div>
       </div>
     </section>
 
-<!-- Jobs Section -->
+<!-- Jobs Section (Dữ liệu thật từ Database) -->
     <section id="jobs" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-badge">CƠ HỘI NGHỀ NGHIỆP</span>
-          <h2 class="section-title">Việc Làm Tuyển Gấp</h2>
-          <p class="section-subtitle">Tuyển tập những vị trí việc làm mới nhất với chế độ đãi ngộ hấp dẫn từ các nhà tuyển dụng hàng đầu.</p>
+          <h2 class="section-title">Việc Làm Mới Nhất</h2>
+          <p class="section-subtitle">Danh sách các vị trí đang tuyển dụng trực tiếp từ hệ thống doanh nghiệp đối tác.</p>
         </div>
 
-        <div class="job-filter-tabs" role="tablist" aria-label="Lọc việc làm theo ngành">
+        <div class="job-filter-tabs" role="tablist" aria-label="Lọc việc làm theo ngành" th:if="${categories != null and not #lists.isEmpty(categories)}">
           <button type="button" class="job-tab-btn active" data-filter="all" role="tab" aria-selected="true">Tất cả việc làm</button>
-          <button type="button" class="job-tab-btn" data-filter="it" role="tab" aria-selected="false">IT - Phần mềm</button>
-          <button type="button" class="job-tab-btn" data-filter="marketing" role="tab" aria-selected="false">Marketing</button>
-          <button type="button" class="job-tab-btn" data-filter="business" role="tab" aria-selected="false">Kinh doanh</button>
+          <button type="button" class="job-tab-btn" th:each="cat : ${categories}" th:attr="data-filter=${cat.id}" th:text="${cat.name}" role="tab" aria-selected="false">Danh mục</button>
         </div>
 
-        <div class="jobs-grid">
-          <article class="job-card reveal" data-category="it">
-            <div>
-              <div class="job-card-top">
-                <div class="company-logo-badge">FPT</div>
-                <div class="job-company-title-wrap">
-                  <div class="job-company-name">FPT Software</div>
-                  <h3 class="job-title">Senior Fullstack Java Developer</h3>
-                </div>
-              </div>
-              <div class="job-badge-row">
-                <span class="job-badge job-badge-hot"><i data-lucide="flame" style="width:12px;height:12px;margin-right:3px;"></i> HOT</span>
-              </div>
-              <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 25 - 45 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Hà Nội &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 3+ năm &bull; Toàn thời gian</div>
-              <div class="job-tags">
-                <span class="job-skill-tag">Java</span>
-                <span class="job-skill-tag">Spring Boot</span>
-                <span class="job-skill-tag">React</span>
-              </div>
-            </div>
-            <div class="job-card-bottom">
-              <span class="job-post-time">Đăng hôm nay</span>
-              <div class="job-card-actions">
-                <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
-              </div>
-            </div>
-          </article>
+        <div th:if="${latestJobs == null or #lists.isEmpty(latestJobs)}" class="text-center reveal" style="padding: 40px 20px; background: #fff; border-radius: 14px; border: 1px solid #e2e8f0;">
+          <p style="color: #64748b; margin-bottom: 14px;">Hiện chưa có bài đăng tuyển dụng nào đang mở trên hệ thống.</p>
+          <a th:href="@{/employer/jobs/create}" class="btn btn-primary btn-sm">Đăng tin tuyển dụng đầu tiên</a>
+        </div>
 
-          <article class="job-card reveal" data-category="it">
+        <div class="jobs-grid" th:if="${latestJobs != null and not #lists.isEmpty(latestJobs)}">
+          <article class="job-card reveal" th:each="job : ${latestJobs}" th:attr="data-category=${job.category != null ? job.category.id : 0}">
             <div>
               <div class="job-card-top">
-                <div class="company-logo-badge">VNG</div>
+                <div class="company-logo-badge"
+                     th:text="${job.employer != null and job.employer.companyName != null and job.employer.companyName.length() >= 2 ? #strings.substring(job.employer.companyName, 0, 2).toUpperCase() : 'UW'}">UW</div>
                 <div class="job-company-title-wrap">
-                  <div class="job-company-name">VNG Corporation</div>
-                  <h3 class="job-title">Frontend React Developer</h3>
+                  <div class="job-company-name" th:text="${job.employer != null ? job.employer.companyName : 'Doanh nghiệp'}">Doanh nghiệp</div>
+                  <h3 class="job-title" th:text="${job.title}">Tiêu đề việc làm</h3>
                 </div>
               </div>
-              <div class="job-badge-row">
-                <span class="job-badge job-badge-new"><i data-lucide="sparkles" style="width:12px;height:12px;margin-right:3px;"></i> MỚI</span>
+              <div class="job-badge-row" th:if="${job.jobType != null}">
+                <span class="job-badge job-badge-new" th:text="${job.jobType}">Part-time</span>
               </div>
-              <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 18 - 32 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 1-2 năm &bull; Toàn thời gian</div>
-              <div class="job-tags">
-                <span class="job-skill-tag">React</span>
-                <span class="job-skill-tag">TypeScript</span>
-                <span class="job-skill-tag">Next.js</span>
+              <div class="job-salary">
+                <i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i>
+                <span th:text="${job.salaryRange != null ? job.salaryRange : 'Thỏa thuận'}">Thỏa thuận</span>
+              </div>
+              <div class="job-meta-line">
+                <i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i>
+                <span th:text="${job.location != null ? job.location : 'TP. Cần Thơ'}">TP. Cần Thơ</span>
+              </div>
+              <div class="job-tags" th:if="${job.category != null or job.shiftSchedule != null}">
+                <span class="job-skill-tag" th:if="${job.category != null}" th:text="${job.category.name}">Danh mục</span>
+                <span class="job-skill-tag" th:if="${job.shiftSchedule != null}" th:text="${job.shiftSchedule}">Ca làm việc</span>
               </div>
             </div>
             <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 1 ngày trước</span>
+              <span class="job-post-time" th:text="${job.createdAt != null ? #temporals.format(job.createdAt, 'dd/MM/yyyy') : 'Mới đăng'}">Mới đăng</span>
               <div class="job-card-actions">
-                <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="job-card reveal" data-category="marketing">
-            <div>
-              <div class="job-card-top">
-                <div class="company-logo-badge tiki-bg">TIKI</div>
-                <div class="job-company-title-wrap">
-                  <div class="job-company-name">Tiki Corporation</div>
-                  <h3 class="job-title">Digital Marketing Lead</h3>
-                </div>
-              </div>
-              <div class="job-badge-row">
-                <span class="job-badge job-badge-hot"><i data-lucide="flame" style="width:12px;height:12px;margin-right:3px;"></i> HOT</span>
-              </div>
-              <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 20 - 35 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; Toàn thời gian</div>
-              <div class="job-tags">
-                <span class="job-skill-tag">Google Ads</span>
-                <span class="job-skill-tag">SEO</span>
-                <span class="job-skill-tag">Analytics</span>
-              </div>
-            </div>
-            <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 2 ngày trước</span>
-              <div class="job-card-actions">
-                <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="job-card reveal" data-category="it">
-            <div>
-              <div class="job-card-top">
-                <div class="company-logo-badge">VTL</div>
-                <div class="job-company-title-wrap">
-                  <div class="job-company-name">Viettel Solutions</div>
-                  <h3 class="job-title">DevOps & Cloud Engineer</h3>
-                </div>
-              </div>
-              <div class="job-badge-row">
-                <span class="job-badge job-badge-new"><i data-lucide="sparkles" style="width:12px;height:12px;margin-right:3px;"></i> MỚI</span>
-              </div>
-              <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 22 - 38 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Hà Nội &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; Toàn thời gian</div>
-              <div class="job-tags">
-                <span class="job-skill-tag">AWS</span>
-                <span class="job-skill-tag">Docker</span>
-                <span class="job-skill-tag">K8s</span>
-              </div>
-            </div>
-            <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 3 ngày trước</span>
-              <div class="job-card-actions">
-                <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="job-card reveal" data-category="business">
-            <div>
-              <div class="job-card-top">
-                <div class="company-logo-badge">MSN</div>
-                <div class="job-company-title-wrap">
-                  <div class="job-company-name">Masan Consumer</div>
-                  <h3 class="job-title">B2B Key Account Manager</h3>
-                </div>
-              </div>
-              <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 20 - 30 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Đà Nẵng &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; Toàn thời gian</div>
-              <div class="job-tags">
-                <span class="job-skill-tag">B2B Sales</span>
-                <span class="job-skill-tag">CRM</span>
-                <span class="job-skill-tag">KPI</span>
-              </div>
-            </div>
-            <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 3 ngày trước</span>
-              <div class="job-card-actions">
-                <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="job-card reveal" data-category="marketing">
-            <div>
-              <div class="job-card-top">
-                <div class="company-logo-badge shp-bg">SHP</div>
-                <div class="job-company-title-wrap">
-                  <div class="job-company-name">Shopee Vietnam</div>
-                  <h3 class="job-title">Content & Social Media Specialist</h3>
-                </div>
-              </div>
-              <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 12 - 18 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 1+ năm &bull; Toàn thời gian</div>
-              <div class="job-tags">
-                <span class="job-skill-tag">Content</span>
-                <span class="job-skill-tag">Social Media</span>
-                <span class="job-skill-tag">Canva</span>
-              </div>
-            </div>
-            <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 4 ngày trước</span>
-              <div class="job-card-actions">
-                <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
+                <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-primary btn-sm">Ứng tuyển</a>
               </div>
             </div>
           </article>
@@ -412,131 +273,54 @@
       </div>
     </section>
 
-    <!-- Categories Section -->
+    <!-- Categories Section (Dữ liệu thật từ Database) -->
     <section id="categories" class="section">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-badge">LĨNH VỰC TUYỂN DỤNG</span>
-          <h2 class="section-title">Khám Phá Các Ngành Nghề Nổi Bật</h2>
-          <p class="section-subtitle">Đa dạng lĩnh vực nghề nghiệp phù hợp với chuyên môn và định hướng phát triển của bạn.</p>
+          <h2 class="section-title">Khám Phá Các Ngành Nghề</h2>
+          <p class="section-subtitle">Các danh mục công việc hiện có trên hệ thống UniWork Cần Thơ.</p>
         </div>
 
-        <div class="categories-grid">
-          <div class="category-card reveal">
-            <div>
-              <div class="category-icon"><i data-lucide="monitor"></i></div>
-              <h3 class="category-name">Công Nghệ Thông Tin</h3>
-              <p class="category-desc">Phát triển phần mềm, an toàn thông tin, dữ liệu lớn và trí tuệ nhân tạo.</p>
-            </div>
-            <div class="category-count">1.420 việc làm đang tuyển</div>
-          </div>
+        <div th:if="${categories == null or #lists.isEmpty(categories)}" class="text-center reveal" style="padding: 36px 20px; background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0;">
+          <p style="color: #64748b; margin-bottom: 0;">Chưa có danh mục ngành nghề nào được kích hoạt.</p>
+        </div>
 
-          <div class="category-card reveal">
+        <div class="categories-grid" th:if="${categories != null and not #lists.isEmpty(categories)}">
+          <a class="category-card reveal text-decoration-none" th:each="cat : ${categories}" th:href="@{/jobs(categoryId=${cat.id})}" style="text-decoration: none;">
             <div>
-              <div class="category-icon"><i data-lucide="megaphone"></i></div>
-              <h3 class="category-name">Marketing & Truyền Thông</h3>
-              <p class="category-desc">Tiếp thị kỹ thuật số, quản trị thương hiệu, quảng cáo và phát triển nội dung.</p>
+              <div class="category-icon"><i th:class="'bi ' + ${cat.icon != null ? cat.icon : 'bi-briefcase'}"></i></div>
+              <h3 class="category-name" th:text="${cat.name}">Ngành nghề</h3>
+              <p class="category-desc" th:text="${cat.description != null ? cat.description : 'Các vị trí tuyển dụng thuộc nhóm ngành này.'}">Mô tả</p>
             </div>
-            <div class="category-count">860 việc làm đang tuyển</div>
-          </div>
-
-          <div class="category-card reveal">
-            <div>
-              <div class="category-icon"><i data-lucide="briefcase"></i></div>
-              <h3 class="category-name">Kinh Doanh & Bán Hàng</h3>
-              <p class="category-desc">Phát triển thị trường, kinh doanh B2B/B2C, đàm phán hợp đồng và đối tác chiến lược.</p>
-            </div>
-            <div class="category-count">980 việc làm đang tuyển</div>
-          </div>
-
-          <div class="category-card reveal">
-            <div>
-              <div class="category-icon"><i data-lucide="calculator"></i></div>
-              <h3 class="category-name">Tài Chính - Kế Toán</h3>
-              <p class="category-desc">Kiểm toán tài chính, kế toán tổng hợp, phân tích đầu tư và quản trị rủi ro.</p>
-            </div>
-            <div class="category-count">650 việc làm đang tuyển</div>
-          </div>
-
-          <div class="category-card reveal">
-            <div>
-              <div class="category-icon"><i data-lucide="palette"></i></div>
-              <h3 class="category-name">Thiết Kế & Sáng Tạo</h3>
-              <p class="category-desc">Thiết kế UI/UX, đồ họa thương hiệu, biên tập video và mỹ thuật đa phương tiện.</p>
-            </div>
-            <div class="category-count">430 việc làm đang tuyển</div>
-          </div>
-
-          <div class="category-card reveal">
-            <div>
-              <div class="category-icon"><i data-lucide="user-check"></i></div>
-              <h3 class="category-name">Nhân Sự & Đào Tạo</h3>
-              <p class="category-desc">Tuyển dụng tài năng, quản trị nhân sự, đào tạo nội bộ và phát triển văn hóa công ty.</p>
-            </div>
-            <div class="category-count">390 việc làm đang tuyển</div>
-          </div>
-
-          <div class="category-card reveal">
-            <div>
-              <div class="category-icon"><i data-lucide="truck"></i></div>
-              <h3 class="category-name">Logistics & Vận Tải</h3>
-              <p class="category-desc">Quản trị chuỗi cung ứng, kho vận xuất nhập khẩu và điều phối vận tải quốc tế.</p>
-            </div>
-            <div class="category-count">510 việc làm đang tuyển</div>
-          </div>
-
-          <div class="category-card reveal">
-            <div>
-              <div class="category-icon"><i data-lucide="book-open"></i></div>
-              <h3 class="category-name">Giáo Dục & Khóa Học</h3>
-              <p class="category-desc">Giảng dạy chuyên môn, đào tạo kỹ năng doanh nghiệp và cố vấn học tập.</p>
-            </div>
-            <div class="category-count">320 việc làm đang tuyển</div>
-          </div>
+            <div class="category-count" th:text="${(categoryJobCounts != null ? (categoryJobCounts[cat.id] ?: 0) : 0) + ' việc làm đang tuyển'}">0 việc làm đang tuyển</div>
+          </a>
         </div>
       </div>
     </section>
 
-        <!-- Companies Section -->
+        <!-- Companies Section (Dữ liệu thật từ Database) -->
     <section id="companies" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-badge">ĐỐI TÁC CHIẾN LƯỢC</span>
-          <h2 class="section-title">Doanh Nghiệp Hàng Đầu</h2>
-          <p class="section-subtitle">Gia nhập các tập đoàn công nghệ và tổ chức hàng đầu với chế độ đãi ngộ vượt trội.</p>
+          <span class="section-badge">ĐỐI TÁC TUYỂN DỤNG</span>
+          <h2 class="section-title">Doanh Nghiệp Trên Hệ Thống</h2>
+          <p class="section-subtitle">Danh sách doanh nghiệp thực tế đang đăng ký tuyển dụng trên nền tảng.</p>
         </div>
 
-        <div class="companies-grid">
-          <div class="company-card reveal">
-            <div class="company-avatar">FPT</div>
-            <h3 class="company-name">FPT Software</h3>
-            <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> Hà Nội • TP.HCM • Đà Nẵng</div>
-            <div class="company-job-count">120+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
-          </div>
+        <div th:if="${featuredEmployers == null or #lists.isEmpty(featuredEmployers)}" class="text-center reveal" style="padding: 36px 20px; background: #fff; border-radius: 14px; border: 1px solid #e2e8f0;">
+          <p style="color: #64748b; margin-bottom: 14px;">Chưa có doanh nghiệp nào đăng ký trên hệ thống.</p>
+          <a th:href="@{/register}" class="btn btn-outline btn-sm">Đăng ký tài khoản doanh nghiệp</a>
+        </div>
 
-          <div class="company-card reveal">
-            <div class="company-avatar">VNG</div>
-            <h3 class="company-name">VNG Corporation</h3>
-            <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> TP. Hồ Chí Minh</div>
-            <div class="company-job-count">65+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
-          </div>
-
-          <div class="company-card reveal">
-            <div class="company-avatar">VTL</div>
-            <h3 class="company-name">Viettel Solutions</h3>
-            <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> Hà Nội</div>
-            <div class="company-job-count">85+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
-          </div>
-
-          <div class="company-card reveal">
-            <div class="company-avatar">TIKI</div>
-            <h3 class="company-name">Tiki Corporation</h3>
-            <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> TP. Hồ Chí Minh</div>
-            <div class="company-job-count">40+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
+        <div class="companies-grid" th:if="${featuredEmployers != null and not #lists.isEmpty(featuredEmployers)}">
+          <div class="company-card reveal" th:each="emp : ${featuredEmployers}">
+            <div class="company-avatar"
+                 th:text="${emp.companyName != null and emp.companyName.length() >= 2 ? #strings.substring(emp.companyName, 0, 2).toUpperCase() : 'DN'}">DN</div>
+            <h3 class="company-name" th:text="${emp.companyName}">Tên công ty</h3>
+            <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> <span th:text="${emp.address != null ? emp.address : 'TP. Cần Thơ'}">TP. Cần Thơ</span></div>
+            <div class="company-job-count" th:text="${(employerJobCounts != null ? (employerJobCounts[emp.id] ?: 0) : 0) + ' Việc làm đang tuyển'}">0 Việc làm đang tuyển</div>
+            <a th:href="@{/companies/{id}(id=${emp.id})}" class="btn btn-outline btn-sm btn-block">Xem hồ sơ <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
           </div>
         </div>
       </div>
@@ -625,66 +409,31 @@
       </div>
     </section>
 
-    <!-- Testimonials Section -->
+    <!-- Testimonials Section (Đánh giá thật từ Database) -->
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-badge">ĐÁNH GIÁ TỪ CỘNG ĐỒNG</span>
-          <h2 class="section-title">Ứng Viên Nói Gì Về Chúng Tôi?</h2>
-          <p class="section-subtitle">Hàng ngàn ứng viên đã tìm được công việc mơ ước thông qua nền tảng của chúng tôi.</p>
+          <h2 class="section-title">Sinh Viên Nói Gì Về Doanh Nghiệp?</h2>
+          <p class="section-subtitle">Nhận xét thực tế từ sinh viên đã làm việc tại các doanh nghiệp trên sàn.</p>
         </div>
 
-        <div class="testimonials-grid">
-          <div class="testimonial-card reveal">
-            <div class="testimonial-stars">
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-            </div>
-            <p class="testimonial-quote">"Chỉ sau 2 tuần đăng ký, tôi đã nhận được offer từ FPT Software với mức lương tăng 40% so với công ty cũ. Giao diện dễ dùng và việc làm chất lượng!"</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">NT</div>
-              <div>
-                <div class="testimonial-name">Nguyễn Thanh Tùng</div>
-                <div class="testimonial-role">Java Developer tại FPT Software</div>
-              </div>
-            </div>
-          </div>
+        <div th:if="${recentReviews == null or #lists.isEmpty(recentReviews)}" class="text-center reveal" style="padding: 36px 20px; background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0;">
+          <p style="color: #64748b; margin-bottom: 0;">Chưa có đánh giá nào từ sinh viên trên hệ thống.</p>
+        </div>
 
-          <div class="testimonial-card reveal">
+        <div class="testimonials-grid" th:if="${recentReviews != null and not #lists.isEmpty(recentReviews)}">
+          <div class="testimonial-card reveal" th:each="rev : ${recentReviews}">
             <div class="testimonial-stars">
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
+              <i data-lucide="star" class="star-filled" th:each="i : ${#numbers.sequence(1, rev.rating != null and rev.rating > 0 ? rev.rating : 1)}"></i>
             </div>
-            <p class="testimonial-quote">"Nền tảng rất chuyên nghiệp! Tôi thích tính năng lọc theo ngành nghề và địa điểm. Đã giới thiệu cho nhiều bạn bè cùng sử dụng."</p>
+            <p class="testimonial-quote" th:text="${rev.content}">Nội dung đánh giá...</p>
             <div class="testimonial-author">
-              <div class="testimonial-avatar">TL</div>
+              <div class="testimonial-avatar"
+                   th:text="${rev.studentName != null and !rev.studentName.isEmpty() ? #strings.substring(rev.studentName, 0, 1).toUpperCase() : 'S'}">S</div>
               <div>
-                <div class="testimonial-name">Trần Thị Lan</div>
-                <div class="testimonial-role">Marketing Manager tại Tiki</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card reveal">
-            <div class="testimonial-stars">
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-              <i data-lucide="star" class="star-filled"></i>
-            </div>
-            <p class="testimonial-quote">"Là sinh viên mới ra trường, tôi rất lo lắng khi tìm việc. Nhờ Job Portal mà tôi đã có được vị trí Intern tại VNG chỉ sau 1 tuần!"</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">PH</div>
-              <div>
-                <div class="testimonial-name">Phạm Hoàng Minh</div>
-                <div class="testimonial-role">Frontend Intern tại VNG</div>
+                <div class="testimonial-name" th:text="${rev.studentName}">Sinh viên</div>
+                <div class="testimonial-role" th:text="${rev.employer != null ? 'Đánh giá ' + rev.employer.companyName : 'Sinh viên Cần Thơ'}">Sinh viên</div>
               </div>
             </div>
           </div>
@@ -762,40 +511,38 @@
         <div>
           <h4 class="footer-col-title">Dành Cho Ứng Viên</h4>
           <div class="footer-links">
-            <a th:href="@{/#jobs}" href="#jobs" class="footer-link">Tìm kiếm việc làm</a>
+            <a th:href="@{/jobs}" class="footer-link">Tìm kiếm việc làm</a>
             <a th:href="@{/#categories}" href="#categories" class="footer-link">Danh mục ngành nghề</a>
-            <a th:href="@{/#companies}" href="#companies" class="footer-link">Danh sách doanh nghiệp</a>
-            <a href="#" class="footer-link">Cẩm nang nghề nghiệp</a>
+            <a th:href="@{/companies}" class="footer-link">Danh sách doanh nghiệp</a>
+            <a th:href="@{/jobs(jobType='Part-time')}" class="footer-link">Việc làm ca xoay</a>
           </div>
         </div>
 
         <div>
           <h4 class="footer-col-title">Nhà Tuyển Dụng</h4>
           <div class="footer-links">
-            <a th:href="@{/register}" href="register.html" class="footer-link">Đăng tin tuyển dụng</a>
-            <a href="#" class="footer-link">Tìm kiếm ứng viên</a>
-            <a href="#" class="footer-link">Giải pháp doanh nghiệp</a>
-            <a href="#" class="footer-link">Báo giá dịch vụ</a>
+            <a th:href="@{/employer/jobs/create}" class="footer-link">Đăng tin tuyển dụng</a>
+            <a th:href="@{/employer/applications}" class="footer-link">Quản lý ứng viên</a>
+            <a th:href="@{/employer/dashboard}" class="footer-link">Tổng quan doanh nghiệp</a>
+            <a th:href="@{/employer/finance}" class="footer-link">Gói dịch vụ</a>
           </div>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Hỗ Trợ</h4>
+          <h4 class="footer-col-title">Hệ Thống</h4>
           <div class="footer-links">
-            <a href="#" class="footer-link">Trung tâm trợ giúp</a>
-            <a href="#" class="footer-link">Quy chế hoạt động</a>
-            <a href="#" class="footer-link">Chính sách bảo mật</a>
-            <a href="#" class="footer-link">Điều khoản dịch vụ</a>
+            <a th:href="@{/login}" class="footer-link">Đăng nhập</a>
+            <a th:href="@{/register}" class="footer-link">Đăng ký tài khoản</a>
+            <a th:href="@{/profile}" class="footer-link">Hồ sơ cá nhân</a>
           </div>
         </div>
 
         <div>
           <h4 class="footer-col-title">Liên Hệ</h4>
           <div class="footer-links">
-            <span class="footer-link"><i data-lucide="phone" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> 1900 8888</span>
-            <span class="footer-link"><i data-lucide="mail" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> support@jobportal.vn</span>
-            <span class="footer-link"><i data-lucide="map-pin" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> Hà Nội & TP. Hồ Chí Minh</span>
-            <span class="footer-link"><i data-lucide="headphones" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> Hỗ trợ 24/7</span>
+            <span class="footer-link"><i data-lucide="phone" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> (028) 7300 5588</span>
+            <span class="footer-link"><i data-lucide="mail" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> support@uniwork.poly.edu.vn</span>
+            <span class="footer-link"><i data-lucide="map-pin" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> Toà nhà FPT Polytechnic, TP. Cần Thơ</span>
           </div>
         </div>
       </div>

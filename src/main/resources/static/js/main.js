@@ -202,15 +202,15 @@ document.addEventListener('DOMContentLoaded', function () {
               if (progress < 1) {
                 requestAnimationFrame(updateCounter);
               } else {
-                if (target >= 1000) {
-                  stat.textContent = target.toLocaleString('vi-VN') + '+';
-                } else {
-                  stat.textContent = target + '+';
-                }
+                stat.textContent = target.toLocaleString('vi-VN');
               }
             }
 
-            requestAnimationFrame(updateCounter);
+            if (target <= 0) {
+              stat.textContent = '0';
+            } else {
+              requestAnimationFrame(updateCounter);
+            }
           });
           statsObserver.disconnect();
         }

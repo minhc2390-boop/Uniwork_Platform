@@ -326,24 +326,6 @@
           });
       });
     }
-
-    // Nút "Gửi thông báo test"
-    const btnTest = document.getElementById('btnTestNotif');
-    if (btnTest) {
-      btnTest.addEventListener('click', function (e) {
-        e.preventDefault();
-        btnTest.disabled = true;
-        btnTest.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang phát...';
-        fetch('/api/notifications/test', { method: 'POST' })
-          .then(res => res.json())
-          .finally(() => {
-            setTimeout(() => {
-              btnTest.disabled = false;
-              btnTest.innerHTML = '<i class="bi bi-lightning-charge-fill me-1"></i>Gửi thông báo test';
-            }, 1000);
-          });
-      });
-    }
   });
 
 })();

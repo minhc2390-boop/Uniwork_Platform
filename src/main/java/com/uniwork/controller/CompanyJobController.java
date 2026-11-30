@@ -40,7 +40,8 @@ import java.util.UUID;
 /**
  * Controller Cổng Quản Trị Tuyển Dụng Dành Riêng Cho Company Admin
  * Phụ trách: Giao diện đăng bài tuyển dụng theo ca, chọn quận/huyện ở Cần Thơ,
- * và quản lý danh sách các bài đăng của riêng công ty mình (Sửa, ẩn tin, gia hạn).
+ * và quản lý danh sách các bài đăng của riêng công ty mình (Sửa, ẩn tin, gia
+ * hạn).
  * 
  * @author Hùng Anh - Company Admin Portal (Phần Tin Tuyển Dụng)
  */
@@ -67,8 +68,7 @@ public class CompanyJobController {
             "Huyện Phong Điền",
             "Huyện Cờ Đỏ",
             "Huyện Thới Lai",
-            "Huyện Vĩnh Thạnh"
-    );
+            "Huyện Vĩnh Thạnh");
 
     // Danh sách các ca làm việc mẫu dành cho sinh viên Cần Thơ
     public static final List<String> POPULAR_SHIFTS = List.of(
@@ -78,8 +78,7 @@ public class CompanyJobController {
             "Ca tối (17:30 - 22:30)",
             "Ca đêm (22:00 - 06:00)",
             "Ca xoay linh hoạt (Đăng ký theo lịch học sinh viên)",
-            "Cuối tuần (Thứ 7 & Chủ Nhật)"
-    );
+            "Cuối tuần (Thứ 7 & Chủ Nhật)");
 
     // Danh sách hình thức làm việc
     public static final List<String> JOB_TYPES = List.of(
@@ -87,21 +86,21 @@ public class CompanyJobController {
             "Thực tập sinh (Internship)",
             "Freelance / Làm từ xa",
             "Ca xoay linh hoạt",
-            "Full-time"
-    );
+            "Full-time");
 
-    @GetMapping({"", "/"})
+    @GetMapping({ "", "/" })
     public String redirectToDashboard() {
         return "redirect:/employer/dashboard";
     }
 
     @GetMapping("/dashboard")
     public String showEmployerDashboard(HttpSession session,
-                                       Model model,
-                                       RedirectAttributes redirectAttributes) {
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
-            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng (Company Admin) để truy cập!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng (Company Admin) để truy cập!");
             return "redirect:/login";
         }
 
@@ -116,10 +115,47 @@ public class CompanyJobController {
 
         // Bổ sung số liệu hồ sơ ứng viên thực tế từ JobApplicationService (VY & KHÁNH)
         long totalApplications = jobApplicationService.countApplicationsByEmployer(employer.getId());
-        long pendingApplications = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "PENDING");
-        long acceptedApplications = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "ACCEPTED");
-        List<JobApplication> recentApplications = jobApplicationService.getApplicationsByEmployer(employer.getId())
-                .stream().limit(5).toList();
+        long pendingApplications = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(),
+                "PENDING");
+        long acceptedApplications = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(),
+                "ACCEPTED");
+        List<JobApplication> allApplications = jobApplicationService.getApplicationsByEmployer(employer.getId());
+        List<JobApplication> recentApplications = allApplications.stream().limit(5).toList();
+
+        // Thống kê biểu đồ thật theo 7 ngày qua và 4 tuần qua (không dùng số ảo)
+        LocalDate today = LocalDate.now();
+        DateTimeFormatter dayFmt = DateTimeFormatter.ofPattern("dd/MM");
+        List<String> chartLabels7Days = new java.util.ArrayList<>();
+        List<Long> chartJobs7Days = new java.util.ArrayList<>();
+        List<Long> chartApps7Days = new java.util.ArrayList<>();
+
+        for (int i = 6; i >= 0; i--) {
+            LocalDate targetDate = today.minusDays(i);
+            chartLabels7Days.add(targetDate.format(dayFmt));
+            chartJobs7Days.add(allJobs.stream()
+                    .filter(j -> j.getCreatedAt() != null && j.getCreatedAt().toLocalDate().equals(targetDate))
+                    .count());
+            chartApps7Days.add(allApplications.stream()
+                    .filter(a -> a.getAppliedAt() != null && a.getAppliedAt().toLocalDate().equals(targetDate))
+                    .count());
+        }
+
+        List<Long> chartJobs30Days = new java.util.ArrayList<>();
+        List<Long> chartApps30Days = new java.util.ArrayList<>();
+        for (int w = 3; w >= 0; w--) {
+            LocalDate weekEnd = today.minusDays(w * 7L);
+            LocalDate weekStart = weekEnd.minusDays(6);
+            chartJobs30Days.add(allJobs.stream()
+                    .filter(j -> j.getCreatedAt() != null
+                            && !j.getCreatedAt().toLocalDate().isBefore(weekStart)
+                            && !j.getCreatedAt().toLocalDate().isAfter(weekEnd))
+                    .count());
+            chartApps30Days.add(allApplications.stream()
+                    .filter(a -> a.getAppliedAt() != null
+                            && !a.getAppliedAt().toLocalDate().isBefore(weekStart)
+                            && !a.getAppliedAt().toLocalDate().isAfter(weekEnd))
+                    .count());
+        }
 
         model.addAttribute("jobs", allJobs);
         model.addAttribute("recentJobs", recentJobs);
@@ -133,17 +169,23 @@ public class CompanyJobController {
         model.addAttribute("pendingApplications", pendingApplications);
         model.addAttribute("acceptedApplications", acceptedApplications);
         model.addAttribute("recentApplications", recentApplications);
+        model.addAttribute("chartLabels7Days", chartLabels7Days);
+        model.addAttribute("chartJobs7Days", chartJobs7Days);
+        model.addAttribute("chartApps7Days", chartApps7Days);
+        model.addAttribute("chartJobs30Days", chartJobs30Days);
+        model.addAttribute("chartApps30Days", chartApps30Days);
 
         return "employer/dashboard";
     }
 
     @GetMapping("/profile")
     public String showCompanyProfile(HttpSession session,
-                                     Model model,
-                                     RedirectAttributes redirectAttributes) {
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
-            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
             return "redirect:/login";
         }
 
@@ -152,7 +194,8 @@ public class CompanyJobController {
 
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("employer", employer);
-        List<com.uniwork.entity.CompanyReview> reviews = companyReviewRepository.findByEmployerIdOrderByCreatedAtDesc(employer.getId());
+        List<com.uniwork.entity.CompanyReview> reviews = companyReviewRepository
+                .findByEmployerIdOrderByCreatedAtDesc(employer.getId());
         model.addAttribute("reviews", reviews);
         model.addAttribute("totalReviews", reviews.size());
         model.addAttribute("totalJobs", totalJobs);
@@ -162,8 +205,8 @@ public class CompanyJobController {
 
     @PostMapping("/profile")
     public String updateCompanyProfile(@ModelAttribute("employer") Employer formEmployer,
-                                       HttpSession session,
-                                       RedirectAttributes redirectAttributes) {
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -222,12 +265,14 @@ public class CompanyJobController {
         String contentType = file.getContentType();
         if (contentType == null || (!contentType.startsWith("image/") && !contentType.equals("image/svg+xml"))) {
             return ResponseEntity.badRequest()
-                    .body(Map.of("success", false, "message", "Định dạng tệp không hợp lệ! Vui lòng chọn tệp ảnh (PNG, JPG, JPEG, WEBP, SVG)."));
+                    .body(Map.of("success", false, "message",
+                            "Định dạng tệp không hợp lệ! Vui lòng chọn tệp ảnh (PNG, JPG, JPEG, WEBP, SVG)."));
         }
 
         if (file.getSize() > 5 * 1024 * 1024) {
             return ResponseEntity.badRequest()
-                    .body(Map.of("success", false, "message", "Dung lượng ảnh vượt quá 5MB. Vui lòng chọn ảnh nhỏ hơn!"));
+                    .body(Map.of("success", false, "message",
+                            "Dung lượng ảnh vượt quá 5MB. Vui lòng chọn ảnh nhỏ hơn!"));
         }
 
         try {
@@ -242,7 +287,8 @@ public class CompanyJobController {
                 extension = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
             }
 
-            String newFilename = "logo_" + System.currentTimeMillis() + "_" + UUID.randomUUID().toString().substring(0, 8) + extension;
+            String newFilename = "logo_" + System.currentTimeMillis() + "_"
+                    + UUID.randomUUID().toString().substring(0, 8) + extension;
             Path targetPath = uploadPath.resolve(newFilename);
             Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
 
@@ -252,8 +298,7 @@ public class CompanyJobController {
             return ResponseEntity.ok(Map.of(
                     "success", true,
                     "url", fileUrl,
-                    "message", "Tải ảnh logo lên thành công!"
-            ));
+                    "message", "Tải ảnh logo lên thành công!"));
         } catch (Exception e) {
             log.error("Lỗi khi lưu tệp logo doanh nghiệp: {}", e.getMessage(), e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -267,13 +312,14 @@ public class CompanyJobController {
      */
     @GetMapping("/jobs")
     public String listCompanyJobs(@RequestParam(value = "status", required = false) String status,
-                                  @RequestParam(value = "keyword", required = false) String keyword,
-                                  HttpSession session,
-                                  Model model,
-                                  RedirectAttributes redirectAttributes) {
+            @RequestParam(value = "keyword", required = false) String keyword,
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
-            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng (Company Admin) để truy cập!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng (Company Admin) để truy cập!");
             return "redirect:/login";
         }
 
@@ -343,9 +389,9 @@ public class CompanyJobController {
      */
     @PostMapping("/jobs/create")
     public String processCreateJob(@ModelAttribute("jobDTO") JobPostingDTO jobDTO,
-                                   HttpSession session,
-                                   RedirectAttributes redirectAttributes,
-                                   Model model) {
+            HttpSession session,
+            RedirectAttributes redirectAttributes,
+            Model model) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -416,7 +462,8 @@ public class CompanyJobController {
         }
 
         redirectAttributes.addFlashAttribute("success",
-                "Đăng bài tuyển dụng '" + newJob.getTitle() + "' thành công! Tin đã hiển thị cho sinh viên Cần Thơ ứng tuyển.");
+                "Đăng bài tuyển dụng '" + newJob.getTitle()
+                        + "' thành công! Tin đã hiển thị cho sinh viên Cần Thơ ứng tuyển.");
         return "redirect:/employer/jobs";
     }
 
@@ -425,9 +472,9 @@ public class CompanyJobController {
      */
     @GetMapping("/jobs/edit/{id}")
     public String showEditJobForm(@PathVariable("id") Long id,
-                                  HttpSession session,
-                                  Model model,
-                                  RedirectAttributes redirectAttributes) {
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -442,7 +489,8 @@ public class CompanyJobController {
         } catch (Exception e) {
             log.warn("Cảnh báo bảo mật: User '{}' cố gắng truy cập bài đăng ID: {} không thuộc công ty mình!",
                     currentUser.getUsername(), id);
-            redirectAttributes.addFlashAttribute("error", "Bạn không có quyền chỉnh sửa tin tuyển dụng của công ty khác!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Bạn không có quyền chỉnh sửa tin tuyển dụng của công ty khác!");
             return "redirect:/employer/jobs";
         }
 
@@ -481,10 +529,10 @@ public class CompanyJobController {
      */
     @PostMapping("/jobs/edit/{id}")
     public String processEditJob(@PathVariable("id") Long id,
-                                 @ModelAttribute("jobDTO") JobPostingDTO jobDTO,
-                                 HttpSession session,
-                                 RedirectAttributes redirectAttributes,
-                                 Model model) {
+            @ModelAttribute("jobDTO") JobPostingDTO jobDTO,
+            HttpSession session,
+            RedirectAttributes redirectAttributes,
+            Model model) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -553,8 +601,8 @@ public class CompanyJobController {
      */
     @PostMapping("/jobs/{id}/toggle-status")
     public String toggleJobStatus(@PathVariable("id") Long id,
-                                  HttpSession session,
-                                  RedirectAttributes redirectAttributes) {
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -566,10 +614,12 @@ public class CompanyJobController {
             JobPosting updatedJob = jobPostingService.toggleJobStatus(id, employer.getId());
             if ("HIDDEN".equalsIgnoreCase(updatedJob.getStatus())) {
                 redirectAttributes.addFlashAttribute("info",
-                        "Đã ẩn bài đăng '" + updatedJob.getTitle() + "'. Tin này sẽ tạm thời không hiển thị cho sinh viên.");
+                        "Đã ẩn bài đăng '" + updatedJob.getTitle()
+                                + "'. Tin này sẽ tạm thời không hiển thị cho sinh viên.");
             } else {
                 redirectAttributes.addFlashAttribute("success",
-                        "Đã kích hoạt hiển thị lại bài đăng '" + updatedJob.getTitle() + "'. Tin đã sẵn sàng cho ứng viên.");
+                        "Đã kích hoạt hiển thị lại bài đăng '" + updatedJob.getTitle()
+                                + "'. Tin đã sẵn sàng cho ứng viên.");
             }
         } catch (Exception e) {
             log.error("Lỗi khi chuyển đổi trạng thái tin ID {}: {}", id, e.getMessage());
@@ -584,11 +634,10 @@ public class CompanyJobController {
      */
     @PostMapping("/jobs/{id}/extend")
     public String extendJobDeadline(@PathVariable("id") Long id,
-                                    @RequestParam(value = "days", required = false) Integer days,
-                                    @RequestParam(value = "newDeadline", required = false)
-                                    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate newDeadline,
-                                    HttpSession session,
-                                    RedirectAttributes redirectAttributes) {
+            @RequestParam(value = "days", required = false) Integer days,
+            @RequestParam(value = "newDeadline", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate newDeadline,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -605,7 +654,8 @@ public class CompanyJobController {
             } else if (days != null && days > 0) {
                 updatedJob = jobPostingService.extendJobDeadline(id, employer.getId(), days);
                 redirectAttributes.addFlashAttribute("success",
-                        "Gia hạn thêm " + days + " ngày cho bài đăng '" + updatedJob.getTitle() + "' thành công! Hạn mới: " + updatedJob.getDeadline());
+                        "Gia hạn thêm " + days + " ngày cho bài đăng '" + updatedJob.getTitle()
+                                + "' thành công! Hạn mới: " + updatedJob.getDeadline());
             } else {
                 // Mặc định gia hạn thêm 30 ngày nếu không chỉ định
                 updatedJob = jobPostingService.extendJobDeadline(id, employer.getId(), 30);
@@ -625,8 +675,8 @@ public class CompanyJobController {
      */
     @PostMapping("/jobs/{id}/delete")
     public String deleteJob(@PathVariable("id") Long id,
-                            HttpSession session,
-                            RedirectAttributes redirectAttributes) {
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -652,16 +702,29 @@ public class CompanyJobController {
 
     @GetMapping("/applicants/{id}")
     public String showApplicantDetail(@PathVariable("id") Long id,
-                                      HttpSession session,
-                                      Model model,
-                                      RedirectAttributes redirectAttributes) {
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
-            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
             return "redirect:/login";
         }
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
+        try {
+            JobApplication app = jobApplicationService.getApplicationById(id);
+            if (app.getJobPosting() == null || app.getJobPosting().getEmployer() == null
+                    || !employer.getId().equals(app.getJobPosting().getEmployer().getId())) {
+                redirectAttributes.addFlashAttribute("error", "Bạn không có quyền xem hồ sơ ứng tuyển này!");
+                return "redirect:/employer/applications";
+            }
+            model.addAttribute("app", app);
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Không tìm thấy hồ sơ ứng tuyển mã #" + id);
+            return "redirect:/employer/applications";
+        }
 
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("employer", employer);
@@ -672,21 +735,54 @@ public class CompanyJobController {
 
     @GetMapping("/reviews")
     public String showCompanyReviews(HttpSession session,
-                                     Model model,
-                                     RedirectAttributes redirectAttributes) {
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
-            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
             return "redirect:/login";
         }
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
+        List<com.uniwork.entity.CompanyReview> reviews = companyReviewRepository
+                .findByEmployerIdOrderByCreatedAtDesc(employer.getId());
+
+        int totalReviews = reviews.size();
+        double avgRating = totalReviews == 0 ? 0.0
+                : reviews.stream().filter(r -> r.getRating() != null)
+                        .mapToInt(com.uniwork.entity.CompanyReview::getRating).average().orElse(0.0);
+        long recommendPercent = totalReviews == 0 ? 0L
+                : Math.round((double) reviews.stream()
+                        .filter(r -> r.getRating() != null && r.getRating() >= 4).count() / totalReviews * 100);
+
+        Map<Integer, Long> starCounts = new java.util.HashMap<>();
+        Map<Integer, Long> starPercentages = new java.util.HashMap<>();
+        for (int s = 1; s <= 5; s++) {
+            final int starVal = s;
+            long count = reviews.stream().filter(r -> r.getRating() != null && r.getRating() == starVal).count();
+            starCounts.put(s, count);
+            starPercentages.put(s, totalReviews > 0 ? Math.round((double) count * 100.0 / totalReviews) : 0L);
+        }
+
+        long onTimeSalaryCount = reviews.stream()
+                .filter(r -> r.getSalaryRating() != null && r.getSalaryRating().toLowerCase().contains("đúng"))
+                .count();
+        long friendlyEnvCount = reviews.stream()
+                .filter(r -> r.getEnvironmentRating() != null && !r.getEnvironmentRating().toLowerCase().contains("bóc lột"))
+                .count();
 
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("employer", employer);
-        List<com.uniwork.entity.CompanyReview> reviews = companyReviewRepository.findByEmployerIdOrderByCreatedAtDesc(employer.getId());
         model.addAttribute("reviews", reviews);
-        model.addAttribute("totalReviews", reviews.size());
+        model.addAttribute("totalReviews", totalReviews);
+        model.addAttribute("averageRating", String.format(java.util.Locale.US, "%.1f", avgRating));
+        model.addAttribute("averageRatingNum", avgRating);
+        model.addAttribute("recommendPercent", recommendPercent);
+        model.addAttribute("starCounts", starCounts);
+        model.addAttribute("starPercentages", starPercentages);
+        model.addAttribute("onTimeSalaryCount", onTimeSalaryCount);
+        model.addAttribute("friendlyEnvCount", friendlyEnvCount);
 
         return "employer/reviews";
     }
@@ -715,7 +811,8 @@ public class CompanyJobController {
     }
 
     /**
-     * Chuẩn bị danh sách quận/huyện, ca làm việc, hình thức việc làm và danh mục ngành nghề
+     * Chuẩn bị danh sách quận/huyện, ca làm việc, hình thức việc làm và danh mục
+     * ngành nghề
      */
     private void populateFormMetadata(Model model) {
         model.addAttribute("canThoDistricts", CAN_THO_DISTRICTS);
@@ -751,7 +848,8 @@ public class CompanyJobController {
      * Trích xuất quận/huyện từ chuỗi location đã lưu
      */
     private String extractDistrict(String location) {
-        if (location == null) return "Quận Ninh Kiều";
+        if (location == null)
+            return "Quận Ninh Kiều";
         for (String district : CAN_THO_DISTRICTS) {
             if (location.contains(district)) {
                 return district;
@@ -764,7 +862,8 @@ public class CompanyJobController {
      * Trích xuất phần địa chỉ chi tiết trước quận/huyện
      */
     private String extractDetailAddress(String location, String district) {
-        if (location == null) return "";
+        if (location == null)
+            return "";
         if (district != null && location.contains(district)) {
             int idx = location.indexOf(district);
             String prefix = location.substring(0, idx).trim();
@@ -783,16 +882,18 @@ public class CompanyJobController {
     /**
      * 6. DANH SÁCH ĐƠN ỨNG TUYỂN VÀO CÔNG TY (VY)
      * GET /employer/applications
-     * Hỗ trợ lọc theo trạng thái: ALL / PENDING / REVIEWING / INTERVIEW / ACCEPTED / REJECTED
+     * Hỗ trợ lọc theo trạng thái: ALL / PENDING / REVIEWING / INTERVIEW / ACCEPTED
+     * / REJECTED
      */
     @GetMapping("/applications")
     public String listApplications(@RequestParam(value = "status", required = false) String status,
-                                   HttpSession session,
-                                   Model model,
-                                   RedirectAttributes redirectAttributes) {
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
-            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Vui lòng đăng nhập với tài khoản Nhà tuyển dụng để truy cập!");
             return "redirect:/login";
         }
 
@@ -801,18 +902,19 @@ public class CompanyJobController {
         // Lấy danh sách đơn ứng tuyển (lọc theo trạng thái nếu có)
         List<JobApplication> applications;
         if (status != null && !status.trim().isEmpty() && !"ALL".equalsIgnoreCase(status)) {
-            applications = jobApplicationService.getApplicationsByEmployerAndStatus(employer.getId(), status.trim().toUpperCase());
+            applications = jobApplicationService.getApplicationsByEmployerAndStatus(employer.getId(),
+                    status.trim().toUpperCase());
         } else {
             applications = jobApplicationService.getApplicationsByEmployer(employer.getId());
         }
 
         // Thống kê số lượng theo từng trạng thái
         long totalApplications = jobApplicationService.countApplicationsByEmployer(employer.getId());
-        long pendingCount      = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "PENDING");
-        long reviewingCount    = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "REVIEWING");
-        long interviewCount    = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "INTERVIEW");
-        long acceptedCount     = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "ACCEPTED");
-        long rejectedCount     = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "REJECTED");
+        long pendingCount = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "PENDING");
+        long reviewingCount = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "REVIEWING");
+        long interviewCount = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "INTERVIEW");
+        long acceptedCount = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "ACCEPTED");
+        long rejectedCount = jobApplicationService.countApplicationsByEmployerAndStatus(employer.getId(), "REJECTED");
 
         model.addAttribute("applications", applications);
         model.addAttribute("employer", employer);
@@ -835,9 +937,9 @@ public class CompanyJobController {
      */
     @PostMapping("/applications/{id}/status")
     public String updateApplicationStatus(@PathVariable("id") Long id,
-                                          @RequestParam("newStatus") String newStatus,
-                                          HttpSession session,
-                                          RedirectAttributes redirectAttributes) {
+            @RequestParam("newStatus") String newStatus,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User currentUser = getAuthenticatedCompanyAdmin(session);
         if (currentUser == null) {
             return "redirect:/login";
@@ -849,8 +951,8 @@ public class CompanyJobController {
             JobApplication updated = jobApplicationService.updateApplicationStatus(id, newStatus, employer.getId());
             String statusLabel = switch (updated.getStatus()) {
                 case "INTERVIEW" -> "Mời phỏng vấn";
-                case "ACCEPTED"  -> "Nhận việc";
-                case "REJECTED"  -> "Từ chối";
+                case "ACCEPTED" -> "Nhận việc";
+                case "REJECTED" -> "Từ chối";
                 case "REVIEWING" -> "Đang xem xét";
                 default -> updated.getStatus();
             };
@@ -862,7 +964,8 @@ public class CompanyJobController {
                     NotificationDTO notif = NotificationDTO.builder()
                             .id(UUID.randomUUID().toString())
                             .title("Cập nhật đơn ứng tuyển!")
-                            .message("Hồ sơ công việc '" + updated.getJobPosting().getTitle() + "' đã được chuyển sang: [" + statusLabel + "]")
+                            .message("Hồ sơ công việc '" + updated.getJobPosting().getTitle()
+                                    + "' đã được chuyển sang: [" + statusLabel + "]")
                             .type("info")
                             .targetUrl("/jobs/" + updated.getJobPosting().getId())
                             .createdAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm - dd/MM/yyyy")))

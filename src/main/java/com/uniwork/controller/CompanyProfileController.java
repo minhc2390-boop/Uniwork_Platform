@@ -15,11 +15,14 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Controller Hồ sơ Công ty & Đánh giá (Public Company Profile & Reviews)
- * Dành cho sinh viên xem thông tin chi nhánh Cần Thơ, việc làm mở và viết đánh giá / chấm sao.
  */
 @Controller
 @RequestMapping("/companies")
@@ -31,12 +34,9 @@ public class CompanyProfileController {
     private final JobPostingService jobPostingService;
     private final CompanyReviewRepository companyReviewRepository;
 
-    /**
-     * Danh bạ các doanh nghiệp đối tác tại Cần Thơ
-     */
     @GetMapping
     public String listCompanies(@RequestParam(value = "keyword", required = false) String keyword,
-                                Model model) {
+            Model model) {
         List<Employer> allEmployers = employerService.getAllEmployers();
         if (keyword != null && !keyword.trim().isEmpty()) {
             String kw = keyword.trim().toLowerCase();
@@ -47,26 +47,42 @@ public class CompanyProfileController {
                     .toList();
         }
 
+        Map<Long, List<CompanyReview>> reviewsByEmployer = companyReviewRepository.findAll().stream()
+                .filter(r -> r.getEmployer() != null && r.getEmployer().getId() != null)
+                .collect(Collectors.groupingBy(r -> r.getEmployer().getId()));
+
+        Map<Long, String> companyRatings = new HashMap<>();
+        Map<Long, Long> companyReviewCounts = new HashMap<>();
+        for (Employer emp : allEmployers) {
+            List<CompanyReview> empReviews = reviewsByEmployer.getOrDefault(emp.getId(), List.of());
+            companyReviewCounts.put(emp.getId(), (long) empReviews.size());
+            double avg = empReviews.isEmpty() ? 0.0
+                    : empReviews.stream().filter(r -> r.getRating() != null).mapToInt(CompanyReview::getRating).average().orElse(0.0);
+            companyRatings.put(emp.getId(), String.format(Locale.US, "%.1f", avg));
+        }
+
         model.addAttribute("companies", allEmployers);
+        model.addAttribute("companyRatings", companyRatings);
+        model.addAttribute("companyReviewCounts", companyReviewCounts);
         model.addAttribute("keyword", keyword);
         model.addAttribute("totalCompanies", allEmployers.size());
         return "companies/list";
     }
 
-    /**
-     * Chi tiết hồ sơ công ty (Company Profile)
-     */
     @GetMapping("/{id}")
     public String companyDetail(@PathVariable("id") Long id,
-                                HttpSession session,
-                                Model model) {
+            HttpSession session,
+            Model model) {
         Employer employer = employerService.getEmployerById(id);
         List<JobPosting> activeJobs = jobPostingService.getJobsByEmployerIdAndStatus(id, "ACTIVE");
         List<CompanyReview> reviews = companyReviewRepository.findByEmployerIdOrderByCreatedAtDesc(id);
 
-        double averageRating = reviews.isEmpty() ? 4.8 : reviews.stream().mapToInt(CompanyReview::getRating).average().orElse(4.8);
+        double averageRating = reviews.isEmpty() ? 0.0
+                : reviews.stream().filter(r -> r.getRating() != null).mapToInt(CompanyReview::getRating).average().orElse(0.0);
         long fiveStarCount = reviews.stream().filter(r -> r.getRating() != null && r.getRating() == 5).count();
-        long recommendPercent = reviews.isEmpty() ? 96 : Math.round((double) reviews.stream().filter(r -> r.getRating() != null && r.getRating() >= 4).count() / reviews.size() * 100);
+        long recommendPercent = reviews.isEmpty() ? 0L
+                : Math.round((double) reviews.stream().filter(r -> r.getRating() != null && r.getRating() >= 4).count()
+                        / reviews.size() * 100);
 
         User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
 
@@ -74,7 +90,8 @@ public class CompanyProfileController {
         model.addAttribute("activeJobs", activeJobs);
         model.addAttribute("reviews", reviews);
         model.addAttribute("totalReviews", reviews.size());
-        model.addAttribute("averageRating", String.format("%.1f", averageRating));
+        model.addAttribute("averageRating", String.format(Locale.US, "%.1f", averageRating));
+        model.addAttribute("averageRatingNum", averageRating);
         model.addAttribute("recommendPercent", recommendPercent);
         model.addAttribute("fiveStarCount", fiveStarCount);
         model.addAttribute("currentUser", currentUser);
@@ -82,21 +99,19 @@ public class CompanyProfileController {
         return "companies/detail";
     }
 
-    /**
-     * Sinh viên gửi đánh giá & chấm sao cho Doanh nghiệp
-     */
     @PostMapping("/{id}/reviews")
     public String submitReview(@PathVariable("id") Long id,
-                               @RequestParam("rating") Integer rating,
-                               @RequestParam("title") String title,
-                               @RequestParam("content") String content,
-                               @RequestParam(value = "salaryRating", defaultValue = "Đúng hạn") String salaryRating,
-                               @RequestParam(value = "environmentRating", defaultValue = "Thân thiện hỗ trợ") String environmentRating,
-                               HttpSession session,
-                               RedirectAttributes redirectAttributes) {
+            @RequestParam("rating") Integer rating,
+            @RequestParam("title") String title,
+            @RequestParam("content") String content,
+            @RequestParam(value = "salaryRating", defaultValue = "Đúng hạn") String salaryRating,
+            @RequestParam(value = "environmentRating", defaultValue = "Thân thiện hỗ trợ") String environmentRating,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
         if (currentUser == null) {
-            redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Sinh viên để gửi đánh giá & chấm sao cho doanh nghiệp!");
+            redirectAttributes.addFlashAttribute("error",
+                    "Vui lòng đăng nhập với tài khoản Sinh viên để gửi đánh giá & chấm sao cho doanh nghiệp!");
             return "redirect:/login";
         }
 
@@ -105,7 +120,8 @@ public class CompanyProfileController {
             CompanyReview review = CompanyReview.builder()
                     .employer(employer)
                     .student(currentUser)
-                    .studentName(currentUser.getFullName() != null ? currentUser.getFullName() : currentUser.getUsername())
+                    .studentName(
+                            currentUser.getFullName() != null ? currentUser.getFullName() : currentUser.getUsername())
                     .rating(rating != null ? Math.min(5, Math.max(1, rating)) : 5)
                     .title(title.trim())
                     .content(content.trim())

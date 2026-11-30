@@ -13,7 +13,7 @@
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
                     <h4 class="fw-bold mb-1" style="color: var(--navy-primary);">Báo Cáo Tổng Hợp Toàn Thành Phố</h4>
-                    <p class="text-secondary small mb-0">Thống kê dữ liệu sinh viên đi làm, cơ cấu doanh nghiệp và mức độ hài lòng tại 9 quận/huyện Cần Thơ</p>
+                    <p class="text-secondary small mb-0">Số liệu thống kê trực tiếp từ cơ sở dữ liệu hệ thống UniWork</p>
                 </div>
                 <div>
                     <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="window.print()">
@@ -22,87 +22,87 @@
                 </div>
             </div>
 
-            <!-- 4 Thống kê chính -->
+            <!-- 4 Thống kê chính (100% từ Database) -->
             <div class="row g-3 mb-4">
                 <div class="col-6 col-lg-3">
                     <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Doanh Nghiệp Cần Thơ</div>
-                        <div class="display-5 fw-bold text-dark" th:text="${totalCompanies}">7</div>
-                        <div class="small text-muted mt-2">100% doanh nghiệp có chi nhánh Cần Thơ</div>
+                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Doanh Nghiệp</div>
+                        <div class="display-5 fw-bold text-dark" th:text="${totalCompanies}">0</div>
+                        <div class="small text-muted mt-2">Đơn vị đăng ký trên sàn</div>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
                     <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Tin Tuyển Dụng Toàn Thành Phố</div>
-                        <div class="display-5 fw-bold text-primary" th:text="${totalJobs}">24</div>
-                        <div class="small text-muted mt-2">Bao phủ 9 quận/huyện</div>
+                        <div class="text-secondary small text-uppercase fw-bold mb-2">Tổng Tin Tuyển Dụng</div>
+                        <div class="display-5 fw-bold text-primary" th:text="${totalJobs}">0</div>
+                        <div class="small text-muted mt-2">Bài đăng hiện có</div>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
                     <div class="portal-card mb-0 text-center p-4">
-                        <div class="text-secondary small text-uppercase fw-bold mb-2">Lượt Ứng Tuyển Của Sinh Viên</div>
-                        <div class="display-5 fw-bold text-warning" th:text="${totalApplications}">18</div>
-                        <div class="small text-muted mt-2">Từ ĐH Cần Thơ, FPT Poly...</div>
+                        <div class="text-secondary small text-uppercase fw-bold mb-2">Lượt Ứng Tuyển</div>
+                        <div class="display-5 fw-bold text-warning" th:text="${totalApplications}">0</div>
+                        <div class="small text-muted mt-2">Hồ sơ đã nộp trên sàn</div>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
                     <div class="portal-card mb-0 text-center p-4 border-success border">
-                        <div class="text-success small text-uppercase fw-bold mb-2">Tỷ Lệ Sinh Viên Có Việc Làm</div>
-                        <div class="display-5 fw-bold text-success" th:text="${employedRate}">86.4%</div>
-                        <div class="small text-success mt-2">Được nhận việc sau phỏng vấn</div>
+                        <div class="text-success small text-uppercase fw-bold mb-2">Tỷ Lệ Được Nhận Việc</div>
+                        <div class="display-5 fw-bold text-success" th:text="${employedRate}">0%</div>
+                        <div class="small text-muted mt-2">Tính theo đơn đã duyệt nhận</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bảng phân bố theo 9 quận huyện Cần Thơ -->
+            <!-- Bảng phân bố theo khu vực & loại hình thực tế -->
             <div class="row g-4">
                 <div class="col-12 col-lg-7">
                     <div class="portal-card mb-0">
                         <div class="portal-card-header">
-                            <h6 class="fw-bold mb-0">Phân Bố Tin Tuyển Dụng Theo 9 Quận/Huyện Cần Thơ</h6>
+                            <h6 class="fw-bold mb-0">Phân Bố Tin Tuyển Dụng Theo Khu Vực Cần Thơ</h6>
                         </div>
                         <div class="portal-card-body">
                             <div class="d-flex flex-column gap-3">
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Ninh Kiều (Trung tâm TP, Bến Ninh Kiều, Mậu Thân)</span>
-                                        <span class="text-primary">48% (12 tin)</span>
+                                        <span>Quận Ninh Kiều</span>
+                                        <span class="text-primary" th:text="${ninhKieuPct + '% (' + ninhKieuCount + ' tin)'}">0% (0 tin)</span>
                                     </div>
                                     <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 48%;"></div>
+                                        <div class="progress-bar bg-primary" role="progressbar" th:style="'width: ' + ${ninhKieuPct} + '%;'"></div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Cái Răng (Gần ĐH Tây Đô, KCN Hưng Phú)</span>
-                                        <span class="text-info">24% (6 tin)</span>
+                                        <span>Quận Cái Răng</span>
+                                        <span class="text-info" th:text="${caiRangPct + '% (' + caiRangCount + ' tin)'}">0% (0 tin)</span>
                                     </div>
                                     <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-info" role="progressbar" style="width: 24%;"></div>
+                                        <div class="progress-bar bg-info" role="progressbar" th:style="'width: ' + ${caiRangPct} + '%;'"></div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Bình Thủy (Gần Sân bay, KCN Trà Nóc)</span>
-                                        <span class="text-success">16% (4 tin)</span>
+                                        <span>Quận Bình Thủy</span>
+                                        <span class="text-success" th:text="${binhThuyPct + '% (' + binhThuyCount + ' tin)'}">0% (0 tin)</span>
                                     </div>
                                     <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 16%;"></div>
+                                        <div class="progress-bar bg-success" role="progressbar" th:style="'width: ' + ${binhThuyPct} + '%;'"></div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="d-flex justify-content-between small fw-bold mb-1">
-                                        <span>Quận Ô Môn & Thốt Nốt & Các Huyện Ngoại Thành</span>
-                                        <span class="text-secondary">12% (2 tin)</span>
+                                        <span>Quận/Huyện Khác</span>
+                                        <span class="text-secondary" th:text="${otherDistrictPct + '% (' + otherDistrictCount + ' tin)'}">0% (0 tin)</span>
                                     </div>
                                     <div class="progress" style="height: 10px;">
-                                        <div class="progress-bar bg-secondary" role="progressbar" style="width: 12%;"></div>
+                                        <div class="progress-bar bg-secondary" role="progressbar" th:style="'width: ' + ${otherDistrictPct} + '%;'"></div>
                                     </div>
                                 </div>
                             </div>
@@ -114,27 +114,23 @@
                 <div class="col-12 col-lg-5">
                     <div class="portal-card mb-0">
                         <div class="portal-card-header">
-                            <h6 class="fw-bold mb-0">Cơ Cấu Hình Thức Làm Việc Của Sinh Viên</h6>
+                            <h6 class="fw-bold mb-0">Cơ Cấu Hình Thức Làm Việc</h6>
                         </div>
                         <div class="portal-card-body">
                             <ul class="list-group list-group-flush small">
                                 <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-clock me-2 text-primary"></i>Part-time (Bán thời gian ca xoay)</span>
-                                    <span class="badge bg-primary-subtle text-primary rounded-pill">62%</span>
+                                    <span><i class="bi bi-clock me-2 text-primary"></i>Part-time / Ca xoay linh hoạt</span>
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill" th:text="${partTimePct + '%'}">0%</span>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-laptop me-2 text-info"></i>Thực tập sinh (Internship CNTT)</span>
-                                    <span class="badge bg-info-subtle text-info rounded-pill">25%</span>
+                                    <span><i class="bi bi-laptop me-2 text-info"></i>Thực tập sinh (Internship)</span>
+                                    <span class="badge bg-info-subtle text-info rounded-pill" th:text="${internPct + '%'}">0%</span>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span><i class="bi bi-calendar-check me-2 text-success"></i>Việc làm cuối tuần (T7, CN)</span>
-                                    <span class="badge bg-success-subtle text-success rounded-pill">13%</span>
+                                    <span><i class="bi bi-calendar-check me-2 text-success"></i>Hình thức khác</span>
+                                    <span class="badge bg-success-subtle text-success rounded-pill" th:text="${otherTypePct + '%'}">0%</span>
                                 </li>
                             </ul>
-                            <div class="mt-4 p-3 rounded-3 bg-light text-center small text-secondary">
-                                <i class="bi bi-shield-check text-success fs-5 d-block mb-1"></i>
-                                100% việc làm trên sàn được bảo chứng không thu tiền đồng phục hay cọc tiền phi lý.
-                            </div>
                         </div>
                     </div>
                 </div>

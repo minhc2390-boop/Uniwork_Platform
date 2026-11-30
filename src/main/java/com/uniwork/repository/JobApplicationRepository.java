@@ -53,6 +53,8 @@ public interface JobApplicationRepository extends JpaRepository<JobApplication, 
      * Đếm đơn ứng tuyển theo trạng thái cho công ty
      * @author VY
      */
-    @Query("SELECT COUNT(a) FROM JobApplication a WHERE a.jobPosting.employer.id = :employerId AND a.status = :status")
+        @Query("SELECT COUNT(a) FROM JobApplication a WHERE a.jobPosting.employer.id = :employerId AND a.status = :status")
     long countByEmployerIdAndStatus(@Param("employerId") Long employerId, @Param("status") String status);
+
+    long countByStatus(String status);
 }

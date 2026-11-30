@@ -16,7 +16,7 @@
                     <p class="text-secondary small mb-0">Kiểm tra thông tin chi tiết, ca làm việc, mức lương và địa chỉ tại các quận/huyện Cần Thơ để bảo vệ sinh viên</p>
                 </div>
                 <div class="badge bg-primary px-3 py-2 rounded-pill fs-6">
-                    Tổng số: <span th:text="${totalJobs}">24</span> bài đăng
+                    Tổng số: <span th:text="${totalJobs}">0</span> bài đăng
                 </div>
             </div>
 
@@ -35,6 +35,12 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                <tr th:if="${jobs == null or #lists.isEmpty(jobs)}">
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
+                                        Chưa có bài đăng tuyển dụng nào trên hệ thống.
+                                    </td>
+                                </tr>
                                 <tr th:each="job : ${jobs}">
                                     <td>
                                         <div class="fw-bold text-dark" th:text="${job.title}">Pha chế cafe</div>

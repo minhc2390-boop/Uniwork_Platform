@@ -9,5 +9,6 @@ import java.util.List;
 @Repository
 public interface CompanyReviewRepository extends JpaRepository<CompanyReview, Long> {
     List<CompanyReview> findByEmployerIdOrderByCreatedAtDesc(Long employerId);
+    List<CompanyReview> findTop3ByOrderByCreatedAtDesc();
     long countByEmployerId(Long employerId);
 }

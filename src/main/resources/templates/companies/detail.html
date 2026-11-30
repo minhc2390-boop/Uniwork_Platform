@@ -227,16 +227,17 @@
             <div class="card border-0 rounded-4 shadow-sm mb-4">
                 <div class="card-body p-4 text-center">
                     <div class="text-secondary small fw-bold text-uppercase mb-1">Chỉ Số Uy Tín Doanh Nghiệp</div>
-                    <div class="display-3 fw-bold text-dark my-2" th:text="${averageRating}">4.8</div>
+                    <div class="display-3 fw-bold text-dark my-2" th:text="${averageRating}">0.0</div>
                     <div class="text-warning fs-5 mb-2">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-half"></i>
+                        <span th:each="starIdx : ${#numbers.sequence(1, 5)}">
+                            <i th:class="${averageRatingNum >= starIdx ? 'bi bi-star-fill' : (averageRatingNum >= (starIdx - 0.5) ? 'bi bi-star-half' : 'bi bi-star text-muted')}"></i>
+                        </span>
                     </div>
-                    <div class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill mb-3">
-                        <span th:text="${recommendPercent}">96</span>% sinh viên khuyến nghị làm việc
+                    <div class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill mb-3" th:if="${totalReviews > 0}">
+                        <span th:text="${recommendPercent}">0</span>% sinh viên khuyến nghị làm việc
+                    </div>
+                    <div class="badge bg-light text-secondary border px-3 py-1.5 rounded-pill mb-3" th:if="${totalReviews == 0}">
+                        Chưa có đánh giá nào
                     </div>
                     <div class="small text-muted border-top pt-3 text-start">
                         <div class="d-flex align-items-center gap-2 mb-2">
@@ -255,17 +256,17 @@
                 </div>
             </div>
 
-            <!-- Hotline hỗ trợ sinh viên -->
-            <div class="card border-0 rounded-4 shadow-sm p-4 text-center" style="background: linear-gradient(135deg, #fef3c7, #fee2e2);">
-                <i class="bi bi-telephone-outbound text-danger fs-2 mb-2"></i>
-                <h6 class="fw-bold text-dark mb-1">Báo Cáo Bóc Lột & Nợ Lương</h6>
-                <p class="text-secondary small mb-3">
-                    Nếu phát hiện quán trả trễ lương quá 15 ngày hoặc bắt cọc tiền, hãy phản ánh ngay tới Super Admin.
-                </p>
-                <a href="tel:19008888" class="btn btn-danger btn-sm rounded-pill fw-bold px-3">
-                    <i class="bi bi-telephone me-1"></i>Hotline: 1900 8888
-                </a>
-            </div>
+                <!-- Kênh hỗ trợ sinh viên -->
+                <div class="card border-0 rounded-4 shadow-sm p-4 text-center" style="background: linear-gradient(135deg, #fef3c7, #fee2e2);">
+                    <i class="bi bi-shield-exclamation text-danger fs-2 mb-2"></i>
+                    <h6 class="fw-bold text-dark mb-1">Báo Cáo Bóc Lột &amp; Nợ Lương</h6>
+                    <p class="text-secondary small mb-3">
+                        Nếu phát hiện nhà tuyển dụng trả trễ lương quá 15 ngày hoặc thu phí cọc bất hợp pháp, hãy gửi phản hồi ngay.
+                    </p>
+                    <a href="mailto:support@uniwork.poly.edu.vn" class="btn btn-danger btn-sm rounded-pill fw-bold px-3">
+                        <i class="bi bi-envelope me-1"></i>Gửi phản ánh hỗ trợ
+                    </a>
+                </div>
         </div>
     </div>
 </div>
