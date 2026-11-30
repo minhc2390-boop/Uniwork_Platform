@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="form" class="portal-card mb-4">
+    <div class="portal-card-body p-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+            <h5 class="fw-bold mb-0" style="font-family: 'Manrope', sans-serif; color: var(--navy-primary);"
+                th:text="${form.id != null ? 'Chỉnh sửa Danh mục #' + form.id : 'Thêm Danh mục ngành nghề mới'}">
+                Thông tin danh mục
+            </h5>
+            <span class="badge-status badge-neutral"
+                  th:text="${form.id != null ? 'Chế độ: Cập nhật' : 'Chế độ: Thêm mới'}">Chế độ</span>
+        </div>
+
+        <form th:object="${form}" method="post">
+            <input type="hidden" name="page" th:value="${categoryPage != null ? categoryPage.number : 0}">
+            <input type="hidden" name="sort" th:value="${sortField}">
+            <input type="hidden" name="dir" th:value="${sortDir}">
+
+            <div class="row g-3">
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold small">Mã ID</label>
+                    <input type="text" class="form-control bg-light" th:field="*{id}" readonly placeholder="Tự tăng">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold small">Mã code danh mục <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{code}" placeholder="VD: TECH_INTERNSHIP" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold small">Tên danh mục ngành nghề <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{name}" placeholder="VD: Thực tập sinh CNTT" required>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold small">Icon (Bootstrap Icon)</label>
+                    <input type="text" class="form-control" th:field="*{icon}" placeholder="VD: bi-laptop">
+                </div>
+
+                <div class="col-md-9">
+                    <label class="form-label fw-semibold small">Mô tả ngắn</label>
+                    <input type="text" class="form-control" th:field="*{description}" placeholder="Mô tả nhóm ngành nghề dành cho sinh viên...">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end pb-1">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="catActiveSwitch" th:field="*{active}">
+                        <label class="form-check-label fw-semibold small" for="catActiveSwitch">Đang kích hoạt (Active)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+                <button type="submit" th:formaction="@{/admin/categories/create}" class="btn btn-primary btn-sm px-3 py-2 fw-semibold">
+                    Create (Thêm mới)
+                </button>
+                <button type="submit" th:formaction="@{/admin/categories/update}" class="btn btn-warning btn-sm px-3 py-2 fw-semibold"
+                        th:disabled="${form.id == null}">
+                    Update (Cập nhật)
+                </button>
+                <a th:if="${form.id != null}"
+                   th:href="@{|/admin/categories/delete/${form.id}|}"
+                   onclick="return confirm('Xác nhận xóa danh mục này?')"
+                   class="btn btn-danger btn-sm px-3 py-2 fw-semibold">
+                    Delete (Xóa)
+                </a>
+                <a th:href="@{/admin/categories/reset}" class="btn btn-outline-secondary btn-sm px-3 py-2 fw-semibold">
+                    Reset (Làm mới)
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

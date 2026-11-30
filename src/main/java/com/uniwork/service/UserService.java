@@ -23,4 +23,6 @@ public interface UserService {
     User resetUserPassword(Long id, String newPassword);
     long countUsersByRole(Role role);
     long countUsersByRoleAndStatus(Role role, Boolean active);
+    List<User> getAllUsers();
+    User saveUser(User user);
 }

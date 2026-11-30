@@ -24,6 +24,14 @@ public interface JobPostingService {
     void deleteJob(Long id);
     void incrementViewCount(Long id);
 
+    List<JobPosting> getAllJobs();
+
+    long countAllJobs();
+
+    Page<JobPosting> getAllJobsPaged(int page, int size, String sortField, String sortDir);
+
+    JobPosting adminToggleJobStatus(Long id);
+
     // =========================================================================
     // CÁC HÀM NGHIỆP VỤ DÀNH RIÊNG CHO COMPANY ADMIN (HÙNG ANH)
     // =========================================================================

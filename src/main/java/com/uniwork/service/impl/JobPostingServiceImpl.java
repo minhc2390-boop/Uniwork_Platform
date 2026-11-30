@@ -64,8 +64,15 @@ public class JobPostingServiceImpl implements JobPostingService {
     @Override
     @Transactional(readOnly = true)
     public Page<JobPosting> searchJobsPaged(JobSearchDTO searchDTO, Pageable pageable) {
+        Pageable effectivePageable = pageable.getSort().isSorted()
+                ? pageable
+                : org.springframework.data.domain.PageRequest.of(
+                        pageable.getPageNumber(),
+                        pageable.getPageSize(),
+                        org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+
         if (searchDTO == null) {
-            return jobPostingRepository.searchJobsPaged(null, null, null, pageable);
+            return jobPostingRepository.searchJobsPaged(null, null, null, effectivePageable);
         }
 
         String keyword = (searchDTO.getKeyword() != null && !searchDTO.getKeyword().trim().isEmpty())
@@ -94,7 +101,7 @@ public class JobPostingServiceImpl implements JobPostingService {
         }
 
         return jobPostingRepository.searchJobsPagedAdvance(
-                keyword, categoryId, jobType, level, experience, salary, education, postedAfter, pageable);
+                keyword, categoryId, jobType, level, experience, salary, education, postedAfter, effectivePageable);
     }
 
     @Override
@@ -231,5 +238,53 @@ public class JobPostingServiceImpl implements JobPostingService {
         return jobPostingRepository.findByEmployerId(employerId).stream()
                 .mapToLong(j -> j.getViewCount() != null ? j.getViewCount() : 0L)
                 .sum();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<JobPosting> getAllJobs() {
+        return jobPostingRepository.findAll(
+                org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public long countAllJobs() {
+        return jobPostingRepository.count();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<JobPosting> getAllJobsPaged(int page, int size, String sortField, String sortDir) {
+        java.util.Set<String> allowed = java.util.Set.of(
+                "id", "title", "jobType", "location", "salaryRange", "deadline", "viewCount", "status", "createdAt"
+        );
+        String safeField = (sortField != null && allowed.contains(sortField)) ? sortField : "createdAt";
+        org.springframework.data.domain.Sort.Direction direction = "asc".equalsIgnoreCase(sortDir)
+                ? org.springframework.data.domain.Sort.Direction.ASC
+                : org.springframework.data.domain.Sort.Direction.DESC;
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.max(size, 1);
+
+        org.springframework.data.domain.Sort sort = org.springframework.data.domain.Sort.by(direction, safeField);
+        Pageable pageable = org.springframework.data.domain.PageRequest.of(safePage, safeSize, sort);
+        Page<JobPosting> result = jobPostingRepository.findAll(pageable);
+
+        if (result.getTotalPages() > 0 && safePage >= result.getTotalPages()) {
+            result = jobPostingRepository.findAll(
+                    org.springframework.data.domain.PageRequest.of(result.getTotalPages() - 1, safeSize, sort));
+        }
+        return result;
+    }
+
+    @Override
+    public JobPosting adminToggleJobStatus(Long id) {
+        JobPosting job = getJobById(id);
+        if ("ACTIVE".equalsIgnoreCase(job.getStatus())) {
+            job.setStatus("HIDDEN");
+        } else {
+            job.setStatus("ACTIVE");
+        }
+        return jobPostingRepository.save(job);
     }
 }

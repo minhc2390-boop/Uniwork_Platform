@@ -2,22 +2,21 @@ package com.uniwork.controller;
 
 import com.uniwork.entity.Employer;
 import com.uniwork.entity.FinanceTransaction;
+import com.uniwork.entity.JobApplication;
 import com.uniwork.entity.JobCategory;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
-import com.uniwork.repository.EmployerRepository;
-import com.uniwork.repository.FinanceTransactionRepository;
-import com.uniwork.repository.JobApplicationRepository;
-import com.uniwork.repository.JobCategoryRepository;
-import com.uniwork.repository.JobPostingRepository;
-import com.uniwork.repository.UserRepository;
 import com.uniwork.service.EmployerService;
+import com.uniwork.service.FinanceTransactionService;
+import com.uniwork.service.JobApplicationService;
+import com.uniwork.service.JobCategoryService;
 import com.uniwork.service.JobPostingService;
 import com.uniwork.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -30,9 +29,7 @@ import java.util.List;
 
 /**
  * Controller Phân hệ Quản Trị Tối Cao (Super Admin Portal)
- * Quản lý kiểm duyệt công ty, giám sát tin tuyển dụng, chế tài 1-click khóa
- * công ty vi phạm,
- * và thống kê báo cáo toàn sàn TP. Cần Thơ.
+ * Tuân thủ mô hình 3 tầng: Controller -> Service -> Repository -> Database.
  */
 @Controller
 @RequestMapping("/admin")
@@ -41,14 +38,11 @@ import java.util.List;
 public class AdminController {
 
     private final EmployerService employerService;
-    private final EmployerRepository employerRepository;
     private final JobPostingService jobPostingService;
-    private final JobPostingRepository jobPostingRepository;
-    private final JobApplicationRepository jobApplicationRepository;
-    private final JobCategoryRepository jobCategoryRepository;
-    private final FinanceTransactionRepository financeTransactionRepository;
+    private final JobApplicationService jobApplicationService;
+    private final JobCategoryService jobCategoryService;
+    private final FinanceTransactionService financeTransactionService;
     private final UserService userService;
-    private final UserRepository userRepository;
 
     private User getAuthenticatedSuperAdmin(HttpSession session) {
         if (session == null)
@@ -76,18 +70,18 @@ public class AdminController {
         long pendingCompanies = employerService.countEmployersByStatus("PENDING");
         long approvedCompanies = employerService.countEmployersByStatus("APPROVED");
         long lockedCompanies = employerService.countEmployersByStatus("LOCKED");
-        long totalJobs = jobPostingRepository.count();
-        long totalApplications = jobApplicationRepository.count();
+        long totalJobs = jobPostingService.countAllJobs();
+        long totalApplications = jobApplicationService.countAllApplications();
         long studentCount = userService.countUsersByRole(Role.STUDENT);
         long companyAdminCount = userService.countUsersByRole(Role.COMPANY_ADMIN);
         long adminCount = userService.countUsersByRole(Role.SUPER_ADMIN);
 
         List<Employer> pendingEmployersList = employerService.getEmployersByStatus("PENDING");
-        List<FinanceTransaction> pendingTransactions = financeTransactionRepository.findAllByOrderByCreatedAtDesc()
+        List<FinanceTransaction> pendingTransactions = financeTransactionService.getAllTransactionsOrderByCreatedAtDesc()
                 .stream().filter(t -> "PENDING".equals(t.getStatus())).limit(5).toList();
 
-        List<JobPosting> allJobs = jobPostingRepository.findAll();
-        var allApps = jobApplicationRepository.findAll();
+        List<JobPosting> allJobs = jobPostingService.getAllJobs();
+        var allApps = jobApplicationService.getAllApplications();
         List<String> trendLabels = new ArrayList<>();
         List<Long> trendJobs = new ArrayList<>();
         List<Long> trendApps = new ArrayList<>();
@@ -227,27 +221,192 @@ public class AdminController {
     }
 
     /**
-     * Giám sát bài đăng tuyển dụng toàn TP. Cần Thơ
+     * Giám sát & Quản lý tin tuyển dụng toàn hệ thống (Hỗ trợ Sắp xếp Sort & Phân trang Pageable)
      */
     @GetMapping("/jobs")
-    public String monitorJobs(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+    public String monitorJobs(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "createdAt") String sort,
+            @RequestParam(defaultValue = "desc") String dir,
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
         if (superAdmin == null)
             return "redirect:/login";
 
-        List<JobPosting> allJobs = jobPostingRepository.findAll();
+        String normalizedDir = "asc".equalsIgnoreCase(dir) ? "asc" : "desc";
+        String reverseDir = "asc".equalsIgnoreCase(normalizedDir) ? "desc" : "asc";
+
+        Page<JobPosting> jobPage = jobPostingService.getAllJobsPaged(page, 4, sort, normalizedDir);
+        List<JobPosting> allJobs = jobPostingService.getAllJobs();
         long activeJobsCount = allJobs.stream().filter(j -> "ACTIVE".equalsIgnoreCase(j.getStatus())).count();
         long partTimeJobsCount = allJobs.stream().filter(j -> j.getJobType() != null && (j.getJobType().toLowerCase().contains("part") || j.getJobType().toLowerCase().contains("ca xoay"))).count();
         long internJobsCount = allJobs.stream().filter(j -> j.getJobType() != null && (j.getJobType().toLowerCase().contains("intern") || j.getJobType().toLowerCase().contains("thực tập"))).count();
 
         model.addAttribute("superAdmin", superAdmin);
-        model.addAttribute("jobs", allJobs);
+        model.addAttribute("jobPage", jobPage);
+        model.addAttribute("jobs", jobPage.getContent());
+        model.addAttribute("sortField", sort);
+        model.addAttribute("sortDir", normalizedDir);
+        model.addAttribute("reverseDir", reverseDir);
         model.addAttribute("totalJobs", allJobs.size());
         model.addAttribute("activeJobsCount", activeJobsCount);
         model.addAttribute("partTimeJobsCount", partTimeJobsCount);
         model.addAttribute("internJobsCount", internJobsCount);
 
         return "admin/jobs/list";
+    }
+
+    @PostMapping("/jobs/{id}/toggle-status")
+    public String toggleJobStatusByAdmin(
+            @PathVariable("id") Long id,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "createdAt") String sort,
+            @RequestParam(defaultValue = "desc") String dir,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null)
+            return "redirect:/login";
+
+        try {
+            JobPosting updated = jobPostingService.adminToggleJobStatus(id);
+            redirectAttributes.addFlashAttribute("success",
+                    "Đã chuyển trạng thái tin #" + updated.getId() + " sang " + updated.getStatus() + ".");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Không thể đổi trạng thái tin: " + ex.getMessage());
+        }
+        return "redirect:/admin/jobs?page=" + page + "&sort=" + sort + "&dir=" + dir;
+    }
+
+    /**
+     * CRUD Danh mục ngành nghề (Lab 6: CRUD + Sort + Pagination + Service Layer)
+     */
+    @GetMapping("/categories")
+    public String listCategories(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(defaultValue = "asc") String dir,
+            HttpSession session,
+            Model model) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null)
+            return "redirect:/login";
+
+        if (!model.containsAttribute("form")) {
+            JobCategory empty = new JobCategory();
+            empty.setActive(Boolean.TRUE);
+            model.addAttribute("form", empty);
+        }
+        populateCategoryPageModel(model, superAdmin, page, sort, dir);
+        return "admin/categories/index";
+    }
+
+    @GetMapping("/categories/edit/{id}")
+    public String editCategory(
+            @PathVariable("id") Long id,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(defaultValue = "asc") String dir,
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null)
+            return "redirect:/login";
+
+        try {
+            model.addAttribute("form", jobCategoryService.getCategoryById(id));
+            populateCategoryPageModel(model, superAdmin, page, sort, dir);
+            return "admin/categories/index";
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+            return "redirect:/admin/categories";
+        }
+    }
+
+    @PostMapping("/categories/create")
+    public String createCategory(
+            @ModelAttribute("form") JobCategory form,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null)
+            return "redirect:/login";
+
+        try {
+            JobCategory saved = jobCategoryService.createCategory(form);
+            redirectAttributes.addFlashAttribute("success",
+                    "Đã thêm danh mục mới \"" + saved.getName() + "\" (Code: " + saved.getCode() + ").");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+        }
+        return "redirect:/admin/categories";
+    }
+
+    @PostMapping("/categories/update")
+    public String updateCategory(
+            @ModelAttribute("form") JobCategory form,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(defaultValue = "asc") String dir,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null)
+            return "redirect:/login";
+
+        try {
+            JobCategory updated = jobCategoryService.updateCategory(form);
+            redirectAttributes.addFlashAttribute("success",
+                    "Đã cập nhật danh mục \"" + updated.getName() + "\" (ID: " + updated.getId() + ").");
+            return "redirect:/admin/categories/edit/" + updated.getId() + "?page=" + page + "&sort=" + sort + "&dir=" + dir;
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+            return "redirect:/admin/categories";
+        }
+    }
+
+    @RequestMapping("/categories/delete/{id}")
+    public String deleteCategory(
+            @PathVariable("id") Long id,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null)
+            return "redirect:/login";
+
+        try {
+            jobCategoryService.deleteCategoryById(id);
+            redirectAttributes.addFlashAttribute("success", "Đã xóa danh mục ID: " + id + ".");
+        } catch (IllegalStateException ex) {
+            redirectAttributes.addFlashAttribute("warning", ex.getMessage());
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Không thể xóa danh mục: " + ex.getMessage());
+        }
+        return "redirect:/admin/categories";
+    }
+
+    @GetMapping("/categories/reset")
+    public String resetCategoryForm() {
+        return "redirect:/admin/categories";
+    }
+
+    private void populateCategoryPageModel(Model model, User superAdmin, int page, String sort, String dir) {
+        String normalizedDir = "desc".equalsIgnoreCase(dir) ? "desc" : "asc";
+        String reverseDir = "asc".equalsIgnoreCase(normalizedDir) ? "desc" : "asc";
+        Page<JobCategory> categoryPage = jobCategoryService.getCategoriesPage(page, 4, sort, normalizedDir);
+        List<JobCategory> allCats = jobCategoryService.getAllCategories();
+
+        model.addAttribute("superAdmin", superAdmin);
+        model.addAttribute("categoryPage", categoryPage);
+        model.addAttribute("categories", categoryPage.getContent());
+        model.addAttribute("sortField", sort);
+        model.addAttribute("sortDir", normalizedDir);
+        model.addAttribute("reverseDir", reverseDir);
+        model.addAttribute("totalCategories", allCats.size());
+        model.addAttribute("activeCategoriesCount", allCats.stream().filter(c -> Boolean.TRUE.equals(c.getActive())).count());
     }
 
     /**
@@ -258,7 +417,7 @@ public class AdminController {
         User superAdmin = getAuthenticatedSuperAdmin(session);
         if (superAdmin == null) return "redirect:/login";
 
-        List<JobPosting> allJobs = jobPostingRepository.findAll();
+        List<JobPosting> allJobs = jobPostingService.getAllJobs();
         long activeJobsCount = allJobs.stream().filter(j -> "ACTIVE".equalsIgnoreCase(j.getStatus())).count();
         long hiddenJobsCount = allJobs.stream().filter(j -> "HIDDEN".equalsIgnoreCase(j.getStatus())).count();
         long expiredJobsCount = allJobs.stream().filter(j -> "EXPIRED".equalsIgnoreCase(j.getStatus())).count();
@@ -287,9 +446,9 @@ public class AdminController {
         if (superAdmin == null)
             return "redirect:/login";
 
-        List<JobPosting> allJobs = jobPostingRepository.findAll();
+        List<JobPosting> allJobs = jobPostingService.getAllJobs();
         long totalJobsCount = allJobs.size();
-        long totalApplications = jobApplicationRepository.count();
+        long totalApplications = jobApplicationService.countAllApplications();
 
         long ninhKieuCount = 0;
         long caiRangCount = 0;
@@ -341,7 +500,7 @@ public class AdminController {
         model.addAttribute("internPct", toPercent(internCount, totalJobsCount));
         model.addAttribute("otherTypePct", toPercent(otherTypeCount, totalJobsCount));
 
-        List<User> allUsers = userRepository.findAll();
+        List<User> allUsers = userService.getAllUsers();
         List<String> growthLabels = new ArrayList<>();
         List<Long> growthStudents = new ArrayList<>();
         List<Long> growthCompanies = new ArrayList<>();
@@ -358,7 +517,7 @@ public class AdminController {
                     .count());
         }
 
-        List<JobCategory> categories = jobCategoryRepository.findAll();
+        List<JobCategory> categories = jobCategoryService.getAllCategories();
         List<String> categoryLabels = new ArrayList<>();
         List<Long> categoryCounts = new ArrayList<>();
         for (JobCategory cat : categories) {
@@ -381,7 +540,7 @@ public class AdminController {
         if (totalApplications <= 0) {
             return "0%";
         }
-        long acceptedCount = jobApplicationRepository.countByStatus("ACCEPTED");
+        long acceptedCount = jobApplicationService.countApplicationsByStatus("ACCEPTED");
         double rate = (double) acceptedCount * 100.0 / totalApplications;
         return String.format(java.util.Locale.US, "%.1f%%", rate);
     }
@@ -407,7 +566,7 @@ public class AdminController {
         List<User> companyUsers = userService.searchUsers(Role.COMPANY_ADMIN, status, keyword);
         for (User u : companyUsers) {
             if (u.getCompany() == null) {
-                employerRepository.findByUserId(u.getId()).ifPresent(u::setCompany);
+                employerService.findByUserId(u.getId()).ifPresent(u::setCompany);
             }
         }
 
@@ -561,7 +720,7 @@ public class AdminController {
             return "redirect:/login";
         }
 
-        User freshUser = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+        User freshUser = userService.findById(superAdmin.getId()).orElse(superAdmin);
         model.addAttribute("superAdmin", freshUser);
         model.addAttribute("user", freshUser);
         return "admin/profile";
@@ -580,7 +739,7 @@ public class AdminController {
         if (superAdmin == null) return "redirect:/login";
 
         try {
-            User user = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+            User user = userService.findById(superAdmin.getId()).orElse(superAdmin);
             user.setFullName(fullName);
             if (email != null && !email.isBlank()) {
                 user.setEmail(email.trim());
@@ -588,7 +747,7 @@ public class AdminController {
             if (phone != null && !phone.isBlank()) {
                 user.setPhone(phone.trim());
             }
-            userRepository.save(user);
+            userService.saveUser(user);
             session.setAttribute("currentUser", user);
             redirectAttributes.addFlashAttribute("success", "Cập nhật thông tin cá nhân Super Admin thành công!");
         } catch (Exception ex) {
@@ -611,7 +770,7 @@ public class AdminController {
         if (superAdmin == null) return "redirect:/login";
 
         try {
-            User user = userRepository.findById(superAdmin.getId()).orElse(superAdmin);
+            User user = userService.findById(superAdmin.getId()).orElse(superAdmin);
             if (!user.getPassword().equalsIgnoreCase(currentPassword)) {
                 redirectAttributes.addFlashAttribute("error", "Mật khẩu hiện tại không chính xác!");
                 return "redirect:/admin/profile";
@@ -626,7 +785,7 @@ public class AdminController {
             }
 
             user.setPassword(newPassword);
-            userRepository.save(user);
+            userService.saveUser(user);
             session.setAttribute("currentUser", user);
             redirectAttributes.addFlashAttribute("success", "Đổi mật khẩu Super Admin thành công!");
         } catch (Exception ex) {

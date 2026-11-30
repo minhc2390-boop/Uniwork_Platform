@@ -141,4 +141,22 @@ public class JobApplicationServiceImpl implements JobApplicationService {
     public long countApplicationsByEmployerAndStatus(Long employerId, String status) {
         return jobApplicationRepository.countByEmployerIdAndStatus(employerId, status);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<JobApplication> getAllApplications() {
+        return jobApplicationRepository.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public long countAllApplications() {
+        return jobApplicationRepository.count();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public long countApplicationsByStatus(String status) {
+        return jobApplicationRepository.countByStatus(status);
+    }
 }

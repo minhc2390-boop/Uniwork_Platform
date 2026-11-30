@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/common/layout :: head('Quản Lý Danh Mục Ngành Nghề')}"></head>
+<body class="employer-portal">
+
+<div class="employer-layout">
+    <div th:replace="~{admin/common/layout :: sidebar('categories')}"></div>
+
+    <div class="employer-main">
+        <div th:replace="~{admin/common/layout :: topbar('Danh Mục Ngành Nghề')}"></div>
+
+        <div class="employer-content">
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-none border-0 mb-3" role="alert" style="background: #DCFCE7; color: #15803D; font-size: 13.5px;">
+                <span th:text="${success}">Thành công</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${warning}" class="alert alert-warning alert-dismissible fade show rounded-3 shadow-none border-0 mb-3" role="alert" style="background: #FEF3C7; color: #B45309; font-size: 13.5px;">
+                <span th:text="${warning}">Cảnh báo</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-none border-0 mb-3" role="alert" style="background: #FEE2E2; color: #B91C1C; font-size: 13.5px;">
+                <span th:text="${error}">Lỗi</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Quản Lý Danh Mục Ngành Nghề
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        CRUD bảng <code>job_categories</code> qua Service Layer &bull; Sắp xếp &amp; Phân trang bằng JpaRepository
+                    </p>
+                </div>
+                <div class="d-flex gap-2 small">
+                    <span class="badge-status badge-neutral">Tổng: <strong th:text="${totalCategories}">0</strong></span>
+                    <span class="badge-status badge-approved">Đang bật: <strong th:text="${activeCategoriesCount}">0</strong></span>
+                </div>
+            </div>
+
+            <div th:replace="~{admin/categories/_form :: form}"></div>
+            <div th:replace="~{admin/categories/_table :: table}"></div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+</body>
+</html>

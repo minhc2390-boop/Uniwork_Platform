@@ -33,29 +33,8 @@
   --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ux-page: #0B132B;
-    --ux-surface: #102B50;
-    --ux-surface-2: #163664;
-    --ux-surface-3: #224C85;
-    --ux-ink: #F1F5F9;
-    --ux-ink-2: rgba(241, 245, 249, 0.72);
-    --ux-ink-3: rgba(241, 245, 249, 0.45);
-    --ux-line: rgba(255, 255, 255, 0.08);
-    --ux-line-2: rgba(255, 255, 255, 0.18);
-    --ux-accent: #60A5FA;
-    --ux-accent-2: #93C5FD;
-    --ux-accent-soft: rgba(96, 165, 250, 0.15);
-    --ux-accent-ink: #0B132B;
-    --ux-mint: #34D399;
-    --ux-warn: #FBBF24;
-    --ux-danger: #F87171;
-    --ux-shadow: rgba(0, 0, 0, 0.45);
-    --ux-shadow-strong: rgba(0, 0, 0, 0.7);
-  }
-}
-
+/* Dark tokens follow the explicit app toggle ([data-theme="dark"]), not OS prefers-color-scheme,
+   so white cards/headers stay readable when the user's OS is in dark mode. */
 :root[data-theme="dark"] {
   --ux-page: #0B132B;
   --ux-surface: #102B50;
@@ -627,6 +606,7 @@
   transform: translate(0, -25px) scale(0.82);
   color: var(--ux-ink-2, #64748b);
   font-weight: 650;
+  background: var(--ux-surface, #ffffff);
 }
 
 .u025-f.is-focus .u025-lab {
@@ -762,6 +742,42 @@
 .u025-btn[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* Auth standalone cards always render on a #FFFFFF surface even if dark theme or OS dark mode is active */
+.login-card-standalone .u025,
+.register-card-standalone .u025 {
+  --ux-surface: #FFFFFF;
+  --ux-surface-2: #F8FAFC;
+  --ux-surface-3: #E2E8F0;
+  --ux-ink: #172033;
+  --ux-ink-2: #475569;
+  --ux-ink-3: #64748B;
+  --ux-line: rgba(23, 32, 51, 0.08);
+  --ux-line-2: #CBD5E1;
+  --ux-accent: #1D4ED8;
+  --ux-accent-2: #2563EB;
+  --ux-accent-soft: rgba(29, 78, 216, 0.12);
+  color-scheme: light;
+}
+
+.login-card-standalone .u025-in,
+.register-card-standalone .u025-in {
+  background-color: #FFFFFF;
+  color: #172033;
+  color-scheme: light;
+}
+
+.login-card-standalone .u025-in:-webkit-autofill,
+.login-card-standalone .u025-in:-webkit-autofill:hover,
+.login-card-standalone .u025-in:-webkit-autofill:focus,
+.register-card-standalone .u025-in:-webkit-autofill,
+.register-card-standalone .u025-in:-webkit-autofill:hover,
+.register-card-standalone .u025-in:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+  -webkit-text-fill-color: #172033;
+  caret-color: #172033;
+  transition: background-color 9999s ease-out 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {

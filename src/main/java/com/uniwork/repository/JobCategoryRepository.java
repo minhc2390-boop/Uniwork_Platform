@@ -11,4 +11,8 @@ import java.util.Optional;
 public interface JobCategoryRepository extends JpaRepository<JobCategory, Long> {
     Optional<JobCategory> findByCode(String code);
     List<JobCategory> findByActiveTrue();
+    boolean existsByCodeIgnoreCase(String code);
+    boolean existsByCodeIgnoreCaseAndIdNot(String code, Long id);
+    boolean existsByNameIgnoreCase(String name);
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }

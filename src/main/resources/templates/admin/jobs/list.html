@@ -10,6 +10,16 @@
         <div th:replace="~{admin/common/layout :: topbar('Quản Lý Tin Tuyển Dụng')}"></div>
 
         <div class="employer-content">
+            <!-- Flash Message Alerts -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-none border-0 mb-3" role="alert" style="background: #DCFCE7; color: #15803D; font-size: 13.5px;">
+                <span th:text="${success}">Thành công</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-none border-0 mb-3" role="alert" style="background: #FEE2E2; color: #B91C1C; font-size: 13.5px;">
+                <span th:text="${error}">Lỗi</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
             <!-- 1. Tiêu đề và mô tả -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
@@ -57,20 +67,37 @@
                 </div>
             </div>
 
-            <!-- 3. Bộ lọc trạng thái & Tìm kiếm -->
+            <!-- 3. Bộ lọc trạng thái, Sắp xếp (Sort) & Tìm kiếm -->
             <div class="portal-card mb-4">
                 <div class="portal-card-body p-3">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                         <div class="d-flex flex-wrap align-items-center gap-2">
-                            <button type="button" class="admin-filter-pill active job-filter-btn" data-filter="ALL">Tất cả (<span th:text="${totalJobs}">0</span>)</button>
+                            <button type="button" class="admin-filter-pill active job-filter-btn" data-filter="ALL">Trang này (<span th:text="${#lists.size(jobs)}">0</span>)</button>
                             <button type="button" class="admin-filter-pill job-filter-btn" data-filter="ACTIVE">Đang hiển thị</button>
                             <button type="button" class="admin-filter-pill job-filter-btn" data-filter="PARTTIME">Part-time</button>
                             <button type="button" class="admin-filter-pill job-filter-btn" data-filter="INTERN">Thực tập sinh</button>
                         </div>
 
-                        <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <form th:action="@{/admin/jobs}" method="get" class="d-flex align-items-center gap-2">
+                                <input type="hidden" name="page" value="0">
+                                <label class="small fw-semibold text-secondary mb-0">Sắp xếp:</label>
+                                <select name="sort" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
+                                    <option value="createdAt" th:selected="${sortField == 'createdAt'}">Ngày đăng</option>
+                                    <option value="title" th:selected="${sortField == 'title'}">Tiêu đề</option>
+                                    <option value="jobType" th:selected="${sortField == 'jobType'}">Hình thức</option>
+                                    <option value="location" th:selected="${sortField == 'location'}">Địa bàn</option>
+                                    <option value="deadline" th:selected="${sortField == 'deadline'}">Hạn nộp</option>
+                                    <option value="viewCount" th:selected="${sortField == 'viewCount'}">Lượt xem</option>
+                                    <option value="id" th:selected="${sortField == 'id'}">Mã ID</option>
+                                </select>
+                                <select name="dir" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
+                                    <option value="desc" th:selected="${sortDir == 'desc'}">Giảm dần (DESC)</option>
+                                    <option value="asc" th:selected="${sortDir == 'asc'}">Tăng dần (ASC)</option>
+                                </select>
+                            </form>
                             <input type="text" id="jobSearchInput" class="form-control form-control-sm"
-                                   placeholder="Tìm theo tên vị trí hoặc doanh nghiệp..." style="min-width: 270px; font-size: 13px;">
+                                   placeholder="Lọc nhanh trên trang..." style="min-width: 210px; font-size: 13px;">
                         </div>
                     </div>
                 </div>
@@ -84,13 +111,31 @@
                             <thead>
                                 <tr>
                                     <th style="width: 85px;">Mã Tin</th>
-                                    <th>Vị Trí Tuyển Dụng</th>
-                                    <th>Doanh Nghiệp Đăng Tin</th>
+                                    <th>
+                                        <a class="text-decoration-none text-dark"
+                                           th:href="@{/admin/jobs(page=0, sort='title', dir=${sortField == 'title' ? reverseDir : 'asc'})}">
+                                            Vị Trí Tuyển Dụng
+                                            <span th:if="${sortField == 'title'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}">▲</span>
+                                        </a>
+                                    </th>
+                                    <th>Danh Mục &amp; Doanh Nghiệp</th>
                                     <th>Mức Lương &amp; Ca Làm</th>
-                                    <th>Địa Bàn</th>
-                                    <th style="width: 120px;">Hạn Nộp</th>
+                                    <th>
+                                        <a class="text-decoration-none text-dark"
+                                           th:href="@{/admin/jobs(page=0, sort='location', dir=${sortField == 'location' ? reverseDir : 'asc'})}">
+                                            Địa Bàn
+                                            <span th:if="${sortField == 'location'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}">▲</span>
+                                        </a>
+                                    </th>
+                                    <th style="width: 120px;">
+                                        <a class="text-decoration-none text-dark"
+                                           th:href="@{/admin/jobs(page=0, sort='deadline', dir=${sortField == 'deadline' ? reverseDir : 'asc'})}">
+                                            Hạn Nộp
+                                            <span th:if="${sortField == 'deadline'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}">▲</span>
+                                        </a>
+                                    </th>
                                     <th class="text-center" style="width: 120px;">Trạng Thái</th>
-                                    <th class="text-end" style="width: 110px;">Thao Tác</th>
+                                    <th class="text-end" style="width: 190px;">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -107,11 +152,12 @@
                                         <span class="text-secondary fw-semibold" style="font-size: 12px;" th:text="'#JOB-' + ${job.id}">#JOB-1</span>
                                     </td>
                                     <td>
-                                        <div class="fw-bold text-dark text-truncate" style="max-width: 260px;" th:text="${job.title}">Tiêu đề</div>
+                                        <div class="fw-bold text-dark text-truncate" style="max-width: 240px;" th:text="${job.title}">Tiêu đề</div>
                                         <div class="text-secondary small" style="font-size: 11.5px;" th:text="${job.jobType}">Loại hình</div>
                                     </td>
                                     <td>
                                         <div class="fw-semibold text-truncate" style="color: var(--navy-primary); max-width: 200px;" th:text="${job.employer != null ? job.employer.companyName : 'Không rõ'}">Doanh nghiệp</div>
+                                        <div class="text-primary small fw-semibold" style="font-size: 11.5px;" th:text="${job.category != null ? job.category.name : 'Chưa phân loại'}">Danh mục</div>
                                     </td>
                                     <td>
                                         <div class="fw-semibold text-dark text-nowrap" style="font-size: 12.5px;" th:text="${job.salaryRange}">Thỏa thuận</div>
@@ -127,11 +173,19 @@
                                     <td class="text-center text-nowrap">
                                         <span th:if="${job.status == 'ACTIVE'}" class="badge-status badge-approved">Đang hiển thị</span>
                                         <span th:if="${job.status == 'HIDDEN'}" class="badge-status badge-neutral">Đã ẩn</span>
+                                        <span th:if="${job.status == 'CLOSED'}" class="badge-status badge-neutral">Đã đóng</span>
                                         <span th:if="${job.status == 'EXPIRED'}" class="badge-status badge-locked">Hết hạn</span>
                                     </td>
                                     <td class="text-end text-nowrap">
+                                        <form th:action="@{|/admin/jobs/${job.id}/toggle-status|}" method="post" class="d-inline">
+                                            <input type="hidden" name="page" th:value="${jobPage.number}">
+                                            <input type="hidden" name="sort" th:value="${sortField}">
+                                            <input type="hidden" name="dir" th:value="${sortDir}">
+                                            <button type="submit" class="btn-act btn-act-lock me-1"
+                                                    th:text="${job.status == 'ACTIVE' ? 'Ẩn tin' : 'Mở lại'}">Ẩn tin</button>
+                                        </form>
                                         <a th:href="@{'/jobs/' + ${job.id}}" target="_blank" class="btn-act btn-act-view">
-                                            Xem chi tiết
+                                            Xem
                                         </a>
                                     </td>
                                 </tr>
@@ -144,8 +198,30 @@
                         </table>
                     </div>
 
-                    <div class="admin-pagination-box" th:if="${totalJobs > 0}">
-                        <div>Tổng cộng <strong th:text="${totalJobs}">0</strong> tin tuyển dụng</div>
+                    <div class="admin-pagination-box d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 border-top"
+                         th:if="${jobPage != null}">
+                        <div class="small text-secondary">
+                            Trang hiện tại: <strong class="text-dark" th:text="${jobPage.totalPages == 0 ? 0 : jobPage.number + 1}">1</strong>
+                            &bull; Tổng số trang: <strong class="text-dark" th:text="${jobPage.totalPages}">1</strong>
+                            &bull; Tổng số tin tuyển dụng: <strong class="text-primary" th:text="${jobPage.totalElements}">0</strong>
+                        </div>
+
+                        <nav aria-label="Admin jobs pagination">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item" th:classappend="${jobPage.first || jobPage.empty} ? 'disabled'">
+                                    <a class="page-link" th:href="@{/admin/jobs(page=0, sort=${sortField}, dir=${sortDir})}">First</a>
+                                </li>
+                                <li class="page-item" th:classappend="${!jobPage.hasPrevious()} ? 'disabled'">
+                                    <a class="page-link" th:href="@{/admin/jobs(page=${jobPage.number - 1}, sort=${sortField}, dir=${sortDir})}">Previous</a>
+                                </li>
+                                <li class="page-item" th:classappend="${!jobPage.hasNext()} ? 'disabled'">
+                                    <a class="page-link" th:href="@{/admin/jobs(page=${jobPage.number + 1}, sort=${sortField}, dir=${sortDir})}">Next</a>
+                                </li>
+                                <li class="page-item" th:classappend="${jobPage.last || jobPage.empty} ? 'disabled'">
+                                    <a class="page-link" th:href="@{/admin/jobs(page=${jobPage.totalPages > 0 ? jobPage.totalPages - 1 : 0}, sort=${sortField}, dir=${sortDir})}">Last</a>
+                                </li>
+                            </ul>
+                        </nav>
                     </div>
                 </div>
             </div>

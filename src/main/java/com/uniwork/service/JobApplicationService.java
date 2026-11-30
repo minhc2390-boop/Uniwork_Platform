@@ -60,4 +60,10 @@ public interface JobApplicationService {
      * @author VY
      */
     long countApplicationsByEmployerAndStatus(Long employerId, String status);
+
+    List<JobApplication> getAllApplications();
+
+    long countAllApplications();
+
+    long countApplicationsByStatus(String status);
 }

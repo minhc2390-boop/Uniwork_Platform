@@ -24,6 +24,8 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
 
     List<JobPosting> findByCategoryIdAndStatus(Long categoryId, String status);
 
+    boolean existsByCategoryId(Long categoryId);
+
     List<JobPosting> findByJobTypeAndStatus(String jobType, String status);
 
     @Query("SELECT j FROM JobPosting j WHERE j.status = 'ACTIVE' AND " +
@@ -35,8 +37,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
     @Query(value = "SELECT j FROM JobPosting j WHERE j.status = 'ACTIVE' " +
            "AND (:keyword IS NULL OR :keyword = '' OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:categoryId IS NULL OR j.category.id = :categoryId) " +
-           "AND (:jobType IS NULL OR :jobType = '' OR j.jobType LIKE CONCAT('%', :jobType, '%')) " +
-           "ORDER BY j.createdAt DESC",
+           "AND (:jobType IS NULL OR :jobType = '' OR j.jobType LIKE CONCAT('%', :jobType, '%'))",
            countQuery = "SELECT count(j) FROM JobPosting j WHERE j.status = 'ACTIVE' " +
            "AND (:keyword IS NULL OR :keyword = '' OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:categoryId IS NULL OR j.category.id = :categoryId) " +
@@ -54,8 +55,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
            "AND (:experience IS NULL OR :experience = '' OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :experience, '%'))) " +
            "AND (:salary IS NULL OR :salary = '' OR LOWER(j.salaryRange) LIKE LOWER(CONCAT('%', :salary, '%'))) " +
            "AND (:education IS NULL OR :education = '' OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :education, '%'))) " +
-           "AND (:postedAfter IS NULL OR j.createdAt >= :postedAfter) " +
-           "ORDER BY j.createdAt DESC",
+           "AND (:postedAfter IS NULL OR j.createdAt >= :postedAfter)",
            countQuery = "SELECT count(j) FROM JobPosting j WHERE j.status = 'ACTIVE' " +
            "AND (:keyword IS NULL OR :keyword = '' OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:categoryId IS NULL OR j.category.id = :categoryId) " +

@@ -37,7 +37,9 @@
         </a>
         <a th:href="@{/admin/jobs}" class="nav-item-link" th:classappend="${activeMenu == 'jobs' ? 'active' : ''}">
             <span>Quản lý tin tuyển dụng</span>
-            <span class="badge-status badge-neutral" style="font-size: 10px; padding: 2px 6px;">27</span>
+        </a>
+        <a th:href="@{/admin/categories}" class="nav-item-link" th:classappend="${activeMenu == 'categories' ? 'active' : ''}">
+            <span>Danh mục ngành nghề</span>
         </a>
         <a th:href="@{/admin/jobs/moderation}" class="nav-item-link" th:classappend="${activeMenu == 'job-moderation' ? 'active' : ''}">
             <span>Giám sát tin tuyển dụng</span>

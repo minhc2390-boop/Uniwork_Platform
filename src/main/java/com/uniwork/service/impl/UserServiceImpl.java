@@ -147,4 +147,15 @@ public class UserServiceImpl implements UserService {
     public long countUsersByRoleAndStatus(com.uniwork.entity.Role role, Boolean active) {
         return userRepository.countByRoleAndActive(role, active);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    @Override
+    public User saveUser(User user) {
+        return userRepository.save(user);
+    }
 }

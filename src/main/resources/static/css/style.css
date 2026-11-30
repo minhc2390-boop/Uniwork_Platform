@@ -2063,6 +2063,7 @@ a.footer-link:hover {
   width: 100%;
   max-width: 460px;
   background-color: #FFFFFF;
+  color-scheme: light;
   border-radius: var(--radius-card);
   padding: 44px 40px;
   box-shadow: 0 20px 45px rgba(13, 27, 42, 0.28);
@@ -2072,6 +2073,7 @@ a.footer-link:hover {
   width: 100%;
   max-width: 500px;
   background-color: #FFFFFF;
+  color-scheme: light;
   border-radius: var(--radius-card);
   padding: 40px 38px;
   box-shadow: 0 20px 45px rgba(13, 27, 42, 0.28);
@@ -2124,6 +2126,7 @@ a.footer-link:hover {
   font-family: 'Inter', sans-serif;
   color: #202B3C;
   background-color: #FFFFFF;
+  color-scheme: light;
   outline: none;
   transition: var(--transition);
 }

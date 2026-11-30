@@ -13,14 +13,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Set;
 
 @Controller
 @RequestMapping("/jobs")
 @RequiredArgsConstructor
 public class JobController {
+
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("createdAt", "viewCount", "title", "deadline");
 
     private final JobPostingService jobPostingService;
     private final JobCategoryService jobCategoryService;
@@ -30,12 +35,18 @@ public class JobController {
     @GetMapping
     public String listJobs(@ModelAttribute JobSearchDTO searchDTO,
             @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "sort", defaultValue = "createdAt") String sort,
+            @RequestParam(value = "dir", defaultValue = "desc") String dir,
             Model model) {
         if (page < 0) {
             page = 0;
         }
+        String safeSort = ALLOWED_SORT_FIELDS.contains(sort) ? sort : "createdAt";
+        Sort.Direction direction = "asc".equalsIgnoreCase(dir) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        String safeDir = direction == Sort.Direction.ASC ? "asc" : "desc";
+
         int pageSize = 10;
-        Pageable pageable = PageRequest.of(page, pageSize);
+        Pageable pageable = PageRequest.of(page, pageSize, Sort.by(direction, safeSort));
         Page<JobPosting> jobPage = jobPostingService.searchJobsPaged(searchDTO, pageable);
 
         model.addAttribute("jobPage", jobPage);
@@ -44,6 +55,8 @@ public class JobController {
         model.addAttribute("totalPages", jobPage.getTotalPages());
         model.addAttribute("totalElements", jobPage.getTotalElements());
         model.addAttribute("pageSize", pageSize);
+        model.addAttribute("sortField", safeSort);
+        model.addAttribute("sortDir", safeDir);
         model.addAttribute("categories", jobCategoryService.getAllActiveCategories());
         model.addAttribute("employers", employerService.getAllEmployers().stream()
                 .filter(e -> !"LOCKED".equalsIgnoreCase(e.getStatus()))
