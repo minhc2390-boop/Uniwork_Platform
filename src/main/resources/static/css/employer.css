@@ -240,51 +240,117 @@ h1, h2, h3, h4, h5, h6 {
 .hero-dashboard-banner {
     position: relative;
     border-radius: var(--radius-card);
-    margin-bottom: 22px;
-    background: #f1f5f9;
+    margin-bottom: 24px;
+    background: #ffffff;
     border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
     overflow: hidden;
-    min-height: 220px;
+    min-height: 230px;
+    display: flex;
+    align-items: center;
 }
 
 .hero-banner-bg-img {
     position: absolute;
-    inset: 0;
-    width: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 64%;
     height: 100%;
     object-fit: cover;
-    object-position: right center;
+    object-position: right 30%;
     z-index: 1;
-    opacity: 0.42;
     pointer-events: none;
-}
-
-.hero-banner-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 45%, rgba(255, 255, 255, 0.35) 100%);
-    z-index: 2;
-    pointer-events: none;
+    image-rendering: -webkit-optimize-contrast;
+    filter: contrast(1.05) saturate(1.06) brightness(1.01);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.12) 10%, rgba(0, 0, 0, 0.55) 24%, #000000 38%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.12) 10%, rgba(0, 0, 0, 0.55) 24%, #000000 38%);
 }
 
 .hero-banner-content-full {
     position: relative;
     z-index: 10;
     width: 100%;
-    padding: 30px 34px;
+    padding: 30px 36px;
+    pointer-events: auto;
 }
 
-.hero-banner-content-full h2 {
+.hero-banner-text-block {
+    max-width: 480px;
+}
+
+.hero-badge-employer {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(20, 43, 74, 0.07);
     color: var(--navy-primary);
-    font-size: clamp(1.4rem, 2vw, 1.8rem);
-    font-weight: 800;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: 1px solid rgba(20, 43, 74, 0.08);
 }
 
-.hero-banner-content-full p {
+.hero-company-title {
+    color: var(--navy-primary);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1.28;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.hero-company-desc {
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.hero-company-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.hero-company-meta .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.hero-company-meta .meta-label {
+    color: #94a3b8;
+}
+
+.hero-company-meta strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.hero-company-meta .meta-dot {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+@media (max-width: 991.98px) {
+    .hero-banner-bg-img {
+        width: 100%;
+        opacity: 0.16;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .hero-banner-text-block {
+        max-width: 100%;
+    }
 }
 
 @media (max-width: 767.98px) {
@@ -697,4 +763,380 @@ h1, h2, h3, h4, h5, h6 {
     .employer-topbar-inner {
         padding: 8px 14px;
     }
+}
+
+
+/* ==========================================================================
+   Quản Lý Đơn Ứng Tuyển & Quản Lý Tin Tuyển Dụng (Extracted from Templates)
+   ========================================================================== */
+
+/* Styling cho Bảng Ứng Viên Chuyên Nghiệp */
+.stat-card-app {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+.stat-card-app:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.stat-icon-app {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* Filter Tabs */
+.filter-tabs-scroll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+.filter-tabs-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+.filter-tabs-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+.filter-tab {
+    padding: 7px 16px;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none;
+    color: #64748b;
+    background: #f1f5f9;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.filter-tab:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+.filter-tab.active {
+    background: #142B4A;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(20, 43, 74, 0.2);
+}
+
+/* Bảng dữ liệu ứng viên */
+.app-table {
+    min-width: 1100px;
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.app-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 14px;
+    border-bottom: 2px solid #e2e8f0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.app-table tbody td {
+    padding: 15px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13.5px;
+    background-color: #ffffff;
+}
+.app-table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+.candidate-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.badge-status-pending {
+    background: #fffbeb;
+    color: #d97706;
+    border: 1px solid #fde68a;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+.badge-status-interview {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+.badge-status-accepted {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+.badge-status-rejected {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.btn-action-app {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.2;
+}
+
+/* Mobile Candidate Cards */
+.mobile-app-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+/* CSS Cho Bảng Quản Lý Tin Tuyển Dụng */
+.stat-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid #edf2f7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.stat-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* Table Styles */
+.job-admin-table {
+    min-width: 1150px;
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.job-admin-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 14px 14px;
+    border-bottom: 2px solid #e2e8f0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.job-admin-table tbody td {
+    padding: 16px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13.5px;
+    background-color: #ffffff;
+}
+.job-admin-table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+.badge-shift {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+.badge-status-active {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+.badge-status-hidden {
+    background: #fffbeb;
+    color: #d97706;
+    border: 1px solid #fde68a;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+.badge-status-expired {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+/* Action Buttons (Riêng biệt, không bị override viền mờ) */
+.action-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+.action-btn-group .btn-action,
+.mobile-job-card .btn-action {
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    line-height: 1.3;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.btn-action-edit {
+    color: #0284c7;
+    background: #f0f9ff;
+    border-color: #bae6fd !important;
+}
+.btn-action-edit:hover {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7 !important;
+}
+.btn-action-hide {
+    color: #d97706;
+    background: #fffbeb;
+    border-color: #fde68a !important;
+}
+.btn-action-hide:hover {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #d97706 !important;
+}
+.btn-action-show {
+    color: #16a34a;
+    background: #f0fdf4;
+    border-color: #bbf7d0 !important;
+}
+.btn-action-show:hover {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a !important;
+}
+.btn-action-extend {
+    color: #475569;
+    background: #f8fafc;
+    border-color: #cbd5e1 !important;
+}
+.btn-action-extend:hover {
+    background: #475569;
+    color: #ffffff;
+    border-color: #475569 !important;
+}
+.btn-action-preview {
+    color: #6366f1;
+    background: #eef2ff;
+    border-color: #c7d2fe !important;
+    padding: 6px 9px !important;
+}
+.btn-action-preview:hover {
+    background: #6366f1;
+    color: #ffffff;
+    border-color: #6366f1 !important;
+}
+.btn-action-delete {
+    color: #ef4444;
+    background: #fef2f2;
+    border-color: #fecaca !important;
+    padding: 6px 9px !important;
+}
+.btn-action-delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444 !important;
+}
+
+/* Mobile Job Cards */
+.mobile-job-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: all 0.2s ease;
+}
+.mobile-job-card:hover {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    border-color: #e2e8f0;
 }

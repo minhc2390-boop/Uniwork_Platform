@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" th:href="@{/css/employer.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -108,19 +109,33 @@
 
             <div class="vr mx-1 d-none d-sm-block"></div>
 
-            <div class="dropdown">
-                <button class="btn btn-light bg-white border rounded-pill d-flex align-items-center gap-2 py-1 px-3 dropdown-toggle shadow-sm" type="button" data-bs-toggle="dropdown">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 28px; height: 28px; background: rgba(20, 43, 74, 0.08); color: var(--navy-primary);">
-                        <i class="bi bi-person-fill"></i>
-                    </div>
-                    <span class="small fw-bold" style="color: var(--navy-primary);" th:text="${session.currentUser != null ? session.currentUser.username : 'Admin'}">Admin</span>
+            <!-- Lucian UX/UI Prompt #408 Spring Account Menu (Styles in components.css) -->
+            <div class="u408-emp">
+              <div class="u408-emp-w">
+                <button type="button" class="u408-emp-av" aria-label="Mở menu tài khoản nhà tuyển dụng" aria-haspopup="menu" aria-expanded="false" th:title="${session.currentUser != null ? session.currentUser.username : 'Admin'}">
+                  <span th:text="${session.currentUser != null ? #strings.substring(session.currentUser.username, 0, 1).toUpperCase() : 'A'}">A</span>
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
-                    <li><a class="dropdown-item py-2" th:href="@{/employer/profile}"><i class="bi bi-building me-2 text-primary"></i>Hồ sơ doanh nghiệp</a></li>
-                    <li><a class="dropdown-item py-2" th:href="@{/profile}"><i class="bi bi-person me-2 text-primary"></i>Tài khoản người dùng</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item py-2 text-danger" th:href="@{/logout}"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
-                </ul>
+                <span class="u408-emp-dot" aria-hidden="true"></span>
+                <div class="u408-emp-m" role="menu" aria-label="Menu tài khoản nhà tuyển dụng" style="display: none;">
+                  <div class="u408-emp-hd" style="--i:0">
+                    <b th:text="${session.currentUser != null ? session.currentUser.username : 'Company Admin'}">Company Admin</b>
+                    <span th:text="${session.currentUser != null and session.currentUser.email != null ? session.currentUser.email : 'Nhà tuyển dụng Job Portal'}">Nhà tuyển dụng Job Portal</span>
+                  </div>
+                  <a th:href="@{/employer/profile}" class="u408-emp-it" role="menuitem" tabindex="-1" style="--i:1">
+                    <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px; min-width: 17px; max-width: 17px; display: inline-block; vertical-align: middle;" aria-hidden="true"><path d="M2.5 16h13M4 16V4.5A1.5 1.5 0 0 1 5.5 3h7A1.5 1.5 0 0 1 14 4.5V16M7 6h1M10 6h1M7 9h1M10 9h1M7 12h1M10 12h1"/></svg>
+                    <span>Hồ Sơ Doanh Nghiệp</span>
+                  </a>
+                  <a th:href="@{/profile}" class="u408-emp-it" role="menuitem" tabindex="-1" style="--i:2">
+                    <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px; min-width: 17px; max-width: 17px; display: inline-block; vertical-align: middle;" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M3 16c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg>
+                    <span>Tài Khoản Cá Nhân</span>
+                  </a>
+                  <div class="u408-emp-hr" role="separator" style="--i:3"></div>
+                  <a th:href="@{/logout}" class="u408-emp-it is-out" role="menuitem" tabindex="-1" style="--i:4">
+                    <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px; min-width: 17px; max-width: 17px; display: inline-block; vertical-align: middle;" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"/><path d="M11.5 12.5 15 9l-3.5-3.5M15 9H7.5"/></svg>
+                    <span>Đăng Xuất</span>
+                  </a>
+                </div>
+              </div>
             </div>
         </div>
     </div>
@@ -145,6 +160,54 @@
                     sidebar.classList.remove('show');
                     overlay.classList.remove('show');
                 });
+            }
+
+            // Init Employer Account Menu (Prompt #408)
+            var rootEmp = document.querySelector('.u408-emp');
+            if (rootEmp) {
+                var av = rootEmp.querySelector('.u408-emp-av'), m = rootEmp.querySelector('.u408-emp-m'), w = rootEmp.querySelector('.u408-emp-w');
+                if (av && m && w) {
+                    var its = [].slice.call(rootEmp.querySelectorAll('.u408-emp-it'));
+                    var uid = 'u408_emp_' + Math.random().toString(36).slice(2, 7);
+                    m.id = uid; av.setAttribute('aria-controls', uid);
+                    function isOpen() { return rootEmp.classList.contains('is-open'); }
+                    function open(focusAt) {
+                        rootEmp.classList.add('is-open');
+                        m.style.display = 'block';
+                        av.setAttribute('aria-expanded', 'true');
+                        if (focusAt != null && its.length) its[(focusAt + its.length) % its.length].focus({ preventScroll: true });
+                    }
+                    function close(back) {
+                        if (!isOpen()) return;
+                        rootEmp.classList.remove('is-open');
+                        m.style.display = 'none';
+                        av.setAttribute('aria-expanded', 'false');
+                        if (back) av.focus({ preventScroll: true });
+                    }
+                    av.addEventListener('click', function (e) { 
+                        e.stopPropagation();
+                        if (isOpen()) close(); else open(); 
+                    });
+                    av.addEventListener('keydown', function (e) {
+                        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowDown' ? 0 : -1); }
+                        else if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); close(); }
+                    });
+                    m.addEventListener('keydown', function (e) {
+                        var i = its.indexOf(document.activeElement);
+                        if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+                        else if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+                        else if (e.key === 'Home') { e.preventDefault(); its[0].focus(); }
+                        else if (e.key === 'End') { e.preventDefault(); its[its.length - 1].focus(); }
+                        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+                        else if (e.key === 'Tab') close();
+                    });
+                    its.forEach(function (it) { it.addEventListener('click', function () { close(true); }); });
+                    function outside(e) {
+                        if (!rootEmp.isConnected) { document.removeEventListener('pointerdown', outside, true); return; }
+                        if (isOpen() && !w.contains(e.target)) close();
+                    }
+                    document.addEventListener('pointerdown', outside, true);
+                }
             }
         });
     </script>

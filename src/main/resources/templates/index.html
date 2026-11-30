@@ -7,128 +7,37 @@
   <meta name="keywords" content="tuyển dụng, việc làm, job portal, tìm việc, nghề nghiệp, FPT, VNG, Viettel">
   <meta property="og:title" content="Job Portal - Nền Tảng Tuyển Dụng & Cơ Hội Nghề Nghiệp Cao Cấp">
   <meta property="og:description" content="Khám phá hàng ngàn công việc chất lượng cao từ các doanh nghiệp uy tín hàng đầu Việt Nam.">
-  <meta property="og:image" content="images/job-hero.jpg">
+  <meta property="og:image" content="images/hero-vietnam-work.jpg">
   <meta property="og:type" content="website">
   <title>Job Portal - Nền Tảng Tuyển Dụng & Cơ Hội Nghề Nghiệp Cao Cấp</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23142B4A'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='white'>JP</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" th:href="@{/css/style.css}" href="css/style.css">
+  <link rel="stylesheet" th:href="@{/css/components.css}" href="css/components.css">
+  <script th:src="@{/js/components.js}" src="js/components.js" defer></script>
+  <script th:src="@{/js/realtime-notification.js}" src="/js/realtime-notification.js" defer></script>
 </head>
 <body>
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <header class="main-header">
-    <div class="header-container header-inner">
-      <a th:href="@{/}" href="index.html" class="brand-logo" aria-label="Job Portal - Trang chủ">
-        <span class="brand-logo-symbol">
-          <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="14" rx="2.5" ry="2.5"></rect>
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-            <circle cx="12" cy="12" r="1.5" fill="#f59e0b" stroke="none"></circle>
-          </svg>
-        </span>
-        <span class="brand-logo-text">
-          <span class="brand-name-main">JOB</span>
-          <span class="brand-name-accent">PORTAL</span>
-          <span class="brand-name-dot">.</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" id="mainNav" role="navigation" aria-label="Menu chính">
-        <a th:href="@{/#home}" href="#home" class="nav-link active text-nowrap">Trang chủ</a>
-        <a th:href="@{/jobs}" class="nav-link text-nowrap">Việc làm</a>
-        <a th:href="@{/#categories}" href="#categories" class="nav-link text-nowrap">Ngành nghề</a>
-        <a th:href="@{/companies}" class="nav-link text-nowrap">Doanh nghiệp</a>
-        <a th:href="@{/employer/jobs}" class="nav-link text-nowrap">Nhà tuyển dụng</a>
-        <!-- Auth links for mobile nav drawer -->
-        <th:block th:if="${session.currentUser == null}">
-          <a th:href="@{/login}" class="nav-link mobile-only-auth"><i data-lucide="log-in" style="width:16px;height:16px;vertical-align:-2px;margin-right:6px;"></i>Đăng nhập</a>
-          <a th:href="@{/register}" class="nav-link mobile-only-auth"><i data-lucide="user-plus" style="width:16px;height:16px;vertical-align:-2px;margin-right:6px;"></i>Đăng ký</a>
-        </th:block>
-        <th:block th:if="${session.currentUser != null}">
-          <a th:href="@{/profile}" class="nav-link mobile-only-auth"><i data-lucide="user" style="width:16px;height:16px;vertical-align:-2px;margin-right:6px;"></i>Hồ sơ: <span th:text="${session.currentUser.username}">Tài khoản</span></a>
-          <a th:if="${session.currentUser.role.name() == 'SUPER_ADMIN'}" th:href="@{/admin/dashboard}" class="nav-link mobile-only-auth" style="color:#dc2626;"><i data-lucide="shield" style="width:16px;height:16px;vertical-align:-2px;margin-right:6px;"></i>Quản trị sàn</a>
-          <a th:if="${session.currentUser.role.name() == 'COMPANY_ADMIN'}" th:href="@{/employer/dashboard}" class="nav-link mobile-only-auth"><i data-lucide="layout-dashboard" style="width:16px;height:16px;vertical-align:-2px;margin-right:6px;"></i>Cổng tuyển dụng</a>
-          <a th:href="@{/logout}" class="nav-link mobile-only-auth" style="color:#ef4444;"><i data-lucide="log-out" style="width:16px;height:16px;vertical-align:-2px;margin-right:6px;"></i>Đăng xuất</a>
-        </th:block>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="dark-mode-toggle" id="darkModeToggle" aria-label="Chuyển chế độ sáng/tối" title="Chế độ sáng/tối">
-          <i data-lucide="moon" class="dark-icon"></i>
-          <i data-lucide="sun" class="light-icon"></i>
-        </button>
-        <th:block th:if="${session.currentUser == null}">
-          <a th:href="@{/login}" href="login.html" class="btn btn-outline btn-login-header">
-            <i data-lucide="log-in" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;"></i>Đăng nhập
-          </a>
-          <a th:href="@{/register}" href="register.html" class="btn btn-primary">
-            <i data-lucide="user-plus" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;"></i>Đăng ký
-          </a>
-        </th:block>
-        <th:block th:if="${session.currentUser != null}">
-          <!-- Chuông Thông Báo Realtime SSE -->
-          <div class="notif-dropdown-wrapper" style="position: relative;">
-            <button type="button" class="btn btn-outline" id="notifDropdownBtn" style="padding: 6px 10px; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; position: relative;" title="Thông báo thời gian thực" onclick="var m=document.getElementById('notifDropdownMenu');if(m){if(m.classList.contains('d-none')||m.style.display==='none'){m.classList.remove('d-none');m.style.display='block';}else{m.classList.add('d-none');m.style.display='none';}}">
-              <i data-lucide="bell" style="width: 16px; height: 16px;"></i>
-              <span id="notifBadge" class="d-none" style="position: absolute; top: -4px; right: -4px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 9999px; line-height: 1;">0</span>
-            </button>
-            <div id="notifDropdownMenu" class="notif-menu-panel d-none" style="position: absolute; right: 0; top: 100%; margin-top: 8px; width: 320px; max-height: 400px; background: #fff; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 1px solid #e2e8f0; z-index: 1000; overflow-y: auto;">
-              <div style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 12px 12px 0 0;">
-                <span style="font-weight: 700; font-size: 13px; color: #0f172a;"><i data-lucide="bell" style="width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px;"></i>Thông Báo Realtime</span>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <button type="button" id="btnClearNotif" style="background: none; border: none; font-size: 11.5px; color: #64748b; cursor: pointer; padding: 0;">Đã đọc hết</button>
-                  <button type="button" id="btnCloseNotif" onclick="var m=document.getElementById('notifDropdownMenu');if(m){m.classList.add('d-none');m.style.display='none';}" style="background: #f1f5f9; border: 1px solid #cbd5e1; font-size: 11px; color: #475569; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; line-height: 1; transition: all 0.15s ease;" title="Đóng bảng thông báo" onmouseover="this.style.background='#e2e8f0';this.style.color='#0f172a'" onmouseout="this.style.background='#f1f5f9';this.style.color='#475569'">✕</button>
-                </div>
-              </div>
-              <div id="notifList" style="padding: 8px;">
-                <div id="notifEmpty" style="text-align: center; color: #94a3b8; font-size: 12.5px; padding: 20px 0;">Không có thông báo mới</div>
-              </div>
-              <div style="padding: 8px; border-top: 1px solid #e2e8f0; text-align: center; background: #f8fafc; border-radius: 0 0 12px 12px;">
-                <button type="button" id="btnTestNotif" class="btn btn-outline" style="width: 100%; padding: 4px 8px; font-size: 11.5px; border-color: #0284c7; color: #0284c7;">
-                  <i data-lucide="zap" style="width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px;"></i>Thử gửi thông báo mẫu
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <a th:if="${session.currentUser.role.name() == 'SUPER_ADMIN'}" 
-             th:href="@{/admin/dashboard}" class="btn btn-outline text-nowrap" style="border-color: #dc2626; color: #dc2626; font-size: 13px; padding: 6px 12px; white-space: nowrap;">
-            <i data-lucide="shield" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"></i>Quản trị sàn
-          </a>
-          <a th:if="${session.currentUser.role.name() == 'COMPANY_ADMIN'}" 
-             th:href="@{/employer/dashboard}" class="btn btn-outline text-nowrap" style="border-color: #0284c7; color: #0284c7; font-size: 13px; padding: 6px 12px; white-space: nowrap;">
-            <i data-lucide="layout-dashboard" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"></i>Tổng quan
-          </a>
-        </th:block>
-        <th:block th:if="${session.currentUser != null}">
-          <a th:href="@{/profile}" class="btn btn-outline text-nowrap" style="display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:6px 12px;font-size:13px;white-space:nowrap;" th:title="${session.currentUser.username}">
-            <i data-lucide="user" style="width:14px;height:14px;flex-shrink:0;"></i>
-            <span class="user-display-name text-truncate" style="max-width: 130px; display: inline-block; vertical-align: middle;" 
-                  th:text="${session.currentUser.username}">Tài khoản</span>
-          </a>
-          <a th:href="@{/logout}" class="btn btn-outline text-nowrap" style="color:#ef4444;border-color:rgba(239,68,68,0.3);padding:6px 10px;font-size:13px;white-space:nowrap;" title="Đăng xuất khỏi hệ thống">
-            <i data-lucide="log-out" style="width:14px;height:14px;vertical-align:-2px;"></i>
-            <span class="d-none d-sm-inline ms-1">Đăng xuất</span>
-          </a>
-        </th:block>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mainNav">
-          <i data-lucide="menu" class="menu-open-icon"></i>
-          <i data-lucide="x" class="menu-close-icon"></i>
-        </button>
-      </div>
-    </div>
-  </header>
+  <!-- Header đồng bộ toàn hệ thống -->
+  <nav th:replace="~{common/header :: header-nav}"></nav>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero Section: Tràn qua hết 2 bên mép màn hình -->
     <section id="home" class="hero-fullwidth">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
+      <!-- Background Real Photo tràn 2 bên độ phân giải cao 4K, siêu sắc nét -->
+      <img th:src="@{/images/hero-vietnam-work.jpg}" alt="Kiến tạo tương lai cùng Job Portal" class="hero-fullwidth-bg">
+      <div class="hero-fullwidth-overlay"></div>
+
+      <div class="container hero-fullwidth-content">
+        <div class="row align-items-center">
+          <div class="col-12 col-lg-7">
             <span class="hero-badge"><i data-lucide="zap" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"></i> NỀN TẢNG TUYỂN DỤNG CAO CẤP</span>
             <h1 class="hero-title">Tìm Kiếm Cơ Hội. Kiến Tạo Tương Lai.</h1>
             <p class="hero-desc">
@@ -149,9 +58,6 @@
                 <span class="trusted-logo-item">Tiki</span>
               </div>
             </div>
-          </div>
-          <div class="hero-image-col">
-            <img th:src="@{/images/job-hero.jpg}" src="images/job-hero.jpg" alt="Môi trường làm việc văn phòng chuyên nghiệp với nhân viên đang trao đổi công việc" class="hero-image">
           </div>
         </div>
       </div>
@@ -729,100 +635,23 @@
     </section>
   </main>
 
-  <footer class="main-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a th:href="@{/}" class="brand-logo footer-brand-logo mb-3" style="display:inline-flex;margin-bottom:14px;" aria-label="Job Portal Footer">
-            <span class="brand-logo-symbol" style="background: linear-gradient(135deg, #1e40af, #3b82f6); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);">
-              <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2.5" ry="2.5"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                <circle cx="12" cy="12" r="1.5" fill="#f59e0b" stroke="none"></circle>
-              </svg>
-            </span>
-            <span class="brand-logo-text">
-              <span class="brand-name-main" style="color: #ffffff;">JOB</span>
-              <span class="brand-name-accent" style="background: linear-gradient(135deg, #60a5fa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PORTAL</span>
-              <span class="brand-name-dot">.</span>
-            </span>
-          </a>
-          <p class="footer-brand-desc">
-            Nền tảng kết nối nhân tài và cơ hội việc làm cao cấp. Đồng hành cùng sinh viên và người đi làm kiến tạo sự nghiệp vững bền.
-          </p>
-          <!-- Social Links -->
-          <div class="footer-social">
-            <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
-            <a href="#" class="social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-            <a href="#" class="social-link" aria-label="Youtube"><i data-lucide="youtube"></i></a>
-            <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Dành Cho Ứng Viên</h4>
-          <div class="footer-links">
-            <a th:href="@{/#jobs}" href="#jobs" class="footer-link">Tìm kiếm việc làm</a>
-            <a th:href="@{/#categories}" href="#categories" class="footer-link">Danh mục ngành nghề</a>
-            <a th:href="@{/#companies}" href="#companies" class="footer-link">Danh sách doanh nghiệp</a>
-            <a href="#" class="footer-link">Cẩm nang nghề nghiệp</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Nhà Tuyển Dụng</h4>
-          <div class="footer-links">
-            <a th:href="@{/register}" href="register.html" class="footer-link">Đăng tin tuyển dụng</a>
-            <a href="#" class="footer-link">Tìm kiếm ứng viên</a>
-            <a href="#" class="footer-link">Giải pháp doanh nghiệp</a>
-            <a href="#" class="footer-link">Báo giá dịch vụ</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Hỗ Trợ</h4>
-          <div class="footer-links">
-            <a href="#" class="footer-link">Trung tâm trợ giúp</a>
-            <a href="#" class="footer-link">Quy chế hoạt động</a>
-            <a href="#" class="footer-link">Chính sách bảo mật</a>
-            <a href="#" class="footer-link">Điều khoản dịch vụ</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Liên Hệ</h4>
-          <div class="footer-links">
-            <span class="footer-link"><i data-lucide="phone" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> 1900 8888</span>
-            <span class="footer-link"><i data-lucide="mail" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> support@jobportal.vn</span>
-            <span class="footer-link"><i data-lucide="map-pin" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> Hà Nội & TP. Hồ Chí Minh</span>
-            <span class="footer-link"><i data-lucide="headphones" style="width:14px;height:14px;margin-right:6px;vertical-align:-2px;"></i> Hỗ trợ 24/7</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 JOB PORTAL. Tất cả các quyền được bảo lưu.</p>
-        <div class="footer-legal-links">
-          <a href="#" class="footer-link">Bảo mật thông tin</a>
-          <a href="#" class="footer-link">Điều khoản sử dụng</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <!-- Footer dùng chung toàn hệ thống -->
+  <footer th:replace="~{common/footer :: footer}"></footer>
 
   <!-- Back to Top Button -->
   <button type="button" class="back-to-top" id="backToTop" aria-label="Quay lại đầu trang">
     <i data-lucide="arrow-up"></i>
   </button>
 
-  <!-- Scripts -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script th:src="@{/js/main.js}" src="main.js"></script>
-  <script th:src="@{/js/realtime-notification.js}" src="js/realtime-notification.js"></script>
+  <!-- Scripts tối ưu tốc độ tải trang -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js" defer></script>
+  <script th:src="@{/js/main.js}" src="main.js" defer></script>
   <script>
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
-    }
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
   </script>
 </body>
 </html>

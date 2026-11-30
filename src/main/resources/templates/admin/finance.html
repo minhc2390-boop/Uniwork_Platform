@@ -10,306 +10,295 @@
         <div th:replace="~{admin/common/layout :: topbar('Quản Lý Tài Chính & Gói Dịch Vụ')}"></div>
 
         <div class="employer-content">
-            <!-- Tiêu đề trang -->
+            <!-- 1. Tiêu đề và mô tả -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
-                    <h4 class="fw-bold mb-1" style="color: var(--navy-primary);">Quản Lý Tài Chính &amp; Gói Dịch Vụ</h4>
-                    <p class="text-secondary small mb-0">Theo dõi dòng tiền, duyệt giao dịch thanh toán gói tuyển dụng và cấu hình biểu phí dịch vụ toàn sàn</p>
+                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                        Quản Lý Doanh Thu &amp; Gói Dịch Vụ Đăng Bài
+                    </h3>
+                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                        Theo dõi dòng tiền, đối soát giao dịch thanh toán gói tuyển dụng và cấu hình biểu phí dịch vụ toàn sàn
+                    </p>
                 </div>
             </div>
 
-            <!-- 3 Thẻ KPI Thống Kê Tổng Quan -->
+            <!-- 2. Khu Vực Tổng Quan Doanh Thu (4 Thẻ KPI) -->
             <div class="row g-3 mb-4">
-                <div class="col-12 col-md-4">
-                    <div class="portal-card mb-0">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-secondary small fw-semibold">Tổng Doanh Thu Tháng</span>
-                                <div class="rounded-3 p-2 bg-primary-subtle text-primary">
-                                    <i class="bi bi-cash-stack fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-primary">45.600.000đ</div>
-                            <div class="small text-success mt-1 fw-semibold">
-                                <i class="bi bi-arrow-up-right"></i> +18.5% so với tháng trước
-                            </div>
-                        </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Doanh Thu Tháng</div>
+                        <div class="stat-kpi-value" style="color: var(--navy-primary);">45.600.000đ</div>
+                        <p class="stat-kpi-desc text-success fw-semibold">+18.5% so với tháng trước</p>
                     </div>
                 </div>
 
-                <div class="col-12 col-md-4">
-                    <div class="portal-card mb-0 border-warning border">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-warning-emphasis small fw-bold">Hóa Đơn Chờ Duyệt</span>
-                                <div class="rounded-3 p-2 bg-warning-subtle text-warning">
-                                    <i class="bi bi-hourglass-split fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-warning" id="pendingCounter">8</div>
-                            <div class="small text-warning mt-1">Giao dịch chuyển khoản cần đối soát</div>
-                        </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label" style="color: var(--state-warning);">Hóa Đơn Chờ Đối Soát</div>
+                        <div class="stat-kpi-value" style="color: var(--state-warning);" id="pendingCounter">8</div>
+                        <p class="stat-kpi-desc">Giao dịch chuyển khoản ngân hàng</p>
                     </div>
                 </div>
 
-                <div class="col-12 col-md-4">
-                    <div class="portal-card mb-0">
-                        <div class="portal-card-body p-3">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="text-secondary small fw-semibold">Tổng Gói Dịch Vụ Đã Bán</span>
-                                <div class="rounded-3 p-2 bg-info-subtle text-info">
-                                    <i class="bi bi-box-seam-fill fs-5"></i>
-                                </div>
-                            </div>
-                            <div class="display-6 fw-bold text-dark">92</div>
-                            <div class="small text-muted mt-1">Gói tuyển gấp &amp; doanh nghiệp đã kích hoạt</div>
-                        </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Tổng Gói Đã Bán</div>
+                        <div class="stat-kpi-value">92</div>
+                        <p class="stat-kpi-desc">Kích hoạt trong năm 2026</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-kpi-card">
+                        <div class="stat-kpi-label">Giá Trị Đơn Trung Bình</div>
+                        <div class="stat-kpi-value" style="color: var(--brand-gold);">495.000đ</div>
+                        <p class="stat-kpi-desc">Gói Tuyển Gấp được mua nhiều nhất</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Khu vực Quản lý Giao dịch -->
+            <!-- 3. Khu vực Quản lý Giao dịch & Hóa đơn -->
             <div class="portal-card mb-4">
                 <div class="portal-card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
-                    <h6 class="fw-bold mb-0" style="color: var(--navy-primary);">
-                        <i class="bi bi-receipt me-2 text-primary"></i>Danh Sách Giao Dịch &amp; Hóa Đơn
-                    </h6>
+                    <div>
+                        <h6 class="portal-card-title">Danh Sách Giao Dịch &amp; Hóa Đơn Đối Tác</h6>
+                        <span class="text-secondary small">Đối soát sao kê ngân hàng và kích hoạt quyền đăng bài</span>
+                    </div>
 
                     <div class="d-flex flex-wrap align-items-center gap-2">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="btn btn-dark filter-btn active" data-filter="ALL">Tất cả</button>
-                            <button type="button" class="btn btn-outline-warning filter-btn" data-filter="PENDING">Chờ duyệt</button>
-                            <button type="button" class="btn btn-outline-success filter-btn" data-filter="APPROVED">Đã duyệt</button>
-                            <button type="button" class="btn btn-outline-danger filter-btn" data-filter="REJECTED">Từ chối</button>
+                        <div class="d-flex align-items-center gap-1.5">
+                            <button type="button" class="admin-filter-pill filter-btn active" data-filter="ALL">Tất cả</button>
+                            <button type="button" class="admin-filter-pill filter-btn" data-filter="PENDING">Chờ duyệt (2)</button>
+                            <button type="button" class="admin-filter-pill filter-btn" data-filter="APPROVED">Đã duyệt (3)</button>
+                            <button type="button" class="admin-filter-pill filter-btn" data-filter="REJECTED">Từ chối (1)</button>
                         </div>
                         <input type="text" id="transactionSearch" class="form-control form-control-sm"
-                               placeholder="Tìm theo mã đơn, công ty..." style="min-width: 220px;">
+                               placeholder="Tìm mã đơn, công ty..." style="min-width: 200px; font-size: 13px;">
                     </div>
                 </div>
 
                 <div class="portal-card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" style="font-size: 13.5px; min-width: 860px;">
-                            <thead class="table-light">
+                        <table class="table align-middle mb-0" id="txTable">
+                            <thead>
                                 <tr>
-                                    <th>Mã hóa đơn</th>
-                                    <th>Tên công ty</th>
-                                    <th>Gói đăng ký</th>
-                                    <th>Số tiền</th>
-                                    <th>Thời gian</th>
-                                    <th class="text-center text-nowrap" style="width: 120px;">Trạng thái</th>
-                                    <th class="text-center text-nowrap" style="width: 170px;">Hành động</th>
+                                    <th style="width: 140px;">Mã Hóa Đơn</th>
+                                    <th>Tên Doanh Nghiệp</th>
+                                    <th>Gói Đăng Ký</th>
+                                    <th style="width: 120px;">Số Tiền</th>
+                                    <th style="width: 140px;">Thời Gian</th>
+                                    <th class="text-center" style="width: 130px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 170px;">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr class="transaction-row" data-status="PENDING">
-                                    <td><strong class="text-primary">INV-20261121-001</strong></td>
-                                    <td class="fw-semibold">Highlands Coffee Cần Thơ</td>
-                                    <td><span class="badge bg-light text-dark border">Gói Tuyển Gấp</span></td>
-                                    <td class="fw-bold text-dark">499.000đ</td>
-                                    <td class="text-muted small">21/11/2026 09:15</td>
-                                    <td class="text-center text-nowrap">
-                                        <span class="badge-pending">Chờ duyệt</span>
+                                    <td><strong style="color: var(--navy-primary); font-size: 12.5px;">INV-20261121-001</strong></td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">Highlands Coffee Cần Thơ</div>
                                     </td>
+                                    <td><span class="badge-status badge-neutral">Gói Tuyển Gấp</span></td>
+                                    <td class="fw-bold text-dark">499.000đ</td>
+                                    <td class="text-secondary small text-nowrap">21/11/2026 09:15</td>
                                     <td class="text-center text-nowrap">
-                                        <div class="d-flex justify-content-center gap-1.5">
-                                            <button type="button" class="btn btn-sm btn-success px-2.5 py-1 btn-approve" style="font-size: 11.5px;">
-                                                <i class="bi bi-check-lg me-0.5"></i>Duyệt
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-outline-danger px-2.5 py-1 btn-reject" style="font-size: 11.5px;">
-                                                <i class="bi bi-x-lg me-0.5"></i>Từ chối
-                                            </button>
+                                        <span class="badge-status badge-pending">Chờ đối soát</span>
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex justify-content-end gap-1.5">
+                                            <button type="button" class="btn-act btn-act-approve btn-approve">Duyệt</button>
+                                            <button type="button" class="btn-act btn-act-lock btn-reject">Từ chối</button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr class="transaction-row" data-status="PENDING">
-                                    <td><strong class="text-primary">INV-20261121-002</strong></td>
-                                    <td class="fw-semibold">Phúc Long Coffee &amp; Tea Ninh Kiều</td>
-                                    <td><span class="badge bg-light text-dark border">Gói Khởi Đầu</span></td>
-                                    <td class="fw-bold text-dark">199.000đ</td>
-                                    <td class="text-muted small">21/11/2026 10:20</td>
-                                    <td class="text-center text-nowrap">
-                                        <span class="badge-pending">Chờ duyệt</span>
+                                    <td><strong style="color: var(--navy-primary); font-size: 12.5px;">INV-20261121-002</strong></td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">Phúc Long Coffee &amp; Tea Ninh Kiều</div>
                                     </td>
+                                    <td><span class="badge-status badge-neutral">Gói Khởi Đầu</span></td>
+                                    <td class="fw-bold text-dark">199.000đ</td>
+                                    <td class="text-secondary small text-nowrap">21/11/2026 10:20</td>
                                     <td class="text-center text-nowrap">
-                                        <div class="d-flex justify-content-center gap-1.5">
-                                            <button type="button" class="btn btn-sm btn-success px-2.5 py-1 btn-approve" style="font-size: 11.5px;">
-                                                <i class="bi bi-check-lg me-0.5"></i>Duyệt
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-outline-danger px-2.5 py-1 btn-reject" style="font-size: 11.5px;">
-                                                <i class="bi bi-x-lg me-0.5"></i>Từ chối
-                                            </button>
+                                        <span class="badge-status badge-pending">Chờ đối soát</span>
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex justify-content-end gap-1.5">
+                                            <button type="button" class="btn-act btn-act-approve btn-approve">Duyệt</button>
+                                            <button type="button" class="btn-act btn-act-lock btn-reject">Từ chối</button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr class="transaction-row" data-status="APPROVED">
-                                    <td><strong class="text-primary">INV-20261120-045</strong></td>
-                                    <td class="fw-semibold">Cụm Rạp CGV Vincom Hùng Vương</td>
-                                    <td><span class="badge bg-light text-dark border">Gói Doanh Nghiệp</span></td>
-                                    <td class="fw-bold text-dark">1.299.000đ</td>
-                                    <td class="text-muted small">20/11/2026 14:10</td>
-                                    <td class="text-center text-nowrap">
-                                        <span class="badge-approved">Đã duyệt</span>
+                                    <td><strong style="color: var(--navy-primary); font-size: 12.5px;">INV-20261120-045</strong></td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">Cụm Rạp CGV Vincom Hùng Vương</div>
                                     </td>
-                                    <td class="text-center text-muted small">
-                                        <i class="bi bi-check2-all text-success me-1"></i>Đã xử lý
+                                    <td><span class="badge-status badge-neutral">Gói Doanh Nghiệp</span></td>
+                                    <td class="fw-bold text-dark">1.299.000đ</td>
+                                    <td class="text-secondary small text-nowrap">20/11/2026 14:10</td>
+                                    <td class="text-center text-nowrap">
+                                        <span class="badge-status badge-approved">Đã thanh toán</span>
+                                    </td>
+                                    <td class="text-end text-secondary small text-nowrap">
+                                        Đã xử lý
                                     </td>
                                 </tr>
                                 <tr class="transaction-row" data-status="APPROVED">
-                                    <td><strong class="text-primary">INV-20261119-038</strong></td>
-                                    <td class="fw-semibold">Đại Siêu Thị GO! Cần Thơ</td>
-                                    <td><span class="badge bg-light text-dark border">Gói Tuyển Gấp</span></td>
+                                    <td><strong style="color: var(--navy-primary); font-size: 12.5px;">INV-20261119-038</strong></td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">Đại Siêu Thị GO! Cần Thơ</div>
+                                    </td>
+                                    <td><span class="badge-status badge-neutral">Gói Tuyển Gấp</span></td>
                                     <td class="fw-bold text-dark">499.000đ</td>
-                                    <td class="text-muted small">19/11/2026 16:45</td>
+                                    <td class="text-secondary small text-nowrap">19/11/2026 16:45</td>
                                     <td class="text-center text-nowrap">
-                                        <span class="badge-approved">Đã duyệt</span>
+                                        <span class="badge-status badge-approved">Đã thanh toán</span>
                                     </td>
-                                    <td class="text-center text-muted small">
-                                        <i class="bi bi-check2-all text-success me-1"></i>Đã xử lý
+                                    <td class="text-end text-secondary small text-nowrap">
+                                        Đã xử lý
                                     </td>
                                 </tr>
                                 <tr class="transaction-row" data-status="APPROVED">
-                                    <td><strong class="text-primary">INV-20261118-022</strong></td>
-                                    <td class="fw-semibold">FPT Software Cần Thơ</td>
-                                    <td><span class="badge bg-light text-dark border">Gói Doanh Nghiệp</span></td>
-                                    <td class="fw-bold text-dark">1.299.000đ</td>
-                                    <td class="text-muted small">18/11/2026 11:30</td>
-                                    <td class="text-center text-nowrap">
-                                        <span class="badge-approved">Đã duyệt</span>
+                                    <td><strong style="color: var(--navy-primary); font-size: 12.5px;">INV-20261118-022</strong></td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">FPT Software Cần Thơ</div>
                                     </td>
-                                    <td class="text-center text-muted small">
-                                        <i class="bi bi-check2-all text-success me-1"></i>Đã xử lý
+                                    <td><span class="badge-status badge-neutral">Gói Doanh Nghiệp</span></td>
+                                    <td class="fw-bold text-dark">1.299.000đ</td>
+                                    <td class="text-secondary small text-nowrap">18/11/2026 11:30</td>
+                                    <td class="text-center text-nowrap">
+                                        <span class="badge-status badge-approved">Đã thanh toán</span>
+                                    </td>
+                                    <td class="text-end text-secondary small text-nowrap">
+                                        Đã xử lý
                                     </td>
                                 </tr>
                                 <tr class="transaction-row" data-status="REJECTED">
-                                    <td><strong class="text-primary">INV-20261117-015</strong></td>
-                                    <td class="fw-semibold">Công Ty Đầu Tư Tài Chính Toàn Cầu SkyInvest</td>
-                                    <td><span class="badge bg-light text-dark border">Gói Tuyển Gấp</span></td>
-                                    <td class="fw-bold text-dark">499.000đ</td>
-                                    <td class="text-muted small">17/11/2026 08:50</td>
-                                    <td class="text-center text-nowrap">
-                                        <span class="badge-locked">Từ chối</span>
+                                    <td><strong style="color: var(--navy-primary); font-size: 12.5px;">INV-20261117-015</strong></td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">Công Ty Đầu Tư Tài Chính Toàn Cầu SkyInvest</div>
                                     </td>
-                                    <td class="text-center text-muted small">
-                                        <i class="bi bi-slash-circle text-danger me-1"></i>Đã từ chối
+                                    <td><span class="badge-status badge-neutral">Gói Tuyển Gấp</span></td>
+                                    <td class="fw-bold text-dark">499.000đ</td>
+                                    <td class="text-secondary small text-nowrap">17/11/2026 08:50</td>
+                                    <td class="text-center text-nowrap">
+                                        <span class="badge-status badge-locked">Từ chối</span>
+                                    </td>
+                                    <td class="text-end text-danger small text-nowrap">
+                                        Đã hủy bỏ
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
+
+                    <!-- Phân Trang Chuẩn Enterprise -->
+                    <div class="admin-pagination-box">
+                        <div>Hiển thị <strong>1 - 6</strong> trong tổng số <strong>6</strong> hóa đơn gần nhất</div>
+                        <div class="admin-pagination-nav">
+                            <button type="button" class="page-link-btn" disabled>Trước</button>
+                            <button type="button" class="page-link-btn active">1</button>
+                            <button type="button" class="page-link-btn" disabled>Sau</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Khu vực Quản lý Gói dịch vụ -->
-            <div class="portal-card">
+            <!-- 4. Khu vực Quản lý Gói dịch vụ đăng bài -->
+            <div class="portal-card" id="packagesSection">
                 <div class="portal-card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
-                    <h6 class="fw-bold mb-0" style="color: var(--navy-primary);">
-                        <i class="bi bi-tags-fill me-2 text-primary"></i>Quản Lý Danh Sách Gói Dịch Vụ
-                    </h6>
-                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#packageModal">
-                        <i class="bi bi-plus-lg me-1"></i>Thêm gói mới
+                    <div>
+                        <h6 class="portal-card-title">Cấu Hình Danh Sách Gói Mua Để Post Bài</h6>
+                        <span class="text-secondary small">Biểu phí áp dụng cho nhà tuyển dụng tại TP. Cần Thơ</span>
+                    </div>
+                    <button type="button" class="btn-act btn-act-gold px-3 py-1.5 fw-semibold" data-bs-toggle="modal" data-bs-target="#packageModal">
+                        Thêm gói mới
                     </button>
                 </div>
 
                 <div class="portal-card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0" style="font-size: 13.5px; min-width: 780px;">
-                            <thead class="table-light">
+                        <table class="table align-middle mb-0">
+                            <thead>
                                 <tr>
-                                    <th>Tên gói</th>
-                                    <th>Giá niêm yết</th>
-                                    <th>Lượt đăng tin</th>
-                                    <th>Thời hạn</th>
-                                    <th class="text-center text-nowrap" style="width: 130px;">Trạng thái</th>
-                                    <th class="text-center text-nowrap" style="width: 180px;">Hành động</th>
+                                    <th>Tên Gói Dịch Vụ</th>
+                                    <th>Giá Niêm Yết</th>
+                                    <th>Lượt Post Bài</th>
+                                    <th>Thời Hạn Hiển Thị</th>
+                                    <th class="text-center" style="width: 130px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 160px;">Thao Tác</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td>
                                         <div class="fw-bold text-dark">Gói Khởi Đầu</div>
-                                        <div class="text-muted small">Phù hợp hộ kinh doanh &amp; quán cà phê nhỏ</div>
+                                        <div class="text-secondary small">Phù hợp hộ kinh doanh &amp; quán cà phê nhỏ</div>
                                     </td>
-                                    <td class="fw-bold text-primary">199.000đ</td>
-                                    <td>3 lượt</td>
+                                    <td class="fw-bold text-dark">199.000đ</td>
+                                    <td><strong>3 lượt</strong> đăng tin</td>
                                     <td>30 ngày</td>
                                     <td class="text-center text-nowrap">
-                                        <span class="badge-approved package-status-badge">Đang bán</span>
+                                        <span class="badge-status badge-approved package-status-badge">Đang bán</span>
                                     </td>
-                                    <td class="text-center text-nowrap">
-                                        <div class="d-flex justify-content-center gap-1.5">
-                                            <button type="button" class="btn btn-sm btn-outline-secondary px-2.5 py-1" style="font-size: 11.5px;">
-                                                <i class="bi bi-pencil me-0.5"></i>Sửa
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-outline-danger px-2.5 py-1 btn-toggle-status" style="font-size: 11.5px;">
-                                                Tạm ẩn
-                                            </button>
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex justify-content-end gap-1.5">
+                                            <button type="button" class="btn-act btn-act-reset" onclick="showAdminToast('Mở trình chỉnh sửa Gói Khởi Đầu');">Sửa</button>
+                                            <button type="button" class="btn-act btn-act-lock btn-toggle-status">Tạm ẩn</button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
-                                        <div class="fw-bold text-dark">Gói Tuyển Gấp <span class="badge bg-danger ms-1" style="font-size: 10px;">HOT</span></div>
-                                        <div class="text-muted small">Ưu tiên đẩy tin lên đầu trang danh sách</div>
+                                        <div class="fw-bold text-dark">Gói Tuyển Gấp <span class="badge-status badge-locked ms-1" style="font-size: 10px;">Ưu Tiên</span></div>
+                                        <div class="text-secondary small">Đẩy tin lên đầu trang danh sách tìm việc</div>
                                     </td>
-                                    <td class="fw-bold text-danger">499.000đ</td>
-                                    <td>10 lượt</td>
+                                    <td class="fw-bold text-dark">499.000đ</td>
+                                    <td><strong>10 lượt</strong> đăng tin</td>
                                     <td>30 ngày</td>
                                     <td class="text-center text-nowrap">
-                                        <span class="badge-approved package-status-badge">Đang bán</span>
+                                        <span class="badge-status badge-approved package-status-badge">Đang bán</span>
                                     </td>
-                                    <td class="text-center text-nowrap">
-                                        <div class="d-flex justify-content-center gap-1.5">
-                                            <button type="button" class="btn btn-sm btn-outline-secondary px-2.5 py-1" style="font-size: 11.5px;">
-                                                <i class="bi bi-pencil me-0.5"></i>Sửa
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-outline-danger px-2.5 py-1 btn-toggle-status" style="font-size: 11.5px;">
-                                                Tạm ẩn
-                                            </button>
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex justify-content-end gap-1.5">
+                                            <button type="button" class="btn-act btn-act-reset" onclick="showAdminToast('Mở trình chỉnh sửa Gói Tuyển Gấp');">Sửa</button>
+                                            <button type="button" class="btn-act btn-act-lock btn-toggle-status">Tạm ẩn</button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
                                         <div class="fw-bold text-dark">Gói Doanh Nghiệp</div>
-                                        <div class="text-muted small">Mở khóa xem 50 CV ứng viên tiềm năng</div>
+                                        <div class="text-secondary small">Mở khóa xem 50 CV ứng viên tiềm năng</div>
                                     </td>
-                                    <td class="fw-bold text-primary">1.299.000đ</td>
-                                    <td>30 lượt</td>
+                                    <td class="fw-bold text-dark">1.299.000đ</td>
+                                    <td><strong>30 lượt</strong> đăng tin</td>
                                     <td>90 ngày</td>
                                     <td class="text-center text-nowrap">
-                                        <span class="badge-approved package-status-badge">Đang bán</span>
+                                        <span class="badge-status badge-approved package-status-badge">Đang bán</span>
                                     </td>
-                                    <td class="text-center text-nowrap">
-                                        <div class="d-flex justify-content-center gap-1.5">
-                                            <button type="button" class="btn btn-sm btn-outline-secondary px-2.5 py-1" style="font-size: 11.5px;">
-                                                <i class="bi bi-pencil me-0.5"></i>Sửa
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-outline-danger px-2.5 py-1 btn-toggle-status" style="font-size: 11.5px;">
-                                                Tạm ẩn
-                                            </button>
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex justify-content-end gap-1.5">
+                                            <button type="button" class="btn-act btn-act-reset" onclick="showAdminToast('Mở trình chỉnh sửa Gói Doanh Nghiệp');">Sửa</button>
+                                            <button type="button" class="btn-act btn-act-lock btn-toggle-status">Tạm ẩn</button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
                                         <div class="fw-bold text-dark">Gói Trải Nghiệm Mùa Tuyển Dụng</div>
-                                        <div class="text-muted small">Gói ưu đãi dùng thử dành cho đơn vị mới</div>
+                                        <div class="text-secondary small">Gói dùng thử dành cho đối tác mới</div>
                                     </td>
                                     <td class="fw-bold text-secondary">99.000đ</td>
-                                    <td>1 lượt</td>
+                                    <td><strong>1 lượt</strong> đăng tin</td>
                                     <td>15 ngày</td>
                                     <td class="text-center text-nowrap">
-                                        <span class="badge-locked package-status-badge">Tạm ẩn</span>
+                                        <span class="badge-status badge-locked package-status-badge">Tạm ẩn</span>
                                     </td>
-                                    <td class="text-center text-nowrap">
-                                        <div class="d-flex justify-content-center gap-1.5">
-                                            <button type="button" class="btn btn-sm btn-outline-secondary px-2.5 py-1" style="font-size: 11.5px;">
-                                                <i class="bi bi-pencil me-0.5"></i>Sửa
-                                            </button>
-                                            <button type="button" class="btn btn-sm btn-success px-2.5 py-1 btn-toggle-status" style="font-size: 11.5px;">
-                                                Mở bán
-                                            </button>
+                                    <td class="text-end text-nowrap">
+                                        <div class="d-inline-flex justify-content-end gap-1.5">
+                                            <button type="button" class="btn-act btn-act-reset" onclick="showAdminToast('Mở trình chỉnh sửa Gói Trải Nghiệm');">Sửa</button>
+                                            <button type="button" class="btn-act btn-act-approve btn-toggle-status">Mở bán</button>
                                         </div>
                                     </td>
                                 </tr>
@@ -322,51 +311,52 @@
     </div>
 </div>
 
-<!-- Modal Thêm Gói Dịch Vụ Mới -->
+<!-- Modal Thêm Gói Dịch Vụ Mới (Thuần Chữ) -->
 <div class="modal fade" id="packageModal" tabindex="-1" aria-labelledby="packageModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
-            <div class="modal-header border-bottom px-4 pt-4 pb-3">
-                <h5 class="modal-title fw-bold" id="packageModalLabel" style="color: var(--navy-primary);">
-                    <i class="bi bi-plus-circle me-2 text-primary"></i>Thêm Gói Dịch Vụ Mới
-                </h5>
+        <div class="modal-content rounded-3 border-0 shadow">
+            <div class="modal-header border-bottom px-4 pt-3 pb-2.5 bg-light">
+                <span class="fw-bold text-dark" id="packageModalLabel">
+                    Thêm Gói Mua Đăng Bài Mới
+                </span>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body px-4 py-3">
                 <form id="newPackageForm">
                     <div class="mb-3">
-                        <label class="form-label">Tên gói dịch vụ</label>
-                        <input type="text" class="form-control" placeholder="Ví dụ: Gói Siêu Tốc 60 Ngày" required>
+                        <label class="form-label small fw-semibold text-secondary">Tên gói dịch vụ</label>
+                        <input type="text" class="form-control form-control-sm" placeholder="Ví dụ: Gói Siêu Tốc 60 Ngày" required>
                     </div>
                     <div class="row g-2 mb-3">
                         <div class="col-6">
-                            <label class="form-label">Giá niêm yết (VNĐ)</label>
-                            <input type="number" class="form-control" placeholder="Ví dụ: 799000" required>
+                            <label class="form-label small fw-semibold text-secondary">Giá niêm yết (VNĐ)</label>
+                            <input type="number" class="form-control form-control-sm" placeholder="Ví dụ: 799000" required>
                         </div>
                         <div class="col-6">
-                            <label class="form-label">Số lượt đăng tin</label>
-                            <input type="number" class="form-control" placeholder="Ví dụ: 15" required>
+                            <label class="form-label small fw-semibold text-secondary">Số lượt post bài</label>
+                            <input type="number" class="form-control form-control-sm" placeholder="Ví dụ: 15" required>
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Thời hạn hiển thị (ngày)</label>
-                        <input type="number" class="form-control" placeholder="Ví dụ: 60" required>
+                        <label class="form-label small fw-semibold text-secondary">Thời hạn hiển thị (ngày)</label>
+                        <input type="number" class="form-control form-control-sm" placeholder="Ví dụ: 60" required>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label">Mô tả quyền lợi nổi bật</label>
-                        <textarea class="form-control" rows="3" placeholder="Ghi chú các tính năng ưu tiên, đẩy tin, mở khóa hồ sơ CV..."></textarea>
+                        <label class="form-label small fw-semibold text-secondary">Mô tả quyền lợi nổi bật</label>
+                        <textarea class="form-control form-control-sm" rows="3" placeholder="Ghi chú tính năng ưu tiên, đẩy tin, mở khóa hồ sơ..."></textarea>
                     </div>
                 </form>
             </div>
-            <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
-                <button type="button" class="btn btn-sm btn-outline-secondary px-3" data-bs-dismiss="modal">Hủy bỏ</button>
-                <button type="button" class="btn btn-sm btn-primary px-3 fw-bold" id="btnSavePackage">Lưu gói dịch vụ</button>
+            <div class="modal-footer border-top px-4 py-2.5 bg-light">
+                <button type="button" class="btn-act btn-act-reset" data-bs-dismiss="modal">Hủy bỏ</button>
+                <button type="button" class="btn-act btn-act-primary" id="btnSavePackage">Lưu gói dịch vụ</button>
             </div>
         </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div th:replace="~{admin/common/layout :: scripts}"></div>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     var filterBtns = document.querySelectorAll(".filter-btn");
@@ -395,13 +385,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     filterBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-            filterBtns.forEach(function (b) {
-                b.classList.remove("active", "btn-dark", "btn-warning", "btn-success", "btn-danger");
-                b.classList.add("btn-outline-" + (b.getAttribute("data-filter") === "ALL" ? "secondary" : (b.getAttribute("data-filter") === "PENDING" ? "warning" : (b.getAttribute("data-filter") === "APPROVED" ? "success" : "danger"))));
-            });
-            btn.classList.remove("btn-outline-secondary", "btn-outline-warning", "btn-outline-success", "btn-outline-danger");
-            var f = btn.getAttribute("data-filter");
-            btn.classList.add("active", f === "ALL" ? "btn-dark" : (f === "PENDING" ? "btn-warning" : (f === "APPROVED" ? "btn-success" : "btn-danger")));
+            filterBtns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
             filterTransactions();
         });
     });
@@ -414,15 +399,15 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".btn-approve").forEach(function (btn) {
         btn.addEventListener("click", function () {
             var row = btn.closest("tr");
-            var badge = row.querySelector("span[class*='badge-']");
+            var badge = row.querySelector("span[class*='badge-status']");
             if (badge) {
-                badge.className = "badge-approved";
-                badge.textContent = "Đã duyệt";
+                badge.className = "badge-status badge-approved";
+                badge.textContent = "Đã thanh toán";
             }
             row.setAttribute("data-status", "APPROVED");
             var actionCell = btn.parentElement.parentElement;
-            actionCell.innerHTML = '<span class="text-success small"><i class="bi bi-check2-all me-1"></i>Đã xử lý</span>';
-            alert("Đã DUYỆT giao dịch và kích hoạt gói thành công!");
+            actionCell.innerHTML = '<span class="text-secondary small">Đã xử lý</span>';
+            showAdminToast("Đã duyệt giao dịch và cộng lượt đăng bài cho doanh nghiệp!");
         });
     });
 
@@ -430,15 +415,15 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".btn-reject").forEach(function (btn) {
         btn.addEventListener("click", function () {
             var row = btn.closest("tr");
-            var badge = row.querySelector("span[class*='badge-']");
+            var badge = row.querySelector("span[class*='badge-status']");
             if (badge) {
-                badge.className = "badge-locked";
+                badge.className = "badge-status badge-locked";
                 badge.textContent = "Từ chối";
             }
             row.setAttribute("data-status", "REJECTED");
             var actionCell = btn.parentElement.parentElement;
-            actionCell.innerHTML = '<span class="text-danger small"><i class="bi bi-slash-circle me-1"></i>Đã từ chối</span>';
-            alert("Đã TỪ CHỐI giao dịch!");
+            actionCell.innerHTML = '<span class="text-danger small">Đã hủy bỏ</span>';
+            showAdminToast("Đã từ chối giao dịch hóa đơn!");
         });
     });
 
@@ -449,14 +434,16 @@ document.addEventListener("DOMContentLoaded", function () {
             var badge = row.querySelector(".package-status-badge");
             if (badge.textContent.trim() === "Đang bán") {
                 badge.textContent = "Tạm ẩn";
-                badge.className = "badge-locked package-status-badge";
+                badge.className = "badge-status badge-locked package-status-badge";
                 btn.textContent = "Mở bán";
-                btn.className = "btn btn-sm btn-success px-2.5 py-1 btn-toggle-status";
+                btn.className = "btn-act btn-act-approve btn-toggle-status";
+                showAdminToast("Đã tạm ẩn gói dịch vụ trên cổng doanh nghiệp!");
             } else {
                 badge.textContent = "Đang bán";
-                badge.className = "badge-approved package-status-badge";
+                badge.className = "badge-status badge-approved package-status-badge";
                 btn.textContent = "Tạm ẩn";
-                btn.className = "btn btn-sm btn-outline-danger px-2.5 py-1 btn-toggle-status";
+                btn.className = "btn-act btn-act-lock btn-toggle-status";
+                showAdminToast("Đã mở bán gói dịch vụ cho doanh nghiệp!");
             }
         });
     });
@@ -465,10 +452,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var savePkgBtn = document.getElementById("btnSavePackage");
     if (savePkgBtn) {
         savePkgBtn.addEventListener("click", function () {
-            alert("Đã lưu cấu hình gói dịch vụ mới thành công!");
             var modalEl = document.getElementById("packageModal");
             var modal = bootstrap.Modal.getInstance(modalEl);
             if (modal) modal.hide();
+            showAdminToast("Đã lưu cấu hình gói dịch vụ đăng bài mới thành công!");
         });
     }
 });
