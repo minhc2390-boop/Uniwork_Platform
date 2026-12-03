@@ -62,6 +62,7 @@ class CompanyJobPostingTest {
                 .companyName("Highlands Coffee Bến Ninh Kiều")
                 .address("Đường Hai Bà Trưng, Phường Tân An, Quận Ninh Kiều, TP. Cần Thơ")
                 .contactEmail("hr.cantho@highlandscoffee.com.vn")
+                .status("APPROVED")
                 .user(sampleCompanyAdmin)
                 .build();
 

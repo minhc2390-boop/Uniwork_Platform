@@ -4,7 +4,7 @@ import com.uniwork.entity.CompanyReview;
 import com.uniwork.entity.Employer;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.User;
-import com.uniwork.repository.CompanyReviewRepository;
+import com.uniwork.service.CompanyReviewService;
 import com.uniwork.service.EmployerService;
 import com.uniwork.service.JobPostingService;
 import jakarta.servlet.http.HttpSession;
@@ -29,7 +29,7 @@ public class CompanyProfileController {
 
     private final EmployerService employerService;
     private final JobPostingService jobPostingService;
-    private final CompanyReviewRepository companyReviewRepository;
+    private final CompanyReviewService companyReviewService;
 
     /**
      * Danh bạ các doanh nghiệp đối tác tại Cần Thơ
@@ -61,8 +61,10 @@ public class CompanyProfileController {
                                 HttpSession session,
                                 Model model) {
         Employer employer = employerService.getEmployerById(id);
-        List<JobPosting> activeJobs = jobPostingService.getJobsByEmployerIdAndStatus(id, "ACTIVE");
-        List<CompanyReview> reviews = companyReviewRepository.findByEmployerIdOrderByCreatedAtDesc(id);
+        List<JobPosting> activeJobs = "APPROVED".equalsIgnoreCase(employer.getStatus())
+                ? jobPostingService.getJobsByEmployerIdAndStatus(id, "ACTIVE")
+                : List.of();
+        List<CompanyReview> reviews = companyReviewService.getReviewsByEmployerId(id);
 
         double averageRating = reviews.isEmpty() ? 4.8 : reviews.stream().mapToInt(CompanyReview::getRating).average().orElse(4.8);
         long fiveStarCount = reviews.stream().filter(r -> r.getRating() != null && r.getRating() == 5).count();
@@ -101,22 +103,7 @@ public class CompanyProfileController {
         }
 
         try {
-            Employer employer = employerService.getEmployerById(id);
-            CompanyReview review = CompanyReview.builder()
-                    .employer(employer)
-                    .student(currentUser)
-                    .studentName(currentUser.getFullName() != null ? currentUser.getFullName() : currentUser.getUsername())
-                    .rating(rating != null ? Math.min(5, Math.max(1, rating)) : 5)
-                    .title(title.trim())
-                    .content(content.trim())
-                    .salaryRating(salaryRating)
-                    .environmentRating(environmentRating)
-                    .verifiedStudent(true)
-                    .build();
-
-            companyReviewRepository.save(review);
-            log.info("Sinh viên '{}' đã gửi đánh giá cho doanh nghiệp '{}' ({} sao)",
-                    currentUser.getUsername(), employer.getCompanyName(), rating);
+            companyReviewService.createReview(id, currentUser, rating, title, content, salaryRating, environmentRating);
 
             redirectAttributes.addFlashAttribute("success",
                     "Cảm ơn bạn đã gửi đánh giá! Nhận xét của bạn giúp cộng đồng sinh viên Cần Thơ có cái nhìn minh bạch và chính xác nhất.");

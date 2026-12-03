@@ -1,5 +1,6 @@
 package com.uniwork.service;
 
+import com.uniwork.dto.JobResponseDTO;
 import com.uniwork.dto.JobSearchDTO;
 import com.uniwork.entity.JobPosting;
 import org.springframework.data.domain.Page;
@@ -14,9 +15,12 @@ import java.util.List;
  */
 public interface JobPostingService {
     List<JobPosting> getAllActiveJobs();
+    List<JobResponseDTO> getAllActiveJobDTOs();
     List<JobPosting> getLatestJobs();
     JobPosting getJobById(Long id);
+    JobResponseDTO getJobDTOById(Long id);
     List<JobPosting> searchJobs(JobSearchDTO searchDTO);
+    List<JobResponseDTO> searchJobDTOs(JobSearchDTO searchDTO);
     Page<JobPosting> searchJobsPaged(JobSearchDTO searchDTO, Pageable pageable);
     List<JobPosting> getJobsByCategory(Long categoryId);
     List<JobPosting> getJobsByType(String jobType);

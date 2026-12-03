@@ -1,10 +1,12 @@
 package com.uniwork.controller;
 
 import com.uniwork.dto.ApiResponse;
+import com.uniwork.dto.JobResponseDTO;
 import com.uniwork.dto.JobSearchDTO;
-import com.uniwork.entity.JobPosting;
+import com.uniwork.exception.ResourceNotFoundException;
 import com.uniwork.service.JobPostingService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,20 +24,25 @@ public class JobApiController {
     private final JobPostingService jobPostingService;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<JobPosting>>> getAllJobs() {
-        List<JobPosting> jobs = jobPostingService.getAllActiveJobs();
+    public ResponseEntity<ApiResponse<List<JobResponseDTO>>> getAllJobs() {
+        List<JobResponseDTO> jobs = jobPostingService.getAllActiveJobDTOs();
         return ResponseEntity.ok(ApiResponse.ok(jobs, "Lấy danh sách việc làm thành công"));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<JobPosting>> getJobById(@PathVariable Long id) {
-        JobPosting job = jobPostingService.getJobById(id);
+    public ResponseEntity<ApiResponse<JobResponseDTO>> getJobById(@PathVariable Long id) {
+        JobResponseDTO job = jobPostingService.getJobDTOById(id);
         return ResponseEntity.ok(ApiResponse.ok(job, "Lấy thông tin chi tiết việc làm thành công"));
     }
 
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse<List<JobPosting>>> searchJobs(@RequestBody JobSearchDTO searchDTO) {
-        List<JobPosting> jobs = jobPostingService.searchJobs(searchDTO);
+    public ResponseEntity<ApiResponse<List<JobResponseDTO>>> searchJobs(@RequestBody(required = false) JobSearchDTO searchDTO) {
+        List<JobResponseDTO> jobs = jobPostingService.searchJobDTOs(searchDTO);
         return ResponseEntity.ok(ApiResponse.ok(jobs, "Tìm kiếm việc làm thành công"));
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleNotFound(ResourceNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.fail(ex.getMessage()));
     }
 }

@@ -18,26 +18,33 @@ import java.util.Optional;
 @Repository
 public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
 
-    List<JobPosting> findByStatusOrderByCreatedAtDesc(String status);
+    @Query("SELECT j FROM JobPosting j WHERE j.status = :status AND j.employer.status = 'APPROVED' ORDER BY j.createdAt DESC")
+    List<JobPosting> findByStatusOrderByCreatedAtDesc(@Param("status") String status);
 
-    Page<JobPosting> findByStatusOrderByCreatedAtDesc(String status, Pageable pageable);
+    @Query(value = "SELECT j FROM JobPosting j WHERE j.status = :status AND j.employer.status = 'APPROVED' ORDER BY j.createdAt DESC",
+           countQuery = "SELECT count(j) FROM JobPosting j WHERE j.status = :status AND j.employer.status = 'APPROVED'")
+    Page<JobPosting> findByStatusOrderByCreatedAtDesc(@Param("status") String status, Pageable pageable);
 
-    List<JobPosting> findByCategoryIdAndStatus(Long categoryId, String status);
+    @Query("SELECT j FROM JobPosting j WHERE j.category.id = :categoryId AND j.status = :status AND j.employer.status = 'APPROVED'")
+    List<JobPosting> findByCategoryIdAndStatus(@Param("categoryId") Long categoryId, @Param("status") String status);
 
-    List<JobPosting> findByJobTypeAndStatus(String jobType, String status);
+    @Query("SELECT j FROM JobPosting j WHERE j.jobType = :jobType AND j.status = :status AND j.employer.status = 'APPROVED'")
+    List<JobPosting> findByJobTypeAndStatus(@Param("jobType") String jobType, @Param("status") String status);
 
-    @Query("SELECT j FROM JobPosting j WHERE j.status = 'ACTIVE' AND " +
+    @Query("SELECT j FROM JobPosting j WHERE j.status = 'ACTIVE' AND j.employer.status = 'APPROVED' AND " +
            "(LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
            " LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
            " LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%')))")
     List<JobPosting> searchActiveJobs(@Param("keyword") String keyword);
 
     @Query(value = "SELECT j FROM JobPosting j WHERE j.status = 'ACTIVE' " +
+           "AND j.employer.status = 'APPROVED' " +
            "AND (:keyword IS NULL OR :keyword = '' OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:categoryId IS NULL OR j.category.id = :categoryId) " +
            "AND (:jobType IS NULL OR :jobType = '' OR j.jobType LIKE CONCAT('%', :jobType, '%')) " +
            "ORDER BY j.createdAt DESC",
            countQuery = "SELECT count(j) FROM JobPosting j WHERE j.status = 'ACTIVE' " +
+           "AND j.employer.status = 'APPROVED' " +
            "AND (:keyword IS NULL OR :keyword = '' OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:categoryId IS NULL OR j.category.id = :categoryId) " +
            "AND (:jobType IS NULL OR :jobType = '' OR j.jobType LIKE CONCAT('%', :jobType, '%'))")
@@ -47,6 +54,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
                                      Pageable pageable);
 
     @Query(value = "SELECT j FROM JobPosting j WHERE j.status = 'ACTIVE' " +
+           "AND j.employer.status = 'APPROVED' " +
            "AND (:keyword IS NULL OR :keyword = '' OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:categoryId IS NULL OR j.category.id = :categoryId) " +
            "AND (:jobType IS NULL OR :jobType = '' OR j.jobType LIKE CONCAT('%', :jobType, '%')) " +
@@ -57,6 +65,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
            "AND (:postedAfter IS NULL OR j.createdAt >= :postedAfter) " +
            "ORDER BY j.createdAt DESC",
            countQuery = "SELECT count(j) FROM JobPosting j WHERE j.status = 'ACTIVE' " +
+           "AND j.employer.status = 'APPROVED' " +
            "AND (:keyword IS NULL OR :keyword = '' OR LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
            "AND (:categoryId IS NULL OR j.category.id = :categoryId) " +
            "AND (:jobType IS NULL OR :jobType = '' OR j.jobType LIKE CONCAT('%', :jobType, '%')) " +
@@ -75,7 +84,8 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
                                             @Param("postedAfter") java.time.LocalDateTime postedAfter,
                                             Pageable pageable);
 
-    List<JobPosting> findTop6ByStatusOrderByCreatedAtDesc(String status);
+    @Query("SELECT j FROM JobPosting j WHERE j.status = :status AND j.employer.status = 'APPROVED' ORDER BY j.createdAt DESC LIMIT 6")
+    List<JobPosting> findTop6ByStatusOrderByCreatedAtDesc(@Param("status") String status);
 
     List<JobPosting> findByEmployerId(Long employerId);
 

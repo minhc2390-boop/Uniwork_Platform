@@ -169,6 +169,7 @@ public class DataInitializer implements CommandLineRunner {
                     .website("https://highlandscoffee.com.vn")
                     .description("Chi nhánh Highlands Coffee bờ kè Bến Ninh Kiều tuyển dụng nhân sự part-time theo ca cho sinh viên.")
                     .contactEmail("hr.cantho@highlandscoffee.com.vn")
+                    .status("APPROVED")
                     .user(empUser1)
                     .build());
         } else {
@@ -193,6 +194,7 @@ public class DataInitializer implements CommandLineRunner {
                     .website("https://fptsoftware.com")
                     .description("Văn phòng công nghệ phần mềm FPT tại Cần Thơ với các chương trình Fresher/Internship chuyên nghiệp.")
                     .contactEmail("fresher.cantho@fpt.com")
+                    .status("APPROVED")
                     .user(empUser2)
                     .build());
         } else {
@@ -217,6 +219,7 @@ public class DataInitializer implements CommandLineRunner {
                     .website("https://go-vietnam.vn")
                     .description("Trung tâm mua sắm và ẩm thực lớn hàng đầu khu vực Tây Nam Bộ tại Quận Cái Răng.")
                     .contactEmail("tuyendung@go-cantho.vn")
+                    .status("APPROVED")
                     .user(empUser3)
                     .build());
         } else {
@@ -243,6 +246,7 @@ public class DataInitializer implements CommandLineRunner {
                     .website("https://phuclong.com.vn")
                     .description("Cửa hàng trà và cà phê Phúc Long hàng đầu tại TTTM Vincom Plaza Xuân Khánh Cần Thơ.")
                     .contactEmail("hr.cantho@phuclong.com.vn")
+                    .status("APPROVED")
                     .user(empUser4)
                     .build());
         } else {
@@ -269,6 +273,7 @@ public class DataInitializer implements CommandLineRunner {
                     .website("https://cgv.vn")
                     .description("Cụm rạp chiếu phim chuẩn quốc tế tại Cần Thơ với môi trường làm việc sôi động cho sinh viên.")
                     .contactEmail("tuyendung.cantho@cgv.vn")
+                    .status("APPROVED")
                     .user(empUser5)
                     .build());
         } else {
@@ -295,6 +300,7 @@ public class DataInitializer implements CommandLineRunner {
                     .website("https://vus.edu.vn")
                     .description("Tổ chức đào tạo tiếng Anh uy tín hàng đầu cho học sinh và sinh viên ĐBSCL.")
                     .contactEmail("recruitment.cantho@vus-etsc.edu.vn")
+                    .status("APPROVED")
                     .user(empUser6)
                     .build());
         } else {
@@ -321,6 +327,7 @@ public class DataInitializer implements CommandLineRunner {
                     .website("https://lottemart.com.vn")
                     .description("Đại siêu thị Hàn Quốc tại khu vực Mậu Thân với hàng ngàn việc làm bán thời gian năng động.")
                     .contactEmail("recruitment.cantho@lotte.vn")
+                    .status("APPROVED")
                     .user(empUser7)
                     .build());
         } else {

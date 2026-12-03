@@ -1,5 +1,6 @@
 package com.uniwork.service.impl;
 
+import com.uniwork.dto.JobResponseDTO;
 import com.uniwork.dto.JobSearchDTO;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.exception.ResourceNotFoundException;
@@ -35,6 +36,14 @@ public class JobPostingServiceImpl implements JobPostingService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<JobResponseDTO> getAllActiveJobDTOs() {
+        return getAllActiveJobs().stream()
+                .map(JobResponseDTO::fromEntity)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<JobPosting> getLatestJobs() {
         return jobPostingRepository.findTop6ByStatusOrderByCreatedAtDesc("ACTIVE");
     }
@@ -48,7 +57,17 @@ public class JobPostingServiceImpl implements JobPostingService {
 
     @Override
     @Transactional(readOnly = true)
+    public JobResponseDTO getJobDTOById(Long id) {
+        JobPosting job = getJobById(id);
+        return JobResponseDTO.fromEntity(job);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<JobPosting> searchJobs(JobSearchDTO searchDTO) {
+        if (searchDTO == null) {
+            return getAllActiveJobs();
+        }
         if (searchDTO.getKeyword() != null && !searchDTO.getKeyword().trim().isEmpty()) {
             return jobPostingRepository.searchActiveJobs(searchDTO.getKeyword().trim());
         }
@@ -59,6 +78,14 @@ public class JobPostingServiceImpl implements JobPostingService {
             return jobPostingRepository.findByJobTypeAndStatus(searchDTO.getJobType().trim(), "ACTIVE");
         }
         return getAllActiveJobs();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<JobResponseDTO> searchJobDTOs(JobSearchDTO searchDTO) {
+        return searchJobs(searchDTO).stream()
+                .map(JobResponseDTO::fromEntity)
+                .toList();
     }
 
     @Override
@@ -167,10 +194,17 @@ public class JobPostingServiceImpl implements JobPostingService {
     @Override
     public JobPosting toggleJobStatus(Long id, Long employerId) {
         JobPosting job = getJobByIdAndEmployerId(id, employerId);
+        String employerStatus = job.getEmployer() != null ? job.getEmployer().getStatus() : null;
+        if ("LOCKED".equalsIgnoreCase(employerStatus)) {
+            throw new IllegalStateException("Doanh nghiệp đang bị tạm khóa (LOCKED), không thể thay đổi trạng thái tin tuyển dụng!");
+        }
         if ("ACTIVE".equalsIgnoreCase(job.getStatus())) {
             job.setStatus("HIDDEN");
             log.info("Company Admin (Employer ID: {}) đã ẩn bài đăng ID: {}", employerId, id);
         } else {
+            if ("PENDING".equalsIgnoreCase(employerStatus)) {
+                throw new IllegalStateException("Doanh nghiệp đang chờ Super Admin duyệt (PENDING), chưa thể kích hoạt hiển thị tin!");
+            }
             job.setStatus("ACTIVE");
             log.info("Company Admin (Employer ID: {}) đã kích hoạt hiển thị bài đăng ID: {}", employerId, id);
         }

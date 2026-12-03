@@ -2,12 +2,14 @@ package com.uniwork.controller;
 
 import com.uniwork.dto.JobPostingDTO;
 import com.uniwork.dto.NotificationDTO;
+import com.uniwork.entity.CompanyReview;
 import com.uniwork.entity.Employer;
 import com.uniwork.entity.JobApplication;
 import com.uniwork.entity.JobCategory;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
+import com.uniwork.service.CompanyReviewService;
 import com.uniwork.service.EmployerService;
 import com.uniwork.service.JobApplicationService;
 import com.uniwork.service.JobCategoryService;
@@ -55,7 +57,7 @@ public class CompanyJobController {
     private final JobCategoryService jobCategoryService;
     private final JobApplicationService jobApplicationService; // VY — quản lý ứng viên
     private final NotificationService notificationService;
-    private final com.uniwork.repository.CompanyReviewRepository companyReviewRepository;
+    private final CompanyReviewService companyReviewService;
 
     // Danh sách 9 quận/huyện trực thuộc TP. Cần Thơ
     public static final List<String> CAN_THO_DISTRICTS = List.of(
@@ -152,7 +154,7 @@ public class CompanyJobController {
 
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("employer", employer);
-        List<com.uniwork.entity.CompanyReview> reviews = companyReviewRepository.findByEmployerIdOrderByCreatedAtDesc(employer.getId());
+        List<CompanyReview> reviews = companyReviewService.getReviewsByEmployerId(employer.getId());
         model.addAttribute("reviews", reviews);
         model.addAttribute("totalReviews", reviews.size());
         model.addAttribute("totalJobs", totalJobs);
@@ -353,6 +355,14 @@ public class CompanyJobController {
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
 
+        if ("LOCKED".equalsIgnoreCase(employer.getStatus())) {
+            log.warn("Doanh nghiệp '{}' (ID: {}) đang bị LOCKED, chặn đăng tin tuyển dụng mới!",
+                    employer.getCompanyName(), employer.getId());
+            redirectAttributes.addFlashAttribute("error",
+                    "Doanh nghiệp của bạn đang bị TẠM KHÓA (LOCKED) nên không thể đăng tin tuyển dụng mới!");
+            return "redirect:/employer/jobs";
+        }
+
         // Ràng buộc kiểm tra dữ liệu bắt buộc
         if (jobDTO.getTitle() == null || jobDTO.getTitle().trim().isEmpty()) {
             model.addAttribute("error", "Tiêu đề tin tuyển dụng không được để trống!");
@@ -363,6 +373,11 @@ public class CompanyJobController {
 
         // Tạo chuỗi địa chỉ gắn liền với quận/huyện ở Cần Thơ
         String location = buildLocation(jobDTO.getDetailAddress(), jobDTO.getDistrict());
+
+        boolean isApprovedEmployer = "APPROVED".equalsIgnoreCase(employer.getStatus());
+        String jobStatus = isApprovedEmployer
+                ? (jobDTO.getStatus() != null && !jobDTO.getStatus().trim().isEmpty() ? jobDTO.getStatus().trim() : "ACTIVE")
+                : "PENDING";
 
         // Khởi tạo thực thể JobPosting gắn với Employer của Company Admin
         JobPosting newJob = JobPosting.builder()
@@ -379,7 +394,7 @@ public class CompanyJobController {
                         ? jobDTO.getShiftSchedule().trim()
                         : "Ca linh hoạt theo lịch học")
                 .deadline(jobDTO.getDeadline() != null ? jobDTO.getDeadline() : LocalDate.now().plusDays(30))
-                .status(jobDTO.getStatus() != null ? jobDTO.getStatus() : "ACTIVE")
+                .status(jobStatus)
                 .viewCount(0)
                 .createdAt(LocalDateTime.now())
                 .employer(employer)
@@ -396,23 +411,31 @@ public class CompanyJobController {
         }
 
         jobPostingService.saveJob(newJob);
-        log.info("Company Admin '{}' (Công ty: {}) đã đăng tin tuyển dụng mới ID: {}",
-                currentUser.getUsername(), employer.getCompanyName(), newJob.getId());
+        log.info("Company Admin '{}' (Công ty: {}, Trạng thái: {}) đã tạo tin tuyển dụng ID: {} với status: {}",
+                currentUser.getUsername(), employer.getCompanyName(), employer.getStatus(), newJob.getId(), newJob.getStatus());
 
-        // Phát thông báo thời gian thực về việc làm mới tới toàn hệ thống
-        try {
-            NotificationDTO broadcastNotif = NotificationDTO.builder()
-                    .id(UUID.randomUUID().toString())
-                    .title("Việc làm mới tại Cần Thơ!")
-                    .message("'" + newJob.getTitle() + "' vừa được " + employer.getCompanyName() + " đăng tuyển dụng.")
-                    .type("primary")
-                    .targetUrl("/jobs/" + newJob.getId())
-                    .createdAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm - dd/MM/yyyy")))
-                    .unread(true)
-                    .build();
-            notificationService.broadcast(broadcastNotif);
-        } catch (Exception ex) {
-            log.warn("Lỗi phát sóng thông báo việc làm mới: {}", ex.getMessage());
+        if (!isApprovedEmployer) {
+            redirectAttributes.addFlashAttribute("info",
+                    "Tin tuyển dụng '" + newJob.getTitle() + "' đã được lưu ở trạng thái CHỜ DUYỆT (PENDING) và sẽ tự động hiển thị lên sàn sau khi Super Admin duyệt hồ sơ doanh nghiệp.");
+            return "redirect:/employer/jobs";
+        }
+
+        // Chỉ phát thông báo thời gian thực nếu tin ở trạng thái ACTIVE
+        if ("ACTIVE".equalsIgnoreCase(newJob.getStatus())) {
+            try {
+                NotificationDTO broadcastNotif = NotificationDTO.builder()
+                        .id(UUID.randomUUID().toString())
+                        .title("Việc làm mới tại Cần Thơ!")
+                        .message("'" + newJob.getTitle() + "' vừa được " + employer.getCompanyName() + " đăng tuyển dụng.")
+                        .type("primary")
+                        .targetUrl("/jobs/" + newJob.getId())
+                        .createdAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm - dd/MM/yyyy")))
+                        .unread(true)
+                        .build();
+                notificationService.broadcast(broadcastNotif);
+            } catch (Exception ex) {
+                log.warn("Lỗi phát sóng thông báo việc làm mới: {}", ex.getMessage());
+            }
         }
 
         redirectAttributes.addFlashAttribute("success",
@@ -492,6 +515,12 @@ public class CompanyJobController {
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
 
+        if ("LOCKED".equalsIgnoreCase(employer.getStatus())) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Doanh nghiệp của bạn đang bị TẠM KHÓA (LOCKED) nên không thể chỉnh sửa tin tuyển dụng!");
+            return "redirect:/employer/jobs";
+        }
+
         // Kiểm tra quyền sở hữu bài đăng của công ty
         JobPosting existingJob;
         try {
@@ -526,7 +555,9 @@ public class CompanyJobController {
                 ? jobDTO.getShiftSchedule().trim()
                 : existingJob.getShiftSchedule());
         existingJob.setDeadline(jobDTO.getDeadline());
-        if (jobDTO.getStatus() != null && !jobDTO.getStatus().trim().isEmpty()) {
+        if (!"APPROVED".equalsIgnoreCase(employer.getStatus())) {
+            existingJob.setStatus("PENDING");
+        } else if (jobDTO.getStatus() != null && !jobDTO.getStatus().trim().isEmpty()) {
             existingJob.setStatus(jobDTO.getStatus());
         }
 
@@ -684,7 +715,7 @@ public class CompanyJobController {
 
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("employer", employer);
-        List<com.uniwork.entity.CompanyReview> reviews = companyReviewRepository.findByEmployerIdOrderByCreatedAtDesc(employer.getId());
+        List<CompanyReview> reviews = companyReviewService.getReviewsByEmployerId(employer.getId());
         model.addAttribute("reviews", reviews);
         model.addAttribute("totalReviews", reviews.size());
 
