@@ -13,9 +13,15 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.jdbc.core.JdbcTemplate;
 
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 /**
  * Khởi tạo dữ liệu hệ thống tối thiểu khi cơ sở dữ liệu trống:
@@ -32,6 +38,19 @@ public class DataInitializer implements CommandLineRunner {
     private final EmployerRepository employerRepository;
     private final JobCategoryRepository jobCategoryRepository;
     private final ServicePackageRepository servicePackageRepository;
+    private final JdbcTemplate jdbcTemplate;
+
+    private record UnicodeColumnSpec(String table, String column, int minLength) {
+    }
+
+    private record SeedPackage(
+            String name,
+            String legacyName,
+            String description,
+            long price,
+            int jobQuota,
+            int durationDays) {
+    }
 
     private record SeedCompany(
             String username,
@@ -58,6 +77,8 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         log.info("Kiểm tra dữ liệu nền tối thiểu cho hệ thống UniWork...");
+
+        ensureSqlServerUnicodeColumns();
 
         if (jobCategoryRepository.count() == 0) {
             jobCategoryRepository.save(JobCategory.builder()
@@ -113,53 +134,147 @@ public class DataInitializer implements CommandLineRunner {
         log.info("Khởi tạo dữ liệu nền tối thiểu UniWork hoàn tất.");
     }
 
-    private void seedServicePackages() {
-        List<ServicePackage> existing = servicePackageRepository.findAll();
-        boolean hasBasic = existing.stream().anyMatch(p -> "Gói Basic".equalsIgnoreCase(p.getName()));
-        boolean hasPremium = existing.stream().anyMatch(p -> "Gói Premium".equalsIgnoreCase(p.getName()));
-        boolean hasUltra = existing.stream().anyMatch(p -> "Gói Ultra".equalsIgnoreCase(p.getName()));
+    /**
+     * Đảm bảo các cột chứa dữ liệu tiếng Việt trên SQL Server sử dụng NVARCHAR
+     * (vì Hibernate ddl-auto=update không tự chuyển cột VARCHAR đã tạo trước đó sang NVARCHAR).
+     */
+    private void ensureSqlServerUnicodeColumns() {
+        DataSource dataSource = jdbcTemplate.getDataSource();
+        if (dataSource == null) {
+            return;
+        }
+        String productName;
+        try (Connection conn = dataSource.getConnection()) {
+            productName = conn.getMetaData().getDatabaseProductName();
+        } catch (SQLException ex) {
+            log.warn("Không thể kiểm tra loại CSDL cho nâng cấp NVARCHAR: {}", ex.getMessage());
+            return;
+        }
+        if (productName == null || !productName.toLowerCase().contains("sql server")) {
+            return;
+        }
 
-        for (ServicePackage pkg : existing) {
-            if ("Gói Khởi Đầu".equalsIgnoreCase(pkg.getName()) && !hasBasic) {
-                pkg.setName("Gói Basic");
-                servicePackageRepository.save(pkg);
-                hasBasic = true;
-            } else if ("Gói Tăng Tốc".equalsIgnoreCase(pkg.getName()) && !hasPremium) {
-                pkg.setName("Gói Premium");
-                servicePackageRepository.save(pkg);
-                hasPremium = true;
+        List<UnicodeColumnSpec> specs = List.of(
+                new UnicodeColumnSpec("service_packages", "name", 120),
+                new UnicodeColumnSpec("service_packages", "description", 500),
+                new UnicodeColumnSpec("finance_transactions", "package_name", 120),
+                new UnicodeColumnSpec("finance_transactions", "note", 255),
+                new UnicodeColumnSpec("company_reviews", "student_name", 100),
+                new UnicodeColumnSpec("company_reviews", "title", 200),
+                new UnicodeColumnSpec("company_reviews", "salary_rating", 50),
+                new UnicodeColumnSpec("company_reviews", "environment_rating", 50),
+                new UnicodeColumnSpec("job_applications", "student_schedule_notes", 255),
+                new UnicodeColumnSpec("job_categories", "description", 255),
+                new UnicodeColumnSpec("job_postings", "title", 200),
+                new UnicodeColumnSpec("job_postings", "salary_range", 100),
+                new UnicodeColumnSpec("job_postings", "location", 200),
+                new UnicodeColumnSpec("job_postings", "job_type", 50),
+                new UnicodeColumnSpec("job_postings", "shift_schedule", 150),
+                new UnicodeColumnSpec("users", "full_name", 100),
+                new UnicodeColumnSpec("employers", "company_name", 150),
+                new UnicodeColumnSpec("employers", "address", 255)
+        );
+
+        String colQuery = "SELECT LOWER(DATA_TYPE) AS data_type, CHARACTER_MAXIMUM_LENGTH AS max_len, IS_NULLABLE AS is_nullable "
+                + "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = ? AND COLUMN_NAME = ?";
+        String indexCountQuery = "SELECT COUNT(*) FROM sys.index_columns ic "
+                + "JOIN sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id "
+                + "WHERE OBJECT_NAME(ic.object_id) = ? AND c.name = ?";
+
+        for (UnicodeColumnSpec spec : specs) {
+            List<Map<String, Object>> cols = jdbcTemplate.queryForList(colQuery, spec.table(), spec.column());
+            if (cols.isEmpty()) {
+                continue;
+            }
+            Map<String, Object> col = cols.get(0);
+            String dataType = col.get("data_type") != null ? col.get("data_type").toString() : "";
+            if (!"varchar".equals(dataType)) {
+                continue;
+            }
+            Integer indexCount = jdbcTemplate.queryForObject(indexCountQuery, Integer.class, spec.table(), spec.column());
+            if (indexCount != null && indexCount > 0) {
+                log.warn("Bỏ qua nâng cấp NVARCHAR cho {}.{} do cột đang được đánh index.", spec.table(), spec.column());
+                continue;
+            }
+            int currentLen = col.get("max_len") instanceof Number num ? num.intValue() : spec.minLength();
+            int targetLen = currentLen < 0 ? -1 : Math.max(currentLen, spec.minLength());
+            String lenExpr = targetLen < 0 ? "MAX" : String.valueOf(targetLen);
+            String nullability = "YES".equalsIgnoreCase(String.valueOf(col.get("is_nullable"))) ? "NULL" : "NOT NULL";
+            String alterSql = String.format("ALTER TABLE [dbo].[%s] ALTER COLUMN [%s] NVARCHAR(%s) %s",
+                    spec.table(), spec.column(), lenExpr, nullability);
+            try {
+                jdbcTemplate.execute(alterSql);
+                log.info("Đã nâng cấp cột {}.{} sang NVARCHAR({}) {}.", spec.table(), spec.column(), lenExpr, nullability);
+            } catch (Exception ex) {
+                log.warn("Không thể nâng cấp cột {}.{}: {}", spec.table(), spec.column(), ex.getMessage());
             }
         }
+    }
 
-        if (!hasBasic) {
-            servicePackageRepository.save(ServicePackage.builder()
-                    .name("Gói Basic")
-                    .description("Phù hợp quán cafe, cửa hàng nhỏ bắt đầu tuyển sinh viên part-time tại Cần Thơ")
-                    .price(199000L)
-                    .jobQuota(3)
-                    .durationDays(30)
-                    .active(true)
-                    .build());
-        }
-        if (!hasPremium) {
-            servicePackageRepository.save(ServicePackage.builder()
-                    .name("Gói Premium")
-                    .description("Lựa chọn tối ưu cho doanh nghiệp tuyển nhiều vị trí part-time & thực tập sinh")
-                    .price(499000L)
-                    .jobQuota(10)
-                    .durationDays(60)
-                    .active(true)
-                    .build());
-        }
-        if (!hasUltra) {
-            servicePackageRepository.save(ServicePackage.builder()
-                    .name("Gói Ultra")
-                    .description("Dành cho chuỗi cửa hàng và doanh nghiệp lớn tuyển dụng liên tục quy mô cao")
-                    .price(999000L)
-                    .jobQuota(30)
-                    .durationDays(90)
-                    .active(true)
-                    .build());
+    private void seedServicePackages() {
+        List<SeedPackage> defaultPackages = List.of(
+                new SeedPackage(
+                        "Gói Basic",
+                        "Gói Khởi Đầu",
+                        "Phù hợp quán cafe, cửa hàng nhỏ bắt đầu tuyển sinh viên part-time tại Cần Thơ",
+                        199000L, 3, 30),
+                new SeedPackage(
+                        "Gói Premium",
+                        "Gói Tăng Tốc",
+                        "Lựa chọn tối ưu cho doanh nghiệp tuyển nhiều vị trí part-time & thực tập sinh",
+                        499000L, 10, 60),
+                new SeedPackage(
+                        "Gói Ultra",
+                        null,
+                        "Dành cho chuỗi cửa hàng và doanh nghiệp lớn tuyển dụng liên tục quy mô cao",
+                        999000L, 30, 90)
+        );
+
+        List<ServicePackage> existing = servicePackageRepository.findAll();
+
+        for (SeedPackage spec : defaultPackages) {
+            Optional<ServicePackage> matched = existing.stream()
+                    .filter(p -> spec.name().equalsIgnoreCase(p.getName()))
+                    .findFirst();
+
+            if (matched.isEmpty() && spec.legacyName() != null) {
+                matched = existing.stream()
+                        .filter(p -> spec.legacyName().equalsIgnoreCase(p.getName()))
+                        .findFirst();
+            }
+
+            if (matched.isPresent()) {
+                ServicePackage pkg = matched.get();
+                boolean changed = false;
+                if (!spec.name().equals(pkg.getName())) {
+                    pkg.setName(spec.name());
+                    changed = true;
+                }
+                String desc = pkg.getDescription();
+                if (desc == null || desc.isBlank() || desc.contains("?")) {
+                    String fixedDesc = (desc != null && desc.contains("3 bài"))
+                            ? "Đăng được " + (pkg.getJobQuota() != null ? pkg.getJobQuota() : spec.jobQuota())
+                                    + " bài. Thời hạn "
+                                    + (pkg.getDurationDays() != null ? pkg.getDurationDays() : spec.durationDays())
+                                    + " ngày kể từ ngày mua gói"
+                            : spec.description();
+                    pkg.setDescription(fixedDesc);
+                    changed = true;
+                }
+                if (changed) {
+                    servicePackageRepository.save(pkg);
+                }
+            } else {
+                ServicePackage created = servicePackageRepository.save(ServicePackage.builder()
+                        .name(spec.name())
+                        .description(spec.description())
+                        .price(spec.price())
+                        .jobQuota(spec.jobQuota())
+                        .durationDays(spec.durationDays())
+                        .active(true)
+                        .build());
+                existing.add(created);
+            }
         }
     }
 
