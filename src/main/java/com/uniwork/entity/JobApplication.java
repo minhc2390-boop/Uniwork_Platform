@@ -2,6 +2,7 @@ package com.uniwork.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
 
 import java.time.LocalDateTime;
 
@@ -31,6 +32,7 @@ public class JobApplication {
     @Column(columnDefinition = "NVARCHAR(MAX)")
     private String coverLetter;
 
+    @Nationalized
     @Column(length = 255)
     private String studentScheduleNotes; // Ghi chú lịch rảnh/lịch học của sinh viên
 

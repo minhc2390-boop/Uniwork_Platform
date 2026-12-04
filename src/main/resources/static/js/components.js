@@ -21,10 +21,18 @@
     var isMailOptional = f.hasAttribute('data-mail-optional');
     var msg = f.querySelector('.u025-msg');
 
+    function isInputAutofilled() {
+      try {
+        return input.matches(':-webkit-autofill') || input.matches(':autofill');
+      } catch (e) {
+        return false;
+      }
+    }
+
     function lift() {
       var hasVal = input.value && input.value.trim().length > 0;
       var isFocused = document.activeElement === input;
-      var up = isFocused || hasVal;
+      var up = isFocused || hasVal || isInputAutofilled();
       f.classList.toggle('is-up', up);
 
       if (up) {
@@ -34,6 +42,8 @@
         line.style.setProperty('--gap', '0px');
       }
     }
+
+    f._u025Lift = lift;
 
     function check(strict) {
       if (!isMail && !isMailOptional) return;
@@ -82,6 +92,17 @@
       check(f.classList.contains('is-bad'));
     });
 
+    input.addEventListener('change', function () {
+      lift();
+      check(false);
+    });
+
+    input.addEventListener('animationstart', function (e) {
+      if (e.animationName === 'u025-autofill-start' || e.animationName === 'u025-autofill-cancel') {
+        lift();
+      }
+    });
+
     // Run initial lift check (handles autocomplete, browser cached values, prefilled inputs)
     lift();
     if (input.value && (isMail || isMailOptional)) {
@@ -92,7 +113,11 @@
   function initAll() {
     var fields = document.querySelectorAll('.u025-f');
     for (var i = 0; i < fields.length; i++) {
-      initNotchedField(fields[i]);
+      if (fields[i]._u025Inited) {
+        if (fields[i]._u025Lift) fields[i]._u025Lift();
+      } else {
+        initNotchedField(fields[i]);
+      }
     }
   }
 
@@ -102,11 +127,14 @@
     initAll();
   }
 
-  // Also rerun on window load to catch password managers and browser autofill
+  // Also rerun on window load and pageshow to catch password managers and browser autofill
   window.addEventListener('load', function () {
-    setTimeout(initAll, 100);
-    setTimeout(initAll, 500);
+    setTimeout(initAll, 50);
+    setTimeout(initAll, 250);
+    setTimeout(initAll, 800);
   });
+
+  window.addEventListener('pageshow', initAll);
 
   // Re-calculate gaps on window resize
   window.addEventListener('resize', function () {

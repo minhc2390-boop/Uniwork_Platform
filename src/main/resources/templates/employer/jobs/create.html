@@ -24,15 +24,24 @@
                 <a th:href="@{/employer/jobs}" class="btn btn-outline-custom btn-sm">Danh sách tin</a>
             </div>
 
-            <!-- Cảnh báo nếu công ty chưa duyệt PENDING -->
-            <div th:if="${employer != null and employer.status == 'PENDING'}" class="alert alert-warning border-warning d-flex align-items-center gap-3 p-3.5 rounded-4 shadow-sm mb-4">
-                <i class="bi bi-hourglass-split fs-2 text-warning"></i>
-                <div>
-                    <h6 class="fw-bold mb-1 text-dark">Lưu ý: Doanh nghiệp đang chờ Super Admin phê duyệt (PENDING)</h6>
-                    <p class="mb-0 small text-secondary">
-                        Bạn vẫn có thể điền mẫu bài đăng trước, bài đăng sẽ chính thức hiển thị công khai trên sàn việc làm ngay sau khi Super Admin duyệt hồ sơ công ty.
-                    </p>
+            <!-- Trạng thái gói dịch vụ đang sử dụng -->
+            <div th:if="${subscription != null}" class="alert alert-info border-primary-subtle d-flex flex-wrap align-items-center justify-content-between gap-3 p-4 rounded-4 shadow-sm mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-gem fs-3 text-primary"></i>
+                    <div>
+                        <h6 class="fw-bold mb-1 text-dark">
+                            Gói dịch vụ đang dùng: <span class="text-primary" th:text="${subscription.packageName()}">Gói Cơ Bản</span>
+                        </h6>
+                        <p class="mb-0 small text-secondary">
+                            Còn <strong class="text-dark" th:text="${subscription.remainingQuota()}">0</strong> /
+                            <span th:text="${subscription.totalQuota()}">0</span> lượt đăng tin &bull;
+                            Hạn sử dụng: <strong class="text-dark" th:text="${subscription.expiryDateText()}">—</strong>
+                        </p>
+                    </div>
                 </div>
+                <a th:href="@{/employer/finance}" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+                    <i class="bi bi-wallet2 me-1"></i>Quản lý gói dịch vụ
+                </a>
             </div>
 
             <form th:action="@{/employer/jobs/create}" th:object="${jobDTO}" method="post" id="createJobForm" novalidate>

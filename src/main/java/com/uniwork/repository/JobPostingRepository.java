@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -92,6 +93,8 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
     long countByEmployerId(Long employerId);
 
     long countByEmployerIdAndStatus(Long employerId, String status);
+
+    long countByEmployerIdAndCreatedAtGreaterThanEqual(Long employerId, LocalDateTime from);
 
     @Query("SELECT j FROM JobPosting j WHERE j.employer.id = :employerId AND " +
            "(LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +

@@ -9,6 +9,7 @@ import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
 import com.uniwork.service.EmployerService;
+import com.uniwork.service.FinanceTransactionService;
 import com.uniwork.service.JobApplicationService;
 import com.uniwork.service.JobCategoryService;
 import com.uniwork.service.JobPostingService;
@@ -56,6 +57,7 @@ public class CompanyJobController {
     private final JobCategoryService jobCategoryService;
     private final JobApplicationService jobApplicationService; // VY — quản lý ứng viên
     private final NotificationService notificationService;
+    private final FinanceTransactionService financeTransactionService;
     private final com.uniwork.repository.CompanyReviewRepository companyReviewRepository;
 
     // Danh sách 9 quận/huyện trực thuộc TP. Cần Thơ
@@ -366,6 +368,10 @@ public class CompanyJobController {
         }
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
+        String redirect = checkPostingEligibility(employer, true, redirectAttributes);
+        if (redirect != null) {
+            return redirect;
+        }
 
         // Chuẩn bị DTO với dữ liệu mặc định gợi ý
         JobPostingDTO jobDTO = JobPostingDTO.builder()
@@ -380,6 +386,7 @@ public class CompanyJobController {
         populateFormMetadata(model);
         model.addAttribute("jobDTO", jobDTO);
         model.addAttribute("employer", employer);
+        model.addAttribute("subscription", financeTransactionService.getEmployerSubscriptionSummary(employer.getId()));
 
         return "employer/jobs/create";
     }
@@ -398,12 +405,17 @@ public class CompanyJobController {
         }
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
+        String redirect = checkPostingEligibility(employer, true, redirectAttributes);
+        if (redirect != null) {
+            return redirect;
+        }
 
         // Ràng buộc kiểm tra dữ liệu bắt buộc
         if (jobDTO.getTitle() == null || jobDTO.getTitle().trim().isEmpty()) {
             model.addAttribute("error", "Tiêu đề tin tuyển dụng không được để trống!");
             populateFormMetadata(model);
             model.addAttribute("employer", employer);
+            model.addAttribute("subscription", financeTransactionService.getEmployerSubscriptionSummary(employer.getId()));
             return "employer/jobs/create";
         }
 
@@ -549,6 +561,15 @@ public class CompanyJobController {
             return "redirect:/employer/jobs";
         }
 
+        boolean enablingActive = !"ACTIVE".equalsIgnoreCase(existingJob.getStatus())
+                && (jobDTO.getStatus() == null || "ACTIVE".equalsIgnoreCase(jobDTO.getStatus()));
+        if (!"APPROVED".equalsIgnoreCase(employer.getStatus()) || enablingActive) {
+            String redirect = checkPostingEligibility(employer, false, redirectAttributes);
+            if (redirect != null) {
+                return redirect;
+            }
+        }
+
         // Ràng buộc kiểm tra
         if (jobDTO.getTitle() == null || jobDTO.getTitle().trim().isEmpty()) {
             model.addAttribute("error", "Tiêu đề tin tuyển dụng không được để trống!");
@@ -611,6 +632,14 @@ public class CompanyJobController {
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
 
         try {
+            JobPosting existingJob = jobPostingService.getJobByIdAndEmployerId(id, employer.getId());
+            if (!"APPROVED".equalsIgnoreCase(employer.getStatus())
+                    || !"ACTIVE".equalsIgnoreCase(existingJob.getStatus())) {
+                String redirect = checkPostingEligibility(employer, false, redirectAttributes);
+                if (redirect != null) {
+                    return redirect;
+                }
+            }
             JobPosting updatedJob = jobPostingService.toggleJobStatus(id, employer.getId());
             if ("HIDDEN".equalsIgnoreCase(updatedJob.getStatus())) {
                 redirectAttributes.addFlashAttribute("info",
@@ -646,6 +675,15 @@ public class CompanyJobController {
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
 
         try {
+            JobPosting existingJob = jobPostingService.getJobByIdAndEmployerId(id, employer.getId());
+            boolean reopensInactive = "EXPIRED".equalsIgnoreCase(existingJob.getStatus())
+                    || "CLOSED".equalsIgnoreCase(existingJob.getStatus());
+            if (!"APPROVED".equalsIgnoreCase(employer.getStatus()) || reopensInactive) {
+                String redirect = checkPostingEligibility(employer, false, redirectAttributes);
+                if (redirect != null) {
+                    return redirect;
+                }
+            }
             JobPosting updatedJob;
             if (newDeadline != null) {
                 updatedJob = jobPostingService.extendJobDeadline(id, employer.getId(), newDeadline);
@@ -808,6 +846,45 @@ public class CompanyJobController {
             return null;
         }
         return user;
+    }
+
+    /**
+     * Kiểm tra điều kiện duyệt hồ sơ (APPROVED) và gói dịch vụ tuyển dụng trước khi đăng hoặc bật tin.
+     */
+    private String checkPostingEligibility(Employer employer,
+            boolean requireRemainingQuota,
+            RedirectAttributes redirectAttributes) {
+        if (employer == null || !"APPROVED".equalsIgnoreCase(employer.getStatus())) {
+            if (employer != null && "LOCKED".equalsIgnoreCase(employer.getStatus())) {
+                redirectAttributes.addFlashAttribute("error",
+                        "Tài khoản doanh nghiệp đang bị TẠM KHÓA (LOCKED). Bạn không thể đăng mới hoặc kích hoạt lại tin tuyển dụng!");
+            } else {
+                redirectAttributes.addFlashAttribute("error",
+                        "Hồ sơ doanh nghiệp đang chờ Super Admin phê duyệt (PENDING). Vui lòng chờ duyệt trước khi đăng tin tuyển dụng!");
+            }
+            return "redirect:/employer/dashboard";
+        }
+
+        FinanceTransactionService.EmployerSubscriptionSummary sub =
+                financeTransactionService.getEmployerSubscriptionSummary(employer.getId());
+        if (!sub.hasApprovedPackage()) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Doanh nghiệp chưa có gói dịch vụ tuyển dụng nào được kích hoạt. Vui lòng mua gói dịch vụ và chờ Super Admin duyệt trước khi đăng tin!");
+            return "redirect:/employer/finance";
+        }
+        if (sub.expired()) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Gói dịch vụ '" + sub.packageName() + "' đã hết hạn vào ngày " + sub.expiryDateText()
+                            + ". Vui lòng mua hoặc gia hạn gói để tiếp tục đăng tin!");
+            return "redirect:/employer/finance";
+        }
+        if (requireRemainingQuota && sub.remainingQuota() <= 0) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Bạn đã sử dụng hết " + sub.totalQuota() + " lượt đăng tin của gói '" + sub.packageName()
+                            + "'. Vui lòng mua gói mới để tiếp tục đăng tin!");
+            return "redirect:/employer/finance";
+        }
+        return null;
     }
 
     /**

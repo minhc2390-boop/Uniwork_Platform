@@ -41,7 +41,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label">Tổng Số Doanh Nghiệp</div>
-                        <div class="stat-kpi-value" th:text="${totalCount}">9</div>
+                        <div class="stat-kpi-value" th:text="${totalCount}">0</div>
                         <p class="stat-kpi-desc">Đối tác đã đăng ký trên sàn</p>
                     </div>
                 </div>
@@ -49,7 +49,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-warning);">Hồ Sơ Chờ Phê Duyệt</div>
-                        <div class="stat-kpi-value" style="color: var(--state-warning);" th:text="${pendingCount}">1</div>
+                        <div class="stat-kpi-value" style="color: var(--state-warning);" th:text="${pendingCount}">0</div>
                         <p class="stat-kpi-desc">Yêu cầu xác minh giấy phép</p>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-success);">Đang Hoạt Động Hợp Lệ</div>
-                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${approvedCount}">7</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${approvedCount}">0</div>
                         <p class="stat-kpi-desc">Được phép đăng tin tuyển dụng</p>
                     </div>
                 </div>
@@ -65,7 +65,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-danger);">Đang Bị Khóa Hoạt Động</div>
-                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${lockedCount}">1</div>
+                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${lockedCount}">0</div>
                         <p class="stat-kpi-desc">Vi phạm chính sách sàn</p>
                     </div>
                 </div>
@@ -78,19 +78,19 @@
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <a th:href="@{/admin/companies(status='ALL')}" class="admin-filter-pill"
                                th:classappend="${currentStatus == 'ALL' ? 'active' : ''}">
-                                Tất cả (<span th:text="${totalCount}">9</span>)
+                                Tất cả (<span th:text="${totalCount}">0</span>)
                             </a>
                             <a th:href="@{/admin/companies(status='PENDING')}" class="admin-filter-pill"
                                th:classappend="${currentStatus == 'PENDING' ? 'active' : ''}">
-                                Chờ duyệt (<span th:text="${pendingCount}">1</span>)
+                                Chờ duyệt (<span th:text="${pendingCount}">0</span>)
                             </a>
                             <a th:href="@{/admin/companies(status='APPROVED')}" class="admin-filter-pill"
                                th:classappend="${currentStatus == 'APPROVED' ? 'active' : ''}">
-                                Đã phê duyệt (<span th:text="${approvedCount}">7</span>)
+                                Đã phê duyệt (<span th:text="${approvedCount}">0</span>)
                             </a>
                             <a th:href="@{/admin/companies(status='LOCKED')}" class="admin-filter-pill"
                                th:classappend="${currentStatus == 'LOCKED' ? 'active' : ''}">
-                                Đã khóa (<span th:text="${lockedCount}">1</span>)
+                                Đã khóa (<span th:text="${lockedCount}">0</span>)
                             </a>
                         </div>
 

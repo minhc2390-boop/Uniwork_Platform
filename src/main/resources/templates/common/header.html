@@ -25,7 +25,7 @@
             </span>
             <span style="font-family: 'Manrope', sans-serif; font-size: 1.15rem;">
                 <span class="fw-bold" style="color: #102B50;">JOB</span>
-                <span class="fw-extrabold" style="color: #1D4ED8;">PORTAL</span><span style="color: #1D4ED8; font-weight: 900;">.</span>
+                <span class="fw-extrabold" style="color: #1D4ED8;">PORTAL</span>
             </span>
         </a>
 
@@ -84,7 +84,7 @@
 
             <!-- Header Action Area -->
             <div class="d-flex align-items-center gap-1.5 gap-xl-2 mt-3 mt-xl-0 pt-2 pt-xl-0 border-top border-xl-0 border-light flex-nowrap ms-auto">
-                <a th:href="@{/employer/jobs}" class="btn btn-sm px-2.5 px-xxl-3 py-1.5 rounded-pill fw-semibold text-white shadow-sm text-nowrap" style="background-color: #1D4ED8; font-size: 13px;" title="Cổng dành riêng cho nhà tuyển dụng">
+                <a th:href="${session.currentUser == null} ? @{/employer/register} : @{/employer/jobs}" class="btn btn-sm px-2.5 px-xxl-3 py-1.5 rounded-pill fw-semibold text-white shadow-sm text-nowrap" style="background-color: #1D4ED8; font-size: 13px;" title="Đăng ký &amp; Cổng dành riêng cho nhà tuyển dụng">
                     <i class="bi bi-building-add me-1"></i>Dành Cho Nhà Tuyển Dụng
                 </a>
 

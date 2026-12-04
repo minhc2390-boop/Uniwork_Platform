@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/style.css}" href="css/style.css">
-  <link rel="stylesheet" th:href="@{/css/components.css}" href="css/components.css">
-  <script th:src="@{/js/components.js}" src="js/components.js" defer></script>
+  <link rel="stylesheet" th:href="@{/css/components.css(v='20261201')}" href="css/components.css">
+  <script th:src="@{/js/components.js(v='20261201')}" src="js/components.js" defer></script>
 </head>
 <body class="login-full-page">
   <div class="login-page-overlay">
@@ -27,7 +27,6 @@
           <span class="brand-logo-text">
             <span class="brand-name-main" style="color: #ffffff;">JOB</span>
             <span class="brand-name-accent" style="background: linear-gradient(135deg, #60a5fa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PORTAL</span>
-            <span class="brand-name-dot">.</span>
           </span>
         </a>
         <div class="login-intro-body">
@@ -94,7 +93,9 @@
 
           <p class="login-switch-prompt">
             Chưa có tài khoản?
-            <a th:href="@{/register}" href="register.html" class="login-switch-link">Đăng ký ngay</a>
+            <a th:href="@{/register}" href="register.html" class="login-switch-link">Đăng ký Sinh viên</a>
+            ·
+            <a th:href="@{/employer/register}" class="login-switch-link">Đăng ký Nhà tuyển dụng</a>
           </p>
 
           <div class="login-return-box">

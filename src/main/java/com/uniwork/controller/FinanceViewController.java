@@ -8,6 +8,7 @@ import com.uniwork.entity.User;
 import com.uniwork.repository.FinanceTransactionRepository;
 import com.uniwork.repository.ServicePackageRepository;
 import com.uniwork.service.EmployerService;
+import com.uniwork.service.FinanceTransactionService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -32,6 +33,7 @@ public class FinanceViewController {
     private final ServicePackageRepository servicePackageRepository;
     private final FinanceTransactionRepository financeTransactionRepository;
     private final EmployerService employerService;
+    private final FinanceTransactionService financeTransactionService;
 
     private String formatVnd(long amount) {
         NumberFormat nf = NumberFormat.getInstance(new Locale("vi", "VN"));
@@ -53,19 +55,17 @@ public class FinanceViewController {
         Employer employer = employerService.getOrCreateEmployerForUser(user);
         List<ServicePackage> activePackages = servicePackageRepository.findByActiveTrueOrderByPriceAsc();
         List<FinanceTransaction> transactions = financeTransactionRepository.findByEmployerIdOrderByCreatedAtDesc(employer.getId());
-        List<FinanceTransaction> approvedTx = financeTransactionRepository.findByEmployerIdAndStatusOrderByProcessedAtDesc(employer.getId(), "APPROVED");
-
-        FinanceTransaction currentTx = approvedTx.isEmpty() ? null : approvedTx.get(0);
-        ServicePackage activePkg = (currentTx != null) ? currentTx.getServicePackage() : null;
+        FinanceTransactionService.EmployerSubscriptionSummary sub =
+                financeTransactionService.getEmployerSubscriptionSummary(employer.getId());
 
         model.addAttribute("employer", employer);
         model.addAttribute("packages", activePackages);
         model.addAttribute("transactions", transactions);
-        model.addAttribute("activePackageName", currentTx != null ? currentTx.getPackageName() : "Chưa đăng ký gói");
-        model.addAttribute("remainingQuota", activePkg != null ? activePkg.getJobQuota() : 0);
-        model.addAttribute("expiryDate", (currentTx != null && activePkg != null && currentTx.getProcessedAt() != null)
-                ? currentTx.getProcessedAt().plusDays(activePkg.getDurationDays()).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                : "—");
+        model.addAttribute("activePackageName", sub.packageName());
+        model.addAttribute("remainingQuota", sub.remainingQuota());
+        model.addAttribute("totalQuota", sub.totalQuota());
+        model.addAttribute("packageExpired", sub.expired());
+        model.addAttribute("expiryDate", sub.expiryDateText());
 
         return "employer/finance";
     }

@@ -2,6 +2,7 @@ package com.uniwork.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
 
 import java.time.LocalDateTime;
 
@@ -31,6 +32,7 @@ public class FinanceTransaction {
     @JoinColumn(name = "package_id")
     private ServicePackage servicePackage;
 
+    @Nationalized
     @Column(nullable = false, length = 120)
     private String packageName;
 
@@ -41,6 +43,7 @@ public class FinanceTransaction {
     @Column(nullable = false, length = 20)
     private String status = "PENDING"; // PENDING, APPROVED, REJECTED
 
+    @Nationalized
     @Column(length = 255)
     private String note;
 

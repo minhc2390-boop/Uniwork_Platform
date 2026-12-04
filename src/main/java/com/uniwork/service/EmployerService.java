@@ -2,15 +2,18 @@ package com.uniwork.service;
 
 import com.uniwork.entity.Employer;
 import com.uniwork.entity.User;
+import com.uniwork.dto.EmployerRegisterDTO;
 
 import java.util.List;
 import java.util.Optional;
 
 /**
  * Service quản lý thông tin Nhà Tuyển Dụng / Doanh nghiệp
+ * 
  * @author Hùng Anh - Company Admin Portal (Phần Tin Tuyển Dụng)
  */
 public interface EmployerService {
+    Employer registerEmployerAccount(EmployerRegisterDTO dto);
 
     Optional<Employer> findByUserId(Long userId);
 

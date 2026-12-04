@@ -1,5 +1,6 @@
 package com.uniwork.interceptor;
 
+import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,26 +14,48 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 @Component
 @Slf4j
-
 public class AuthInterceptor implements HandlerInterceptor {
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handle) throws Exception {
+    public boolean preHandle(HttpServletRequest request,
+            HttpServletResponse response,
+            Object handler)
+            throws Exception {
+        String contextPath = request.getContextPath();
+        String path = request.getRequestURI().substring(contextPath.length());
+
+        // bỏ qua đường dẫn đăng ký nhà tuyển dụng công khai
+        if ("/employer/register".equals(path)) {
+            return true;
+        }
         HttpSession session = request.getSession();
         User currentUser = (User) session.getAttribute("currentUser");
 
-        // chưa đăng nhập, chặn lại và đưa về login
+        // chưa đăng nhập => lưu URL định vào rồi đẩy về login
         if (currentUser == null) {
-            String requestUri = request.getRequestURI();
-            log.warn("Truy cập trái phép vào URI: {} -> Chuyển hướng về /login", requestUri);
-
-            // lưu lại đường dẫn người dùng đang muốn vào sau khi login xong có thể mở lại
-            session.setAttribute("redirectAfterLogin", requestUri);
-
-            // chuyển hướng về trang đăng nhập
-            response.sendRedirect(request.getContextPath() + "/login");
-            return false; // chặn không cho request đi tiếp vào controller
+            log.warn("Truy cập chưa đăng nhập vào URI: {} -> Chuyển hướng về /login", path);
+            session.setAttribute("redirectAfterLogin", request.getRequestURI());
+            response.sendRedirect(contextPath + "/login");
+            return false;
         }
-        // nếu đăng nhập rồi cho phép đi tiếp vào controller
+
+        // đã đăng nhập -> kiểm tra đúng vai trò theo vùng URL
+
+        Role role = currentUser.getRole();
+
+        if (path.startsWith("/admin") && role != Role.SUPER_ADMIN) {
+            log.warn("User '{}' (role={}) cố truy cập khu Super Admin: {}", currentUser.getUsername(), role, path);
+            response.sendRedirect(contextPath + "/access-denied");
+            return false;
+        }
+        ;
+
+        if (path.startsWith("/employer")
+                && role != Role.COMPANY_ADMIN
+                && role != Role.SUPER_ADMIN) {
+            log.warn("User '{}' (role={}) cố truy cập khu Nhà tuyển dụng: {}", currentUser.getUsername(), role, path);
+            response.sendRedirect(contextPath + "/access-denied");
+            return false;
+        }
         return true;
     }
 }

@@ -41,7 +41,7 @@
                 <div class="col-12 col-md-4">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label">Tổng Tài Khoản Doanh Nghiệp</div>
-                        <div class="stat-kpi-value" th:text="${totalCount}">9</div>
+                        <div class="stat-kpi-value" th:text="${totalCount}">0</div>
                         <p class="stat-kpi-desc">Đại diện tuyển dụng tại TP. Cần Thơ</p>
                     </div>
                 </div>
@@ -49,7 +49,7 @@
                 <div class="col-12 col-md-4">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-success);">Đang Hoạt Động (ACTIVE)</div>
-                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeCount}">8</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeCount}">0</div>
                         <p class="stat-kpi-desc">Có quyền đăng nhập và đăng tin tuyển dụng</p>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                 <div class="col-12 col-md-4">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-danger);">Đang Bị Khóa (LOCKED)</div>
-                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${lockedCount}">1</div>
+                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${lockedCount}">0</div>
                         <p class="stat-kpi-desc">Đình chỉ quyền truy cập vào cổng tuyển dụng</p>
                     </div>
                 </div>
@@ -70,15 +70,15 @@
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <a th:href="@{/admin/users/companies(status='ALL', keyword=${keyword})}" class="admin-filter-pill"
                                th:classappend="${currentStatus == 'ALL' ? 'active' : ''}">
-                                Tất cả (<span th:text="${totalCount}">9</span>)
+                                Tất cả (<span th:text="${totalCount}">0</span>)
                             </a>
                             <a th:href="@{/admin/users/companies(status='ACTIVE', keyword=${keyword})}" class="admin-filter-pill"
                                th:classappend="${currentStatus == 'ACTIVE' ? 'active' : ''}">
-                                Hoạt động (<span th:text="${activeCount}">8</span>)
+                                Hoạt động (<span th:text="${activeCount}">0</span>)
                             </a>
                             <a th:href="@{/admin/users/companies(status='LOCKED', keyword=${keyword})}" class="admin-filter-pill"
                                th:classappend="${currentStatus == 'LOCKED' ? 'active' : ''}">
-                                Đã khóa (<span th:text="${lockedCount}">1</span>)
+                                Đã khóa (<span th:text="${lockedCount}">0</span>)
                             </a>
                         </div>
 

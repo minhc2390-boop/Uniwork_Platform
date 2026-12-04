@@ -20,25 +20,57 @@
             </div>
 
             <!-- Thẻ Trạng thái tài khoản hiện tại (100% từ DB) -->
-            <div class="portal-card mb-4 bg-white border shadow-sm">
+            <div class="portal-card mb-4 shadow-sm rounded-4" style="background: linear-gradient(135deg, #F8FAFF 0%, #FFFFFF 65%, #EFF6FF 100%); border: 1.5px solid #BFDBFE;">
                 <div class="portal-card-body p-4">
-                    <div class="row align-items-center g-3">
-                        <div class="col-12 col-md-3">
-                            <div class="text-secondary small fw-semibold">Gói Dịch Vụ Đang Dùng</div>
-                            <div class="h5 fw-bold text-primary mb-0 mt-1" th:text="${activePackageName}">Chưa đăng ký gói</div>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-4 mb-4 border-bottom">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-4 text-white shadow-sm flex-shrink-0"
+                                 style="width: 58px; height: 58px; background: linear-gradient(135deg, #102B50, #1D4ED8);">
+                                <i class="bi bi-gem fs-3"></i>
+                            </div>
+                            <div>
+                                <div class="text-secondary fw-semibold mb-1" style="font-size: 13.5px;">Gói Dịch Vụ Đang Dùng</div>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <span class="fw-bold text-primary" style="font-size: 1.65rem; line-height: 1.2;" th:text="${activePackageName}">Chưa đăng ký gói</span>
+                                    <span th:if="${totalQuota != null and totalQuota > 0 and (packageExpired == null or !packageExpired)}"
+                                          class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-1">
+                                        Đang kích hoạt
+                                    </span>
+                                    <span th:if="${packageExpired != null and packageExpired}"
+                                          class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle px-3 py-1">
+                                        Đã hết hạn
+                                    </span>
+                                    <span th:if="${totalQuota == null or totalQuota == 0}"
+                                          class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-1">
+                                        Chưa có gói hiệu lực
+                                    </span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-12 col-md-3">
-                            <div class="text-secondary small fw-semibold">Lượt Đăng Tin Theo Gói</div>
-                            <div class="h4 fw-bold text-dark mb-0 mt-1" th:text="${remainingQuota + ' lượt'}">0 lượt</div>
+
+                        <a href="#packagesSection" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm">
+                            <i class="bi bi-arrow-up-circle me-1"></i>Xem gói dịch vụ
+                        </a>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <div class="p-4 rounded-4 bg-white border shadow-sm h-100">
+                                <div class="text-secondary fw-semibold mb-2" style="font-size: 13.5px;">
+                                    <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Lượt Đăng Tin Còn Lại
+                                </div>
+                                <div class="fw-bold text-dark" style="font-size: 1.85rem; line-height: 1.2;"
+                                     th:text="${totalQuota != null and totalQuota > 0 ? remainingQuota + ' / ' + totalQuota + ' lượt' : remainingQuota + ' lượt'}">0 lượt</div>
+                            </div>
                         </div>
-                        <div class="col-12 col-md-3">
-                            <div class="text-secondary small fw-semibold">Thời Hạn Sử Dụng</div>
-                            <div class="h5 fw-bold text-dark mb-0 mt-1" th:text="${expiryDate}">—</div>
-                        </div>
-                        <div class="col-12 col-md-3 text-md-end">
-                            <a href="#packagesSection" class="btn btn-primary rounded-pill px-3 py-2 fw-bold shadow-sm">
-                                <i class="bi bi-arrow-up-circle me-1"></i>Xem gói dịch vụ
-                            </a>
+
+                        <div class="col-12 col-md-6">
+                            <div class="p-4 rounded-4 bg-white border shadow-sm h-100">
+                                <div class="text-secondary fw-semibold mb-2" style="font-size: 13.5px;">
+                                    <i class="bi bi-calendar-check-fill text-primary me-1"></i>Thời Hạn Sử Dụng
+                                </div>
+                                <div class="fw-bold text-dark" style="font-size: 1.65rem; line-height: 1.2;" th:text="${expiryDate}">—</div>
+                            </div>
                         </div>
                     </div>
                 </div>

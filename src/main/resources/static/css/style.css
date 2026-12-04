@@ -3546,3 +3546,40 @@ a.footer-link:hover {
     overflow: hidden;
 }
 
+.auth-role-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.auth-role-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.auth-role-tab:hover {
+    color: #102B50;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-role-tab.is-active {
+    background-color: #102B50;
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(16, 43, 80, 0.2);
+}
+
+

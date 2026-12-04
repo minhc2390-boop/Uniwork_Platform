@@ -45,7 +45,7 @@
             </p>
             <div class="hero-actions">
               <a th:href="@{/jobs}" href="jobs.html" class="btn btn-white"><i data-lucide="search" style="width:16px;height:16px;margin-right:6px;"></i> Khám phá việc làm</a>
-              <a th:href="@{/employer/jobs}" class="btn btn-outline-white">Dành cho nhà tuyển dụng <i data-lucide="arrow-right" style="width:16px;height:16px;margin-left:6px;"></i></a>
+              <a th:href="${session.currentUser == null} ? @{/employer/register} : @{/employer/jobs}" class="btn btn-outline-white">Dành cho nhà tuyển dụng <i data-lucide="arrow-right" style="width:16px;height:16px;margin-left:6px;"></i></a>
             </div>
             <!-- Trusted Logos (Chỉ hiển thị doanh nghiệp thật từ DB) -->
             <div class="hero-trusted" th:if="${featuredEmployers != null and not #lists.isEmpty(featuredEmployers)}">
@@ -220,7 +220,7 @@
 
         <div th:if="${featuredEmployers == null or #lists.isEmpty(featuredEmployers)}" class="text-center reveal" style="padding: 36px 20px; background: #fff; border-radius: 14px; border: 1px solid #e2e8f0;">
           <p style="color: #64748b; margin-bottom: 14px;">Chưa có doanh nghiệp nào đăng ký trên hệ thống.</p>
-          <a th:href="@{/register}" class="btn btn-outline btn-sm">Đăng ký tài khoản doanh nghiệp</a>
+          <a th:href="@{/employer/register}" class="btn btn-outline btn-sm">Đăng ký tài khoản doanh nghiệp</a>
         </div>
 
         <div class="companies-grid" th:if="${featuredEmployers != null and not #lists.isEmpty(featuredEmployers)}">
@@ -358,7 +358,7 @@
           <div class="employer-content">
             <h2 class="employer-title">Tìm kiếm nhân tài phù hợp cho doanh nghiệp?</h2>
             <p class="employer-desc">Kết nối với ứng viên tiềm năng và mở rộng đội ngũ của bạn với công cụ quản lý và tuyển dụng thông minh hàng đầu.</p>
-            <a th:href="@{/register}" href="register.html" class="btn btn-white"><i data-lucide="plus-circle" style="width:16px;height:16px;margin-right:6px;"></i> Đăng tin tuyển dụng</a>
+            <a th:href="${session.currentUser != null and session.currentUser.role.name() == 'COMPANY_ADMIN'} ? @{/employer/jobs/create} : @{/employer/register}" class="btn btn-white"><i data-lucide="plus-circle" style="width:16px;height:16px;margin-right:6px;"></i> Đăng tin tuyển dụng</a>
           </div>
           <div class="employer-image-box">
             <img th:src="@{/images/employer-hero.jpg}" src="images/employer-hero.jpg" alt="Đội ngũ nhân sự doanh nghiệp đang tuyển dụng và phỏng vấn ứng viên" class="employer-img" loading="lazy">

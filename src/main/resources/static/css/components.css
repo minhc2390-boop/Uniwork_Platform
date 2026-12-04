@@ -569,7 +569,10 @@
   border-radius: 0 12px 12px 0;
 }
 
-.u025-f.is-up .u025-line .g {
+.u025-f.is-up .u025-line .g,
+.u025-in:focus ~ .u025-line .g,
+.u025-in:-webkit-autofill ~ .u025-line .g,
+.u025-in:autofill ~ .u025-line .g {
   border-top-color: transparent !important;
 }
 
@@ -602,11 +605,15 @@
   transition: transform 0.35s var(--ux-ease), color 0.3s var(--ux-ease);
 }
 
-.u025-f.is-up .u025-lab {
+.u025-f.is-up .u025-lab,
+.u025-in:focus ~ .u025-lab,
+.u025-in:-webkit-autofill ~ .u025-lab,
+.u025-in:autofill ~ .u025-lab {
   transform: translate(0, -25px) scale(0.82);
   color: var(--ux-ink-2, #64748b);
   font-weight: 650;
   background: var(--ux-surface, #ffffff);
+  z-index: 2;
 }
 
 .u025-f.is-focus .u025-lab {
@@ -617,7 +624,10 @@
   color: var(--ux-danger, #ef4444);
 }
 
-.u025-f.is-up .u025-in {
+.u025-f.is-up .u025-in,
+.u025-in:focus,
+.u025-in:-webkit-autofill,
+.u025-in:autofill {
   padding-top: 2px;
 }
 
@@ -766,6 +776,26 @@
   background-color: #FFFFFF;
   color: #172033;
   color-scheme: light;
+}
+
+@keyframes u025-autofill-start {
+  from {}
+  to {}
+}
+
+@keyframes u025-autofill-cancel {
+  from {}
+  to {}
+}
+
+.u025-in:-webkit-autofill {
+  animation-name: u025-autofill-start;
+  animation-duration: 0.01s;
+}
+
+.u025-in:not(:-webkit-autofill) {
+  animation-name: u025-autofill-cancel;
+  animation-duration: 0.01s;
 }
 
 .login-card-standalone .u025-in:-webkit-autofill,

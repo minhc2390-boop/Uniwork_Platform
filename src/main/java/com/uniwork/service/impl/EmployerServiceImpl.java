@@ -1,10 +1,13 @@
 package com.uniwork.service.impl;
 
+import com.uniwork.dto.EmployerRegisterDTO;
 import com.uniwork.entity.Employer;
+import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
 import com.uniwork.exception.ResourceNotFoundException;
 import com.uniwork.repository.EmployerRepository;
 import com.uniwork.service.EmployerService;
+import com.uniwork.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -15,6 +18,7 @@ import java.util.Optional;
 
 /**
  * Xử lý nghiệp vụ Doanh nghiệp / Nhà tuyển dụng
+ * 
  * @author Hùng Anh - Company Admin Portal (Phần Tin Tuyển Dụng)
  */
 @Service
@@ -24,6 +28,65 @@ import java.util.Optional;
 public class EmployerServiceImpl implements EmployerService {
 
     private final EmployerRepository employerRepository;
+    private final UserService userService;
+
+    @Override
+    public Employer registerEmployerAccount(EmployerRegisterDTO dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Dữ liệu đăng ký không hợp lệ");
+        }
+        String fullName = requireNonBlank(dto.getFullName(), "Vui lòng nhập họ và tên người đại diện!");
+        String username = requireNonBlank(dto.getUsername(), "Vui lòng nhập tên đăng nhập!");
+        String email = requireNonBlank(dto.getEmail(), "Vui lòng nhập email đăng nhập!").toLowerCase();
+        String password = dto.getPassword();
+        String companyName = requireNonBlank(dto.getCompanyName(), "Vui lòng nhập tên doanh nghiệp!");
+        String address = requireNonBlank(dto.getAddress(), "Vui lòng nhập địa chỉ doanh nghiệp!");
+
+        if (password == null || password.length() < 6) {
+            throw new IllegalArgumentException("Mật khẩu phải có ít nhất 6 ký tự!");
+        }
+        if (!password.equals(dto.getConfirmPassword())) {
+            throw new IllegalArgumentException("Mật khẩu xác nhận không trùng khớp!");
+        }
+
+        // Tạo tài khoản User với vai trò COMPANY_ADMIN
+        User newUser = User.builder()
+                .fullName(fullName)
+                .username(username)
+                .email(email)
+                .phone(trimToNull(dto.getPhone()))
+                .password(password)
+                .role(Role.COMPANY_ADMIN)
+                .active(true)
+                .build();
+        User savedUser = userService.registerUser(newUser);
+
+        // tạo hồ sơ doanh nghiệp ở trạng thái PENDING chờ Admin tổng duyệt
+        String contactEmail = trimToNull(dto.getContactEmail());
+        String contactPhone = trimToNull(dto.getContactPhone());
+        String companyDesc = trimToNull(dto.getCompanyDescription());
+
+        Employer employer = Employer.builder()
+                .companyName(companyName)
+                .address(address)
+                .website(trimToNull(dto.getWebsite()))
+                .contactEmail(contactEmail != null ? contactEmail.toLowerCase() : savedUser.getEmail())
+                .contactPhone(contactPhone != null ? contactPhone : savedUser.getPhone())
+                .description(companyDesc != null ? companyDesc
+                        : "Đơn vị tuyển dụng sinh viên làm thêm và thực tập tại TP. Cần Thơ")
+                .status("PENDING")
+                .user(savedUser)
+                .build();
+        Employer savedEmployer = employerRepository.save(employer);
+
+        // gắn 2 chiều để user.getCompany() dùng được
+        savedUser.setCompany(savedEmployer);
+        userService.saveUser(savedUser);
+
+        log.info("Đã tiếp nhận hồ sơ đăng ký Nhà tuyển dụng '{}' (Employer ID: {}, trạng thái PENDING)",
+                savedEmployer.getCompanyName(), savedEmployer.getId());
+        return savedEmployer;
+    }
 
     @Override
     @Transactional(readOnly = true)
@@ -48,6 +111,7 @@ public class EmployerServiceImpl implements EmployerService {
                             .status("APPROVED")
                             .user(user)
                             .build();
+
                     return employerRepository.save(newEmployer);
                 });
     }
@@ -83,15 +147,17 @@ public class EmployerServiceImpl implements EmployerService {
     public Employer approveEmployer(Long id) {
         Employer employer = getEmployerById(id);
         employer.setStatus("APPROVED");
-        log.info("Super Admin đã DUYỆT hồ sơ doanh nghiệp: {} (ID: {})", employer.getCompanyName(), id);
-        return employerRepository.save(employer);
+        Employer approved = employerRepository.save(employer);
+
+        log.info("Super Admin đã duyệt hồ sơ của doanh nghiệp: {} (ID: {})", approved.getCompanyName(), id);
+        return approved;
     }
 
     @Override
     public Employer lockEmployer(Long id) {
         Employer employer = getEmployerById(id);
         employer.setStatus("LOCKED");
-        log.warn("Super Admin đã KHÓA doanh nghiệp vi phạm / nghi đa cấp: {} (ID: {})", employer.getCompanyName(), id);
+        log.warn("Super Admin đã khóa doanh nghiệp vi phạm / nghi đa cấp: {} (ID: {})", employer.getCompanyName(), id);
         return employerRepository.save(employer);
     }
 
@@ -99,7 +165,7 @@ public class EmployerServiceImpl implements EmployerService {
     public Employer unlockEmployer(Long id) {
         Employer employer = getEmployerById(id);
         employer.setStatus("APPROVED");
-        log.info("Super Admin đã MỞ KHÓA doanh nghiệp: {} (ID: {})", employer.getCompanyName(), id);
+        log.info("Super Admin đã mở khóa doanh nghiệp: {} (ID: {})", employer.getCompanyName(), id);
         return employerRepository.save(employer);
     }
 
@@ -113,5 +179,21 @@ public class EmployerServiceImpl implements EmployerService {
     @Transactional(readOnly = true)
     public long countTotalEmployers() {
         return employerRepository.count();
+    }
+
+    private String requireNonBlank(String value, String message) {
+        String cleaned = trimToNull(value);
+        if (cleaned == null) {
+            throw new IllegalArgumentException(message);
+        }
+        return cleaned;
+    }
+
+    private String trimToNull(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 }

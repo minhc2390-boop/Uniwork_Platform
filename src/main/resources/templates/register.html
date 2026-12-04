@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" th:href="@{/css/style.css}" href="css/style.css">
-  <link rel="stylesheet" th:href="@{/css/components.css}" href="css/components.css">
-  <script th:src="@{/js/components.js}" src="js/components.js" defer></script>
+  <link rel="stylesheet" th:href="@{/css/style.css(v='20261203')}" href="css/style.css">
+  <link rel="stylesheet" th:href="@{/css/components.css(v='20261201')}" href="css/components.css">
+  <script th:src="@{/js/components.js(v='20261201')}" src="js/components.js" defer></script>
 </head>
 <body class="login-full-page">
   <div class="login-page-overlay">
@@ -27,7 +27,6 @@
           <span class="brand-logo-text">
             <span class="brand-name-main" style="color: #ffffff;">JOB</span>
             <span class="brand-name-accent" style="background: linear-gradient(135deg, #60a5fa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PORTAL</span>
-            <span class="brand-name-dot">.</span>
           </span>
         </a>
         <div class="login-intro-body">
@@ -58,6 +57,11 @@
           <div class="login-card-header">
             <h2 class="login-form-title">Tạo tài khoản mới</h2>
             <p class="login-form-subtitle">Tham gia JOB PORTAL để khám phá những cơ hội nghề nghiệp.</p>
+          </div>
+
+          <div class="auth-role-tabs" role="tablist" aria-label="Loại tài khoản đăng ký">
+            <a th:href="@{/register}" class="auth-role-tab is-active" aria-current="page">Sinh viên tìm việc</a>
+            <a th:href="@{/employer/register}" class="auth-role-tab">Nhà tuyển dụng / Doanh nghiệp</a>
           </div>
 
           <!-- Thông báo lỗi hoặc thành công -->
@@ -104,10 +108,11 @@
 
             <div class="form-group">
               <label class="form-label" for="regRole" style="font-size: 13px; font-weight: 600; color: #202B3C; margin-bottom: 4px; display: block;">Vai trò tài khoản</label>
-              <select id="regRole" name="role" class="form-control" required style="height: 52px; border-radius: 12px; border: 1.5px solid #CBD5E1; font-family: 'Inter', sans-serif; font-size: 14.5px;">
+              <select id="regRole" name="role" class="form-control" th:attr="data-employer-url=@{/employer/register}" required style="height: 52px; border-radius: 12px; border: 1.5px solid #CBD5E1; font-family: 'Inter', sans-serif; font-size: 14.5px;">
                 <option value="STUDENT" th:selected="${role == null or role == 'STUDENT'}">Tôi là Sinh viên tìm việc</option>
                 <option value="COMPANY_ADMIN" th:selected="${role == 'COMPANY_ADMIN'}">Tôi là Doanh nghiệp / Quán cafe tuyển dụng</option>
               </select>
+              <small style="font-size: 12px; color: #64748B;">Chọn <strong>Doanh nghiệp</strong> sẽ mở <a th:href="@{/employer/register}" style="color: #1D4ED8; font-weight: 600;">form hồ sơ Nhà tuyển dụng &amp; đăng tin đầu tiên</a>.</small>
             </div>
 
             <div class="form-row-2">
@@ -149,5 +154,18 @@
       </div>
     </div>
   </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var roleSelect = document.getElementById('regRole');
+      if (roleSelect) {
+        roleSelect.addEventListener('change', function () {
+          if (this.value === 'COMPANY_ADMIN') {
+            var targetUrl = this.getAttribute('data-employer-url') || '/employer/register';
+            window.location.href = targetUrl;
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>

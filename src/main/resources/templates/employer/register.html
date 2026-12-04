@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Nhà Tuyển Dụng - Job Portal</title>
+    <!-- Google Fonts thống nhất Manrope & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css(v='20261203')}" href="../../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/components.css(v='20261201')}" href="../../static/css/components.css">
+    <style>
+        .employer-register-wrapper {
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: start;
+            gap: 36px;
+        }
+
+        .employer-intro-sticky {
+            position: sticky;
+            top: 32px;
+            padding-top: 8px;
+            padding-right: 8px;
+        }
+
+        .employer-intro-sticky .login-headline {
+            font-size: clamp(28px, 2.75vw, 40px);
+            max-width: 100%;
+            line-height: 1.24;
+        }
+
+        @media (min-width: 520px) {
+            .emp-headline-line {
+                white-space: nowrap;
+            }
+        }
+
+        .employer-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(96, 165, 250, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #BFDBFE;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 18px;
+            width: fit-content;
+        }
+
+        .employer-register-card {
+            max-width: 720px;
+            padding: 36px 36px 32px;
+        }
+
+        .emp-alert-error,
+        .emp-alert-success,
+        .emp-notice-pending {
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .emp-alert-error {
+            background-color: #FEE2E2;
+            color: #B91C1C;
+            border: 1px solid #FCA5A5;
+        }
+
+        .emp-alert-success {
+            background-color: #DCFCE7;
+            color: #15803D;
+            border: 1px solid #86EFAC;
+        }
+
+        .emp-notice-pending {
+            background-color: #EFF6FF;
+            color: #1E3A8A;
+            border: 1px solid #BFDBFE;
+        }
+
+        .emp-section-block {
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 18px 18px 16px;
+            background-color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .emp-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 10px;
+        }
+
+        .emp-section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: #102B50;
+            margin: 0;
+        }
+
+        .emp-section-tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1D4ED8;
+            background-color: #DBEAFE;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .emp-required {
+            color: #DC2626;
+            margin-left: 2px;
+        }
+
+        .login-main-form textarea.emp-textarea {
+            height: auto;
+            min-height: 92px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .login-main-form select.form-control {
+            appearance: auto;
+            cursor: pointer;
+        }
+
+        .emp-field-hint {
+            font-size: 12px;
+            color: #DC2626;
+            font-weight: 600;
+        }
+
+        .emp-field-hint[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 1100px) {
+            .employer-register-wrapper {
+                grid-template-columns: 0.9fr 1.1fr;
+                gap: 24px;
+            }
+
+            .employer-register-card {
+                padding: 28px 24px;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .employer-register-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .employer-intro-sticky {
+                position: static;
+            }
+
+            .employer-register-card {
+                max-width: 680px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .login-page-overlay {
+                padding: 20px 14px;
+            }
+
+            .employer-register-card {
+                padding: 24px 16px;
+            }
+
+            .emp-section-block {
+                padding: 14px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login-full-page">
+    <div class="login-page-overlay">
+        <div class="login-content-wrapper employer-register-wrapper">
+            <div class="login-intro-col employer-intro-sticky">
+                <a th:href="@{/}" href="../../static/index.html" class="brand-logo login-main-logo"
+                    style="margin-bottom:24px;">
+                    <span class="brand-logo-symbol"
+                        style="background: linear-gradient(135deg, #1e40af, #3b82f6); box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);">
+                        <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2.5" ry="2.5"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            <circle cx="12" cy="12" r="1.5" fill="#f59e0b" stroke="none"></circle>
+                        </svg>
+                    </span>
+                    <span class="brand-logo-text">
+                        <span class="brand-name-main" style="color: #ffffff;">JOB</span>
+                        <span class="brand-name-accent"
+                            style="background: linear-gradient(135deg, #60a5fa, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PORTAL</span>
+                    </span>
+                </a>
+
+                <div class="login-intro-body">
+                    <span class="employer-badge-pill">Cổng Nhà Tuyển Dụng • Cần Thơ</span>
+                    <h1 class="login-headline"><span class="emp-headline-line">Tuyển sinh viên nhanh.</span><br><span class="emp-headline-line">Đúng ca làm việc.</span></h1>
+                    <p class="login-subtext">Khởi tạo tài khoản doanh nghiệp và gửi hồ sơ xác minh để Super Admin phê duyệt nhanh chóng.</p>
+                    <div class="login-points-stack">
+                        <div class="login-point-item">
+                            <span class="login-point-bar"></span>
+                            <span>Tiếp cận sinh viên tìm việc part-time &amp; thực tập tại Cần Thơ.</span>
+                        </div>
+                        <div class="login-point-item">
+                            <span class="login-point-bar"></span>
+                            <span>Hồ sơ được Super Admin xét duyệt minh bạch, nhanh chóng.</span>
+                        </div>
+                        <div class="login-point-item">
+                            <span class="login-point-bar"></span>
+                            <span>Sau khi được duyệt, chọn gói dịch vụ phù hợp để bắt đầu đăng tin tuyển dụng.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-intro-footer">
+                    <p>© 2026 JOB PORTAL. ALL RIGHTS RESERVED.</p>
+                </div>
+            </div>
+
+            <div class="login-form-col">
+                <div class="register-card-standalone employer-register-card">
+                    <div class="login-card-header">
+                        <h2 class="login-form-title">Đăng ký tài khoản Doanh nghiệp</h2>
+                        <p class="login-form-subtitle">Điền thông tin người đại diện và hồ sơ đơn vị tuyển dụng trên sàn
+                            Job Portal.</p>
+                    </div>
+
+                    <div class="auth-role-tabs" role="tablist" aria-label="Loại tài khoản đăng ký">
+                        <a th:href="@{/register}" class="auth-role-tab">Sinh viên tìm việc</a>
+                        <a th:href="@{/employer/register}" class="auth-role-tab is-active" aria-current="page">Nhà tuyển dụng / Doanh nghiệp</a>
+                    </div>
+
+                    <div class="emp-notice-pending">
+                        Sau khi gửi hồ sơ, tài khoản doanh nghiệp sẽ ở trạng thái <strong>PENDING</strong> chờ Super
+                        Admin phê duyệt. Sau khi được duyệt, doanh nghiệp cần đăng ký gói dịch vụ để đăng tin tuyển dụng.
+                    </div>
+
+                    <div th:if="${error}" class="emp-alert-error" th:text="${error}"></div>
+                    <div th:if="${success}" class="emp-alert-success" th:text="${success}"></div>
+
+                    <form class="login-main-form" th:action="@{/employer/register}" th:object="${employerRegisterDTO}"
+                        method="post" id="employerRegisterForm" autocomplete="off">
+                        <!-- Phần 1: Tài khoản người đại diện -->
+                        <div class="emp-section-block">
+                            <div class="emp-section-header">
+                                <h3 class="emp-section-title">1. Thông tin người đại diện</h3>
+                                <span class="emp-section-tag">COMPANY_ADMIN</span>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="empFullName">Họ và tên<span
+                                            class="emp-required">*</span></label>
+                                    <input type="text" id="empFullName" th:field="*{fullName}" class="form-control"
+                                        placeholder="Nguyễn Văn A" required autocomplete="name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="empUsername">Tên đăng nhập<span
+                                            class="emp-required">*</span></label>
+                                    <input type="text" id="empUsername" th:field="*{username}" class="form-control"
+                                        placeholder="highlandscantho" required autocomplete="username">
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="empEmail">Email đăng nhập<span
+                                            class="emp-required">*</span></label>
+                                    <input type="email" id="empEmail" th:field="*{email}" class="form-control"
+                                        placeholder="hr@congty.vn" required autocomplete="email">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="empPhone">Số điện thoại</label>
+                                    <input type="text" id="empPhone" th:field="*{phone}" class="form-control"
+                                        placeholder="0901234567" autocomplete="tel">
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="empPassword">Mật khẩu<span
+                                            class="emp-required">*</span></label>
+                                    <input type="password" id="empPassword" th:field="*{password}" class="form-control"
+                                        placeholder="Tối thiểu 6 ký tự" minlength="6" required
+                                        autocomplete="new-password">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="empConfirmPassword">Xác nhận mật khẩu<span
+                                            class="emp-required">*</span></label>
+                                    <input type="password" id="empConfirmPassword" th:field="*{confirmPassword}"
+                                        class="form-control" placeholder="Nhập lại mật khẩu" minlength="6" required
+                                        autocomplete="new-password">
+                                </div>
+                            </div>
+                            <div id="passwordMismatchHint" class="emp-field-hint" role="alert" hidden>Mật khẩu xác nhận
+                                chưa trùng khớp.</div>
+                        </div>
+
+                        <!-- Phần 2: Hồ sơ doanh nghiệp -->
+                        <div class="emp-section-block">
+                            <div class="emp-section-header">
+                                <h3 class="emp-section-title">2. Hồ sơ doanh nghiệp / Cửa hàng</h3>
+                                <span class="emp-section-tag">Chờ duyệt</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="empCompanyName">Tên doanh nghiệp / Quán / Đơn vị tuyển
+                                    dụng<span class="emp-required">*</span></label>
+                                <input type="text" id="empCompanyName" th:field="*{companyName}" class="form-control"
+                                    placeholder="VD: Highlands Coffee Ninh Kiều" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="empCompanyAddress">Địa chỉ trụ sở / Cơ sở chính<span
+                                        class="emp-required">*</span></label>
+                                <input type="text" id="empCompanyAddress" th:field="*{address}" class="form-control"
+                                    placeholder="VD: Số 12 Đường 30/4, P. Xuân Khánh, Q. Ninh Kiều, TP. Cần Thơ"
+                                    required>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="empContactEmail">Email liên hệ tuyển dụng</label>
+                                    <input type="email" id="empContactEmail" th:field="*{contactEmail}"
+                                        class="form-control" placeholder="Để trống sẽ dùng email đăng nhập">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="empContactPhone">Hotline tuyển dụng</label>
+                                    <input type="text" id="empContactPhone" th:field="*{contactPhone}"
+                                        class="form-control" placeholder="Để trống sẽ dùng SĐT đại diện">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="empWebsite">Website / Fanpage</label>
+                                <input type="text" id="empWebsite" th:field="*{website}" class="form-control"
+                                    placeholder="https://congty.vn (không bắt buộc)">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="empCompanyDesc">Giới thiệu ngắn về đơn vị</label>
+                                <textarea id="empCompanyDesc" th:field="*{companyDescription}"
+                                    class="form-control emp-textarea" rows="3"
+                                    placeholder="Mô tả lĩnh vực hoạt động, văn hóa làm việc, môi trường dành cho sinh viên..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 2px;">
+                            <label class="form-checkbox-label">
+                                <input type="checkbox" id="empTerms" required checked>
+                                <span>Tôi xác nhận thông tin doanh nghiệp là chính xác và đồng ý với Điều khoản sử
+                                    dụng</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="login-btn-submit">GỬI HỒ SƠ ĐĂNG KÝ DOANH NGHIỆP</button>
+                    </form>
+
+                    <p class="login-switch-prompt">
+                        Bạn là sinh viên tìm việc?
+                        <a th:href="@{/register}" class="login-switch-link">Đăng ký tài khoản cá nhân</a>
+                    </p>
+
+                    <p class="login-switch-prompt" style="margin-top: 8px;">
+                        Đã có tài khoản doanh nghiệp?
+                        <a th:href="@{/login}" class="login-switch-link">Đăng nhập ngay</a>
+                    </p>
+
+                    <div class="login-return-box">
+                        <a th:href="@{/}" class="login-return-link">Quay về Trang chủ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var passwordInput = document.getElementById('empPassword');
+            var confirmPasswordInput = document.getElementById('empConfirmPassword');
+            var passwordMismatchHint = document.getElementById('passwordMismatchHint');
+            var form = document.getElementById('employerRegisterForm');
+
+            function syncPasswordMatch() {
+                if (!passwordInput || !confirmPasswordInput) return true;
+                var pwd = passwordInput.value;
+                var confirmPwd = confirmPasswordInput.value;
+                var mismatch = confirmPwd.length > 0 && pwd !== confirmPwd;
+                confirmPasswordInput.setCustomValidity(mismatch ? 'Mật khẩu xác nhận không trùng khớp' : '');
+                if (passwordMismatchHint) {
+                    passwordMismatchHint.hidden = !mismatch;
+                }
+                return !mismatch;
+            }
+
+            if (passwordInput && confirmPasswordInput) {
+                passwordInput.addEventListener('input', syncPasswordMatch);
+                confirmPasswordInput.addEventListener('input', syncPasswordMatch);
+            }
+
+            if (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!syncPasswordMatch()) {
+                        event.preventDefault();
+                        confirmPasswordInput.reportValidity();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

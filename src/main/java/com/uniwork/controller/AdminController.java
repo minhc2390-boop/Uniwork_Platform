@@ -22,6 +22,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -422,8 +423,7 @@ public class AdminController {
         long hiddenJobsCount = allJobs.stream().filter(j -> "HIDDEN".equalsIgnoreCase(j.getStatus())).count();
         long expiredJobsCount = allJobs.stream().filter(j -> "EXPIRED".equalsIgnoreCase(j.getStatus())).count();
         List<JobPosting> flaggedJobs = allJobs.stream()
-                .filter(j -> !"ACTIVE".equalsIgnoreCase(j.getStatus())
-                        || (j.getEmployer() != null && ("LOCKED".equalsIgnoreCase(j.getEmployer().getStatus()) || "PENDING".equalsIgnoreCase(j.getEmployer().getStatus()))))
+                .filter(AdminController::isFlaggedForModeration)
                 .toList();
 
         model.addAttribute("superAdmin", superAdmin);
@@ -600,6 +600,15 @@ public class AdminController {
         }
 
         List<User> studentUsers = userService.searchUsers(Role.STUDENT, status, keyword);
+        List<User> allStudents = userService.getUsersByRole(Role.STUDENT);
+        LocalDateTime sevenDaysAgo = LocalDateTime.now().minusDays(7);
+        long newThisWeekCount = allStudents.stream()
+                .filter(u -> u.getCreatedAt() != null && !u.getCreatedAt().isBefore(sevenDaysAgo))
+                .count();
+        long withPhoneCount = allStudents.stream()
+                .filter(u -> u.getPhone() != null && !u.getPhone().isBlank())
+                .count();
+
         long totalCount = userService.countUsersByRole(Role.STUDENT);
         long activeCount = userService.countUsersByRoleAndStatus(Role.STUDENT, true);
         long lockedCount = userService.countUsersByRoleAndStatus(Role.STUDENT, false);
@@ -611,6 +620,8 @@ public class AdminController {
         model.addAttribute("totalCount", totalCount);
         model.addAttribute("activeCount", activeCount);
         model.addAttribute("lockedCount", lockedCount);
+        model.addAttribute("newThisWeekCount", newThisWeekCount);
+        model.addAttribute("withPhoneCount", withPhoneCount);
 
         return "admin/users/students";
     }
@@ -707,6 +718,19 @@ public class AdminController {
 
         model.addAttribute("superAdmin", superAdmin);
         return "admin/settings";
+    }
+
+    /**
+     * Điều kiện xác định tin tuyển dụng cần kiểm tra/giám sát (ẩn, hết hạn, hoặc doanh nghiệp PENDING/LOCKED).
+     */
+    public static boolean isFlaggedForModeration(JobPosting job) {
+        if (job == null) {
+            return false;
+        }
+        return !"ACTIVE".equalsIgnoreCase(job.getStatus())
+                || (job.getEmployer() != null
+                        && ("LOCKED".equalsIgnoreCase(job.getEmployer().getStatus())
+                                || "PENDING".equalsIgnoreCase(job.getEmployer().getStatus())));
     }
 
     /**

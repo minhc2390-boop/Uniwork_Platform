@@ -46,7 +46,7 @@
                 <div class="col-12 col-md-4">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label">Tổng Số Quản Trị Viên</div>
-                        <div class="stat-kpi-value" th:text="${totalCount}">1</div>
+                        <div class="stat-kpi-value" th:text="${totalCount}">0</div>
                         <p class="stat-kpi-desc">Tài khoản có quyền can thiệp hệ thống</p>
                     </div>
                 </div>
@@ -54,16 +54,16 @@
                 <div class="col-12 col-md-4">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-success);">Đang Hoạt Động</div>
-                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeCount}">1</div>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeCount}">0</div>
                         <p class="stat-kpi-desc">Đang quản lý sàn tuyển dụng Cần Thơ</p>
                     </div>
                 </div>
 
                 <div class="col-12 col-md-4">
                     <div class="stat-kpi-card">
-                        <div class="stat-kpi-label" style="color: var(--state-warning);">Xác Thực 2 Lớp (2FA)</div>
-                        <div class="stat-kpi-value" style="color: var(--state-warning);">100%</div>
-                        <p class="stat-kpi-desc">Chính sách an toàn đăng nhập nghiêm ngặt</p>
+                        <div class="stat-kpi-label" style="color: var(--state-danger);">Tài Khoản Bị Khóa</div>
+                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${lockedCount}">0</div>
+                        <p class="stat-kpi-desc">Bị tạm đình chỉ quyền quản trị</p>
                     </div>
                 </div>
             </div>

@@ -2,6 +2,7 @@ package com.uniwork.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -23,6 +24,7 @@ public class JobPosting {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Nationalized
     @Column(nullable = false, length = 200)
     private String title;
 
@@ -35,18 +37,22 @@ public class JobPosting {
     @Column(columnDefinition = "NVARCHAR(MAX)")
     private String benefits;
 
+    @Nationalized
     @Column(length = 100)
     private String salaryRange;
 
+    @Nationalized
     @Column(nullable = false, length = 150)
     private String location;
 
     /**
      * Hình thức làm việc: Part-time, Internship, Freelance, Ca xoay theo lịch học
      */
+    @Nationalized
     @Column(nullable = false, length = 50)
     private String jobType;
 
+    @Nationalized
     @Column(length = 100)
     private String shiftSchedule;
 

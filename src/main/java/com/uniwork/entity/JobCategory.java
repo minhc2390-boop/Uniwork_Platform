@@ -2,6 +2,7 @@ package com.uniwork.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
 
 import java.util.List;
 
@@ -17,6 +18,7 @@ public class JobCategory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Nationalized
     @Column(nullable = false, unique = true, length = 100)
     private String name;
 
@@ -26,6 +28,7 @@ public class JobCategory {
     @Column(length = 50)
     private String icon;
 
+    @Nationalized
     @Column(length = 255)
     private String description;
 

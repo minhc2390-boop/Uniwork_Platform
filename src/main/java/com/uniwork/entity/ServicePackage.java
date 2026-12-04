@@ -2,6 +2,7 @@ package com.uniwork.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
 
 import java.time.LocalDateTime;
 
@@ -20,9 +21,11 @@ public class ServicePackage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Nationalized
     @Column(nullable = false, length = 120)
     private String name;
 
+    @Nationalized
     @Column(length = 500)
     private String description;
 
