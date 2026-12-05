@@ -37,7 +37,7 @@ public class CompanyProfileController {
     @GetMapping
     public String listCompanies(@RequestParam(value = "keyword", required = false) String keyword,
             Model model) {
-        List<Employer> allEmployers = employerService.getAllEmployers();
+        List<Employer> allEmployers = employerService.getPublicApprovedEmployers();
         if (keyword != null && !keyword.trim().isEmpty()) {
             String kw = keyword.trim().toLowerCase();
             allEmployers = allEmployers.stream()
@@ -72,8 +72,14 @@ public class CompanyProfileController {
     @GetMapping("/{id}")
     public String companyDetail(@PathVariable("id") Long id,
             HttpSession session,
-            Model model) {
+            Model model,
+            RedirectAttributes redirectAttributes) {
         Employer employer = employerService.getEmployerById(id);
+        if (!employerService.isPublicApprovedEmployer(id)) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Doanh nghiệp này chưa được kiểm duyệt hoặc hiện không hiển thị công khai trên hệ thống.");
+            return "redirect:/companies";
+        }
         List<JobPosting> activeJobs = jobPostingService.getJobsByEmployerIdAndStatus(id, "ACTIVE");
         List<CompanyReview> reviews = companyReviewRepository.findByEmployerIdOrderByCreatedAtDesc(id);
 
@@ -117,6 +123,11 @@ public class CompanyProfileController {
 
         try {
             Employer employer = employerService.getEmployerById(id);
+            if (!employerService.isPublicApprovedEmployer(id)) {
+                redirectAttributes.addFlashAttribute("error",
+                        "Doanh nghiệp này chưa được kiểm duyệt hoặc hiện không thể tiếp nhận đánh giá.");
+                return "redirect:/companies";
+            }
             CompanyReview review = CompanyReview.builder()
                     .employer(employer)
                     .student(currentUser)

@@ -25,4 +25,6 @@ public interface UserService {
     long countUsersByRoleAndStatus(Role role, Boolean active);
     List<User> getAllUsers();
     User saveUser(User user);
+    User updateProfile(Long userId, String fullName, String phone);
+    User changePassword(Long userId, String currentPassword, String newPassword);
 }

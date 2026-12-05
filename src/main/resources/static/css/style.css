@@ -3547,8 +3547,8 @@ a.footer-link:hover {
 }
 
 .auth-role-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: stretch;
     gap: 6px;
     padding: 4px;
     background-color: #F1F5F9;
@@ -3558,16 +3558,18 @@ a.footer-link:hover {
 }
 
 .auth-role-tab {
+    flex: 1 1 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 9px 12px;
+    padding: 9px 14px;
     border-radius: 9px;
     font-size: 13px;
     font-weight: 700;
     color: #475569;
     text-decoration: none;
+    white-space: nowrap;
     transition: all 0.18s ease;
 }
 
@@ -3580,6 +3582,17 @@ a.footer-link:hover {
     background-color: #102B50;
     color: #FFFFFF;
     box-shadow: 0 2px 8px rgba(16, 43, 80, 0.2);
+}
+
+@media (max-width: 440px) {
+    .auth-role-tabs {
+        flex-wrap: wrap;
+    }
+
+    .auth-role-tab {
+        white-space: normal;
+        flex: 1 1 100%;
+    }
 }
 
 

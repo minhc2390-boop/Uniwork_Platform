@@ -25,6 +25,10 @@ public interface EmployerService {
 
     List<Employer> getAllEmployers();
 
+    List<Employer> getPublicApprovedEmployers();
+
+    boolean isPublicApprovedEmployer(Long id);
+
     List<Employer> getEmployersByStatus(String status);
 
     Employer approveEmployer(Long id);

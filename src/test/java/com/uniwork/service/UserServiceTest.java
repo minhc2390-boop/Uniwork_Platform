@@ -188,4 +188,37 @@ class UserServiceTest {
         assertEquals(1, searchKw.size());
         assertEquals("sv_cairang", searchKw.get(0).getUsername());
     }
+
+    @Test
+    @DisplayName("Kiểm tra cập nhật hồ sơ cá nhân qua UserService.updateProfile")
+    void should_UpdateProfile_When_FullNameValid() {
+        when(userRepository.findById(1L)).thenReturn(Optional.of(sampleUser));
+        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        User updated = userService.updateProfile(1L, "  Cao Trần Duy Minh  ", "  0909998887  ");
+
+        assertEquals("Cao Trần Duy Minh", updated.getFullName());
+        assertEquals("0909998887", updated.getPhone());
+        verify(userRepository, times(1)).save(sampleUser);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.updateProfile(1L, "   ", "0909998887"));
+    }
+
+    @Test
+    @DisplayName("Kiểm tra đổi mật khẩu qua UserService.changePassword phân biệt hoa thường")
+    void should_ChangePassword_When_CurrentPasswordMatchesCaseSensitively() {
+        when(userRepository.findById(1L)).thenReturn(Optional.of(sampleUser));
+        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        sampleUser.setPassword("Pass123");
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.changePassword(1L, "pass123", "NewPass456"));
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.changePassword(1L, "Pass123", "123"));
+
+        User updated = userService.changePassword(1L, "Pass123", "NewPass456");
+        assertEquals("NewPass456", updated.getPassword());
+        verify(userRepository, times(1)).save(sampleUser);
+    }
 }

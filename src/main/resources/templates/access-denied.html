@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{common/header :: header-head}"></head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{common/header :: header-nav}"></nav>
+
+    <div class="container py-5 text-center">
+        <div class="card border-0 shadow-sm rounded-4 p-5 mx-auto bg-white" style="max-width: 600px;">
+            <i class="bi bi-shield-lock-fill fs-1 text-danger mb-3"></i>
+            <h3 class="fw-bold mb-2">Không Có Quyền Truy Cập (403)</h3>
+            <p class="text-secondary mb-4">
+                Tài khoản hiện tại của bạn không có quyền truy cập vào khu vực này. Vui lòng quay lại trang phù hợp hoặc
+                đăng nhập bằng tài khoản khác.
+            </p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a th:href="@{/}" class="btn btn-primary rounded-pill px-4">Về Trang Chủ</a>
+                <a th:href="@{/login}" class="btn btn-outline-secondary rounded-pill px-4">Đăng Nhập Tài Khoản Khác</a>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{common/footer :: footer}"></footer>
+</body>
+
+</html>

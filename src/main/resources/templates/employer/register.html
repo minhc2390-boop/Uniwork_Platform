@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/style.css(v='20261203')}" href="../../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css(v='20261205')}" href="../../static/css/style.css">
     <link rel="stylesheet" th:href="@{/css/components.css(v='20261201')}" href="../../static/css/components.css">
     <style>
         .employer-register-wrapper {
@@ -254,8 +254,7 @@
                     </div>
 
                     <div class="emp-notice-pending">
-                        Sau khi gửi hồ sơ, tài khoản doanh nghiệp sẽ ở trạng thái <strong>PENDING</strong> chờ Super
-                        Admin phê duyệt. Sau khi được duyệt, doanh nghiệp cần đăng ký gói dịch vụ để đăng tin tuyển dụng.
+                        Sau khi gửi hồ sơ, tài khoản doanh nghiệp sẽ ở trạng thái <strong>Chờ xét duyệt</strong> trước khi được quản trị viên kích hoạt. Sau khi được duyệt, doanh nghiệp cần đăng ký gói dịch vụ để đăng tin tuyển dụng.
                     </div>
 
                     <div th:if="${error}" class="emp-alert-error" th:text="${error}"></div>
@@ -267,7 +266,7 @@
                         <div class="emp-section-block">
                             <div class="emp-section-header">
                                 <h3 class="emp-section-title">1. Thông tin người đại diện</h3>
-                                <span class="emp-section-tag">COMPANY_ADMIN</span>
+                                <span class="emp-section-tag">Nhà tuyển dụng</span>
                             </div>
 
                             <div class="form-row-2">
@@ -371,8 +370,7 @@
                         <div class="form-group" style="margin-top: 2px;">
                             <label class="form-checkbox-label">
                                 <input type="checkbox" id="empTerms" required checked>
-                                <span>Tôi xác nhận thông tin doanh nghiệp là chính xác và đồng ý với Điều khoản sử
-                                    dụng</span>
+                                <span>Tôi xác nhận thông tin doanh nghiệp là chính xác và đồng ý với <a th:href="@{/terms}" target="_blank" rel="noopener" style="color: #1D4ED8; font-weight: 600; text-decoration: none;">Điều khoản sử dụng</a> &amp; <a th:href="@{/privacy-policy}" target="_blank" rel="noopener" style="color: #1D4ED8; font-weight: 600; text-decoration: none;">Chính sách bảo mật</a></span>
                             </label>
                         </div>
 

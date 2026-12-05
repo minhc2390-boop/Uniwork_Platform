@@ -158,4 +158,36 @@ public class UserServiceImpl implements UserService {
     public User saveUser(User user) {
         return userRepository.save(user);
     }
+
+    @Override
+    public User updateProfile(Long userId, String fullName, String phone) {
+        if (userId == null) {
+            throw new IllegalArgumentException("Không tìm thấy thông tin người dùng!");
+        }
+        if (fullName == null || fullName.isBlank()) {
+            throw new IllegalArgumentException("Họ và tên không được để trống!");
+        }
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy thông tin người dùng!"));
+        user.setFullName(fullName.trim());
+        user.setPhone(phone != null && !phone.isBlank() ? phone.trim() : null);
+        return userRepository.save(user);
+    }
+
+    @Override
+    public User changePassword(Long userId, String currentPassword, String newPassword) {
+        if (userId == null) {
+            throw new IllegalArgumentException("Không tìm thấy tài khoản!");
+        }
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy tài khoản!"));
+        if (currentPassword == null || user.getPassword() == null || !user.getPassword().equals(currentPassword)) {
+            throw new IllegalArgumentException("Mật khẩu hiện tại không chính xác!");
+        }
+        if (newPassword == null || newPassword.length() < 6) {
+            throw new IllegalArgumentException("Mật khẩu mới phải có từ 6 ký tự trở lên!");
+        }
+        user.setPassword(newPassword);
+        return userRepository.save(user);
+    }
 }

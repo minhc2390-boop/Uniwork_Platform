@@ -2,18 +2,20 @@ package com.uniwork.controller;
 
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
-import com.uniwork.service.EmployerService;
+import com.uniwork.service.PasswordResetService;
 import com.uniwork.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.ui.ConcurrentModel;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap;
 
 import java.util.Optional;
 
@@ -23,6 +25,7 @@ import static org.mockito.Mockito.*;
 
 /**
  * Unit Test cho AuthController (Phân hệ Xác thực & Phân quyền)
+ * 
  * @author Cao Trần Duy Minh - PC11166 (Trưởng nhóm / Lead Backend)
  */
 @ExtendWith(MockitoExtension.class)
@@ -33,7 +36,7 @@ class AuthControllerTest {
     private UserService userService;
 
     @Mock
-    private EmployerService employerService;
+    private PasswordResetService passwordResetService;
 
     @InjectMocks
     private AuthController authController;
@@ -148,7 +151,7 @@ class AuthControllerTest {
     }
 
     @Test
-    @DisplayName("Kiểm tra đăng ký tài khoản Sinh viên thành công")
+    @DisplayName("Kiểm tra đăng ký tài khoản ở /register luôn gán vai trò Sinh viên (STUDENT)")
     void should_RegisterStudent_Success() {
         Model model = new ConcurrentModel();
 
@@ -156,27 +159,12 @@ class AuthControllerTest {
 
         String view = authController.processRegister(
                 "Nguyễn Văn Sinh Viên", "sinhvien_cantho", "sinhvien@fpt.edu.vn",
-                "0939123456", "123456", "123456", "STUDENT", model);
+                "0939123456", "123456", "123456", model);
 
         assertEquals("redirect:/login?registered=true", view);
-        verify(userService, times(1)).registerUser(any(User.class));
-        verify(employerService, never()).getOrCreateEmployerForUser(any());
-    }
-
-    @Test
-    @DisplayName("Kiểm tra đăng ký tài khoản Nhà tuyển dụng thành công và tạo trước hồ sơ doanh nghiệp")
-    void should_RegisterEmployer_SuccessAndInitEmployerProfile() {
-        Model model = new ConcurrentModel();
-
-        when(userService.registerUser(any(User.class))).thenReturn(employerUser);
-
-        String view = authController.processRegister(
-                "Highlands Ninh Kiều", "highlandscantho", "ninhkieu@highlandscoffee.com.vn",
-                "02923888999", "123456", "123456", "COMPANY_ADMIN", model);
-
-        assertEquals("redirect:/login?registered=true", view);
-        verify(userService, times(1)).registerUser(any(User.class));
-        verify(employerService, times(1)).getOrCreateEmployerForUser(employerUser);
+        ArgumentCaptor<User> userCaptor = ArgumentCaptor.forClass(User.class);
+        verify(userService, times(1)).registerUser(userCaptor.capture());
+        assertEquals(Role.STUDENT, userCaptor.getValue().getRole());
     }
 
     @Test
@@ -186,7 +174,7 @@ class AuthControllerTest {
 
         String view = authController.processRegister(
                 "Tên", "username", "email@fpt.edu.vn",
-                "0939123456", "123456", "654321", "STUDENT", model);
+                "0939123456", "123456", "654321", model);
 
         assertEquals("register", view);
         assertTrue(model.containsAttribute("error"));
@@ -200,7 +188,7 @@ class AuthControllerTest {
 
         String view = authController.processRegister(
                 "Tên", "username", "email@fpt.edu.vn",
-                "0939123456", "123", "123", "STUDENT", model);
+                "0939123456", "123", "123", model);
 
         assertEquals("register", view);
         assertTrue(model.containsAttribute("error"));
@@ -217,5 +205,120 @@ class AuthControllerTest {
 
         assertEquals("redirect:/login?logout=true", view);
         assertTrue(session.isInvalid());
+    }
+
+    @Test
+    @DisplayName("Kiểm tra mở trang từ chối truy cập (/access-denied)")
+    void should_ReturnAccessDeniedPage() {
+        assertEquals("access-denied", authController.accessDenied());
+    }
+
+    @Test
+    @DisplayName("Kiểm tra tài khoản bị khóa đăng nhập đúng mật khẩu phải báo thông báo bị khóa")
+    void should_ShowLockedMessage_When_LockedUserLogsInWithCorrectPassword() {
+        User lockedUser = User.builder()
+                .id(3L)
+                .username("locked_user")
+                .password("123456")
+                .role(Role.STUDENT)
+                .active(false)
+                .build();
+        MockHttpSession session = new MockHttpSession();
+        Model model = new ConcurrentModel();
+
+        when(userService.authenticate("locked_user", "123456")).thenReturn(false);
+        when(userService.findByUsernameOrEmail("locked_user")).thenReturn(Optional.of(lockedUser));
+
+        String view = authController.processLogin("locked_user", "123456", session, model);
+
+        assertEquals("login", view);
+        assertTrue(String.valueOf(model.getAttribute("error")).contains("tạm khóa"));
+        assertNull(session.getAttribute("currentUser"));
+    }
+
+    @Test
+    @DisplayName("Kiểm tra mở trang Quên mật khẩu (/forgot-password) bước 1 và bước 2")
+    void should_ReturnForgotPasswordPage() {
+        Model step1Model = new ConcurrentModel();
+        assertEquals("forgot-password", authController.forgotPasswordPage(null, null, step1Model));
+        assertEquals("request", step1Model.getAttribute("step"));
+
+        when(passwordResetService.getRemainingOtpSeconds("sinhvien@fpt.edu.vn")).thenReturn(295L);
+        Model step2Model = new ConcurrentModel();
+        assertEquals("forgot-password", authController.forgotPasswordPage("verify", "sinhvien@fpt.edu.vn", step2Model));
+        assertEquals("verify", step2Model.getAttribute("step"));
+        assertEquals(295L, step2Model.getAttribute("remainingSeconds"));
+    }
+
+    @Test
+    @DisplayName("Kiểm tra gửi mã OTP 6 số qua email thành công -> chuyển hướng sang bước nhập OTP")
+    void should_SendOtpAndRedirectToVerifyStep_When_EmailValid() {
+        Model model = new ConcurrentModel();
+        RedirectAttributesModelMap redirectAttributes = new RedirectAttributesModelMap();
+
+        String view = authController.sendForgotPasswordOtp("SinhVien@fpt.edu.vn", redirectAttributes, model);
+
+        assertEquals("redirect:/forgot-password", view);
+        assertEquals("verify", redirectAttributes.getAttribute("step"));
+        assertEquals("sinhvien@fpt.edu.vn", redirectAttributes.getAttribute("email"));
+        assertTrue(redirectAttributes.getFlashAttributes().containsKey("success"));
+        verify(passwordResetService, times(1)).sendPasswordResetOtp("SinhVien@fpt.edu.vn");
+    }
+
+    @Test
+    @DisplayName("Kiểm tra gửi OTP thất bại khi email không tồn tại hoặc chưa cấu hình SMTP")
+    void should_ReturnRequestStepWithError_When_SendOtpFails() {
+        Model model = new ConcurrentModel();
+        doThrow(new IllegalArgumentException("Không tìm thấy tài khoản nào được đăng ký với email này!"))
+                .when(passwordResetService).sendPasswordResetOtp("missing@fpt.edu.vn");
+
+        String view = authController.sendForgotPasswordOtp(
+                "missing@fpt.edu.vn", new RedirectAttributesModelMap(), model);
+
+        assertEquals("forgot-password", view);
+        assertEquals("request", model.getAttribute("step"));
+        assertTrue(model.containsAttribute("error"));
+    }
+
+    @Test
+    @DisplayName("Kiểm tra xác thực OTP 6 số đặt lại mật khẩu thành công -> chuyển hướng về /login")
+    void should_ResetPasswordAndRedirectToLogin_When_OtpValid() {
+        Model model = new ConcurrentModel();
+        RedirectAttributesModelMap redirectAttributes = new RedirectAttributesModelMap();
+
+        String view = authController.resetPasswordWithOtp(
+                "sinhvien@fpt.edu.vn", "123456", "newpass123", "newpass123", redirectAttributes, model);
+
+        assertEquals("redirect:/login", view);
+        assertTrue(redirectAttributes.getFlashAttributes().containsKey("success"));
+        verify(passwordResetService, times(1))
+                .verifyOtpAndResetPassword("sinhvien@fpt.edu.vn", "123456", "newpass123");
+    }
+
+    @Test
+    @DisplayName("Kiểm tra /forgot-password/reset báo lỗi khi xác nhận mật khẩu lệch hoặc OTP sai/hết hạn")
+    void should_ReturnVerifyStepWithError_When_ConfirmMismatchOrOtpInvalid() {
+        when(passwordResetService.getRemainingOtpSeconds("sinhvien@fpt.edu.vn")).thenReturn(180L);
+
+        Model model1 = new ConcurrentModel();
+        String view1 = authController.resetPasswordWithOtp(
+                "sinhvien@fpt.edu.vn", "123456", "newpass123", "otherpass",
+                new RedirectAttributesModelMap(), model1);
+        assertEquals("forgot-password", view1);
+        assertEquals("verify", model1.getAttribute("step"));
+        assertEquals(180L, model1.getAttribute("remainingSeconds"));
+        assertTrue(model1.containsAttribute("error"));
+        verify(passwordResetService, never()).verifyOtpAndResetPassword(any(), any(), any());
+
+        Model model2 = new ConcurrentModel();
+        doThrow(new IllegalArgumentException("Mã OTP đã hết hạn sau 5 phút. Vui lòng yêu cầu gửi lại mã mới!"))
+                .when(passwordResetService).verifyOtpAndResetPassword("sinhvien@fpt.edu.vn", "654321", "newpass123");
+
+        String view2 = authController.resetPasswordWithOtp(
+                "sinhvien@fpt.edu.vn", "654321", "newpass123", "newpass123",
+                new RedirectAttributesModelMap(), model2);
+        assertEquals("forgot-password", view2);
+        assertEquals("verify", model2.getAttribute("step"));
+        assertTrue(String.valueOf(model2.getAttribute("error")).contains("hết hạn"));
     }
 }

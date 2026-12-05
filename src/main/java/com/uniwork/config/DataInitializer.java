@@ -52,6 +52,13 @@ public class DataInitializer implements CommandLineRunner {
             int durationDays) {
     }
 
+    private record SeedCategory(
+            String name,
+            String code,
+            String icon,
+            String description) {
+    }
+
     private record SeedCompany(
             String username,
             String repName,
@@ -80,39 +87,7 @@ public class DataInitializer implements CommandLineRunner {
 
         ensureSqlServerUnicodeColumns();
 
-        if (jobCategoryRepository.count() == 0) {
-            jobCategoryRepository.save(JobCategory.builder()
-                    .name("Phục Vụ & Pha Chế Cà Phê / Trà Sữa")
-                    .code("CAFE_BARISTA")
-                    .icon("bi-cup-hot")
-                    .description("Việc làm thêm ca sáng/chiều/tối linh hoạt theo lịch học sinh viên")
-                    .active(true)
-                    .build());
-
-            jobCategoryRepository.save(JobCategory.builder()
-                    .name("Thực Tập Sinh CNTT & Kỹ Thuật (Internship)")
-                    .code("TECH_INTERNSHIP")
-                    .icon("bi-laptop")
-                    .description("Cơ hội thực tập dành cho sinh viên khối ngành công nghệ và kỹ thuật")
-                    .active(true)
-                    .build());
-
-            jobCategoryRepository.save(JobCategory.builder()
-                    .name("Bán Hàng & Thu Ngân Siêu Thị / Shop")
-                    .code("RETAIL")
-                    .icon("bi-bag-check")
-                    .description("Việc làm bán hàng, thu ngân, chăm sóc khách hàng tại cửa hàng và siêu thị")
-                    .active(true)
-                    .build());
-
-            jobCategoryRepository.save(JobCategory.builder()
-                    .name("Gia Sư & Trợ Giảng Trung Tâm")
-                    .code("TUTOR")
-                    .icon("bi-book")
-                    .description("Công việc trợ giảng, gia sư theo buổi phù hợp với lịch học sinh viên")
-                    .active(true)
-                    .build());
-        }
+        seedJobCategories();
 
         if (userRepository.findByUsername("superadmin").isEmpty()) {
             userRepository.save(User.builder()
@@ -208,6 +183,75 @@ public class DataInitializer implements CommandLineRunner {
             } catch (Exception ex) {
                 log.warn("Không thể nâng cấp cột {}.{}: {}", spec.table(), spec.column(), ex.getMessage());
             }
+        }
+    }
+
+    private void seedJobCategories() {
+        List<SeedCategory> categories = List.of(
+                new SeedCategory(
+                        "Phục Vụ & Pha Chế Cà Phê / Trà Sữa",
+                        "CAFE_BARISTA",
+                        "bi-cup-hot",
+                        "Việc làm thêm ca sáng/chiều/tối linh hoạt theo lịch học sinh viên"),
+                new SeedCategory(
+                        "Thực Tập Sinh CNTT & Kỹ Thuật (Internship)",
+                        "TECH_INTERNSHIP",
+                        "bi-laptop",
+                        "Cơ hội thực tập dành cho sinh viên khối ngành công nghệ và kỹ thuật"),
+                new SeedCategory(
+                        "Bán Hàng & Thu Ngân Siêu Thị / Shop",
+                        "RETAIL",
+                        "bi-bag-check",
+                        "Việc làm bán hàng, thu ngân, chăm sóc khách hàng tại cửa hàng và siêu thị"),
+                new SeedCategory(
+                        "Gia Sư & Trợ Giảng Trung Tâm",
+                        "TUTOR",
+                        "bi-book",
+                        "Công việc trợ giảng, gia sư theo buổi phù hợp với lịch học sinh viên"),
+                new SeedCategory(
+                        "Marketing, Truyền Thông & Livestream",
+                        "MARKETING_MEDIA",
+                        "bi-megaphone",
+                        "Cộng tác viên truyền thông, sáng tạo nội dung và livestream bán hàng theo ca"),
+                new SeedCategory(
+                        "Thiết Kế Đồ Họa & Chỉnh Sửa Ảnh",
+                        "DESIGN_PHOTO",
+                        "bi-palette",
+                        "Thiết kế ấn phẩm truyền thông, chỉnh sửa ảnh và dựng video cơ bản linh hoạt"),
+                new SeedCategory(
+                        "Kho Vận, Đóng Gói & Phân Loại Đơn Hàng",
+                        "LOGISTICS_DELIVERY",
+                        "bi-box-seam",
+                        "Phụ kho, đóng gói, kiểm đếm và phân loại đơn hàng theo ca sáng/chiều"),
+                new SeedCategory(
+                        "Sự Kiện, Rạp Phim & Dịch Vụ Giải Trí",
+                        "EVENT_CINEMA",
+                        "bi-ticket-perforated",
+                        "Nhân viên soát vé, quầy bắp nước và hỗ trợ tổ chức sự kiện cuối tuần"),
+                new SeedCategory(
+                        "Văn Phòng, Hành Chính & CSKH",
+                        "OFFICE_ADMIN",
+                        "bi-headset",
+                        "Trực tổng đài, tư vấn học viên, nhập liệu và hỗ trợ hành chính bán thời gian"),
+                new SeedCategory(
+                        "Thực Tập Sinh Kế Toán, Tài Chính & Kinh Doanh",
+                        "FINANCE_ACCOUNTING",
+                        "bi-graph-up-arrow",
+                        "Cơ hội thực tập hỗ trợ chứng từ kế toán, tài chính và phát triển thị trường")
+        );
+
+        for (SeedCategory item : categories) {
+            if (jobCategoryRepository.existsByCodeIgnoreCase(item.code())
+                    || jobCategoryRepository.existsByNameIgnoreCase(item.name())) {
+                continue;
+            }
+            jobCategoryRepository.save(JobCategory.builder()
+                    .name(item.name())
+                    .code(item.code())
+                    .icon(item.icon())
+                    .description(item.description())
+                    .active(true)
+                    .build());
         }
     }
 

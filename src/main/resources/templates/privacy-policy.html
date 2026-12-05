@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{common/header :: header-head}"></th:block>
+  <title>Chính Sách Bảo Mật - JOB PORTAL</title>
+  <link rel="stylesheet" th:href="@{/css/astryx-legal.css(v='20261205')}" href="/css/astryx-legal.css">
+  <script th:src="@{/js/astryx-legal.js(v='20261205')}" src="/js/astryx-legal.js" defer></script>
+</head>
+<body>
+  <nav th:replace="~{common/header :: header-nav}"></nav>
+
+  <main id="astryxLegalRoot" class="astryx-page" data-astryx-mode="light">
+    <div class="astryx-shell">
+      <!-- Topbar: Breadcrumb + Astryx SegmentedControl + Mode Switch -->
+      <div class="astryx-topbar">
+        <nav class="astryx-breadcrumbs" aria-label="Đường dẫn">
+          <a th:href="@{/}">Trang chủ</a>
+          <span>/</span>
+          <span>Thông tin hỗ trợ</span>
+          <span>/</span>
+          <strong style="color: var(--color-text-primary);">Chính sách bảo mật</strong>
+        </nav>
+
+        <div class="astryx-toolbar-actions">
+          <div class="astryx-segmented" role="tablist" aria-label="Chuyển tài liệu">
+            <a th:href="@{/privacy-policy}" class="astryx-segment is-active" aria-current="page">
+              <i class="bi bi-shield-lock"></i>
+              <span>Chính sách bảo mật</span>
+            </a>
+            <a th:href="@{/terms}" class="astryx-segment">
+              <i class="bi bi-file-earmark-text"></i>
+              <span>Điều khoản sử dụng</span>
+            </a>
+          </div>
+
+          <button id="astryxThemeToggle" type="button" class="astryx-mode-btn" aria-label="Đổi chế độ Sáng/Tối">
+            <i class="bi bi-circle-half"></i>
+            <span id="astryxThemeLabel">Giao diện Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Card -->
+      <section class="astryx-doc-hero">
+        <div class="astryx-badge-row">
+          <span class="astryx-badge astryx-badge--info"><i class="bi bi-shield-check"></i> Bảo vệ dữ liệu cá nhân</span>
+          <span class="astryx-badge astryx-badge--success">Xác thực OTP 6 số • 5 phút</span>
+          <span class="astryx-badge astryx-badge--neutral">Cập nhật: 12/2026</span>
+        </div>
+
+        <h1 class="astryx-display-title">Chính Sách Bảo Mật Dữ Liệu</h1>
+        <p class="astryx-lead">
+          Tài liệu này giúp bạn nắm rõ cách JOB PORTAL thu thập, sử dụng, lưu trữ và bảo vệ thông tin cá nhân của Sinh viên, Ứng viên và Nhà tuyển dụng trong suốt quá trình trải nghiệm dịch vụ.
+        </p>
+
+        <div class="astryx-meta-grid">
+          <div class="astryx-meta-item">
+            <span class="astryx-meta-label">Đối tượng áp dụng</span>
+            <span class="astryx-meta-value">Sinh viên, Ứng viên &amp; Nhà tuyển dụng</span>
+          </div>
+          <div class="astryx-meta-item">
+            <span class="astryx-meta-label">Khôi phục tài khoản</span>
+            <span class="astryx-meta-value">Mã xác thực 6 chữ số gửi qua Email (hết hạn sau 5 phút)</span>
+          </div>
+          <div class="astryx-meta-item">
+            <span class="astryx-meta-label">Liên hệ hỗ trợ bảo mật</span>
+            <span class="astryx-meta-value">support@jobportal.vn</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layout 2 cột -->
+      <div class="astryx-doc-layout">
+        <aside class="astryx-outline-card">
+          <div class="astryx-outline-title">Nội dung chính</div>
+          <div class="astryx-outline">
+            <div class="astryx-outline-track" aria-hidden="true">
+              <div id="astryxOutlineIndicator" class="astryx-outline-indicator"></div>
+            </div>
+            <ul id="astryxOutlineList" class="astryx-outline-list">
+              <li><a href="#data-collection" class="astryx-outline-link is-active">1. Thông tin được thu thập</a></li>
+              <li><a href="#data-purpose" class="astryx-outline-link">2. Mục đích sử dụng</a></li>
+              <li><a href="#security-controls" class="astryx-outline-link">3. Bảo vệ tài khoản &amp; OTP</a></li>
+              <li><a href="#data-matrix" class="astryx-outline-link">4. Thời hạn lưu trữ dữ liệu</a></li>
+              <li><a href="#user-rights" class="astryx-outline-link">5. Quyền của người dùng</a></li>
+            </ul>
+          </div>
+
+          <div class="astryx-outline-footer">
+            <a th:href="@{/terms}" class="astryx-btn astryx-btn--secondary">Đọc Điều khoản sử dụng</a>
+            <a th:href="@{/register}" class="astryx-btn astryx-btn--primary">Quay lại Đăng ký</a>
+          </div>
+        </aside>
+
+        <div class="astryx-sections-stack">
+          <section id="data-collection" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">01</span>
+                <h2 class="astryx-h2">Thông tin cá nhân &amp; doanh nghiệp được thu thập</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--neutral">Thu thập tối thiểu</span>
+            </div>
+            <ul class="astryx-list">
+              <li><strong>Thông tin tài khoản Sinh viên:</strong> Khi bạn tạo tài khoản tại <a th:href="@{/register}" style="color: var(--color-text-blue); font-weight: 600;">trang Đăng ký Sinh viên</a>, chúng tôi chỉ ghi nhận họ tên, tên đăng nhập, địa chỉ email, số điện thoại liên hệ và mật khẩu để phục vụ việc đăng nhập và quản lý hồ sơ.</li>
+              <li><strong>Dữ liệu hồ sơ ứng tuyển:</strong> Thư giới thiệu, tệp CV đính kèm và trạng thái xử lý đơn chỉ được gửi tới nhà tuyển dụng khi bạn chủ động nhấn nộp hồ sơ vào vị trí mong muốn.</li>
+              <li><strong>Thông tin Nhà tuyển dụng:</strong> Tên doanh nghiệp, địa chỉ làm việc, trang web, email, số điện thoại liên hệ và phần giới thiệu đơn vị tại <a th:href="@{/employer/register}" style="color: var(--color-text-blue); font-weight: 600;">cổng Đăng ký Doanh nghiệp</a> nhằm phục vụ khâu xác minh đối tác uy tín.</li>
+            </ul>
+          </section>
+
+          <section id="data-purpose" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">02</span>
+                <h2 class="astryx-h2">Mục đích sử dụng &amp; cam kết không chia sẻ trái phép</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--info">Minh bạch</span>
+            </div>
+            <p class="astryx-prose">
+              Thông tin bạn cung cấp chỉ được dùng để kết nối cơ hội việc làm giữa Sinh viên và các Doanh nghiệp đã kiểm duyệt, gửi thông báo kết quả ứng tuyển và hỗ trợ xác thực danh tính khi bạn cần khôi phục mật khẩu.
+            </p>
+            <div class="astryx-banner astryx-banner--success">
+              <i class="bi bi-check-circle-fill mt-1"></i>
+              <div>
+                <div class="astryx-banner-title">Cam kết bảo vệ quyền riêng tư ứng viên</div>
+                <div class="astryx-banner-desc">
+                  JOB PORTAL không mua bán, trao đổi hoặc chia sẻ email và số điện thoại cá nhân của bạn cho bên thứ ba làm phiền. Nhà tuyển dụng chỉ xem được hồ sơ của bạn sau khi bạn chủ động nộp đơn ứng tuyển.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="security-controls" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">03</span>
+                <h2 class="astryx-h2">An toàn tài khoản &amp; xác thực qua Email</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--success">Đang áp dụng</span>
+            </div>
+            <ul class="astryx-list">
+              <li><strong>Khôi phục mật khẩu bằng mã OTP 6 số:</strong> Khi sử dụng <a th:href="@{/forgot-password}" style="color: var(--color-text-blue); font-weight: 600;">chức năng Quên mật khẩu</a>, hệ thống gửi một mã xác nhận ngẫu nhiên gồm 6 chữ số tới đúng email đã đăng ký. Mã chỉ có hiệu lực trong <strong>5 phút</strong>, tự hủy mã cũ khi gửi lại và tạm ngưng hiệu lực nếu nhập sai quá <strong>5 lần</strong>.</li>
+              <li><strong>Phân tách không gian làm việc an toàn:</strong> Sinh viên, Nhà tuyển dụng và Quản trị viên sử dụng khu vực chức năng riêng biệt; mọi lượt truy cập sai thẩm quyền đều được hệ thống tự động chặn để bảo vệ dữ liệu.</li>
+              <li><strong>Ngăn chặn tài khoản vi phạm:</strong> Các tài khoản bị tạm khóa do vi phạm quy định sẽ không thể đăng nhập hoặc thực hiện cấp lại mật khẩu cho đến khi được hỗ trợ mở khóa.</li>
+            </ul>
+            <div class="astryx-banner astryx-banner--warning">
+              <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+              <div>
+                <div class="astryx-banner-title">Lưu ý giữ an toàn cho chính bạn</div>
+                <div class="astryx-banner-desc">
+                  Tuyệt đối không cung cấp mã OTP 6 chữ số hoặc mật khẩu đăng nhập cho người khác. Đội ngũ hỗ trợ của JOB PORTAL không bao giờ hỏi mật khẩu hay mã xác nhận của bạn.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="data-matrix" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">04</span>
+                <h2 class="astryx-h2">Phạm vi &amp; thời hạn lưu trữ thông tin</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--neutral">Lưu trữ có kiểm soát</span>
+            </div>
+            <div class="astryx-table-wrap">
+              <table class="astryx-table">
+                <thead>
+                  <tr>
+                    <th>Loại thông tin</th>
+                    <th>Nội dung lưu giữ</th>
+                    <th>Thời hạn hiệu lực</th>
+                    <th>Quyền kiểm soát</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Hồ sơ tài khoản cá nhân</td>
+                    <td>Họ tên, email, số điện thoại</td>
+                    <td>Trong suốt thời gian bạn sử dụng</td>
+                    <td>Tự chỉnh sửa tại trang Hồ sơ cá nhân</td>
+                  </tr>
+                  <tr>
+                    <td>Mã xác thực OTP Email</td>
+                    <td>Mã 6 số và thời điểm hết hạn</td>
+                    <td>Tối đa 5 phút / 1 lần sử dụng</td>
+                    <td>Tự hủy ngay sau khi dùng hoặc quá hạn</td>
+                  </tr>
+                  <tr>
+                    <td>Hồ sơ Doanh nghiệp</td>
+                    <td>Thông tin giới thiệu và liên hệ công ty</td>
+                    <td>Trong quá trình xét duyệt &amp; hợp tác</td>
+                    <td>Doanh nghiệp cập nhật, Ban quản trị duyệt</td>
+                  </tr>
+                  <tr>
+                    <td>Đơn ứng tuyển &amp; CV</td>
+                    <td>Tệp CV đính kèm và lời nhắn ứng tuyển</td>
+                    <td>Theo đợt tuyển dụng đã nộp</td>
+                    <td>Ứng viên theo dõi, Doanh nghiệp tiếp nhận</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="user-rights" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">05</span>
+                <h2 class="astryx-h2">Quyền của người dùng &amp; liên hệ hỗ trợ</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--info">Hỗ trợ nhanh chóng</span>
+            </div>
+            <p class="astryx-prose">
+              Bạn có thể chủ động xem, cập nhật họ tên, số điện thoại và đổi mật khẩu bất cứ lúc nào tại <a th:href="@{/profile}" style="color: var(--color-text-blue); font-weight: 600;">trang Hồ sơ cá nhân</a>. Nếu nghi ngờ tài khoản bị truy cập trái phép hoặc muốn yêu cầu tạm khóa tài khoản, vui lòng liên hệ email <strong>support@jobportal.vn</strong> hoặc đường dây nóng <strong>(028) 7300 5588</strong>.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a th:href="@{/terms}" class="astryx-btn astryx-btn--primary">Xem tiếp Điều khoản sử dụng</a>
+              <a th:href="@{/register}" class="astryx-btn astryx-btn--secondary">Đăng ký Sinh viên</a>
+              <a th:href="@{/}" class="astryx-btn astryx-btn--secondary">Về Trang chủ</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer th:replace="~{common/footer :: footer}"></footer>
+</body>
+</html>

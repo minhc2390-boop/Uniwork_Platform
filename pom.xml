@@ -70,7 +70,13 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- 8. Thư viện Kiểm thử JUnit 5 & Mockito -->
+		<!-- 8. Thư viện Gửi Email SMTP (OTP Quên mật khẩu) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<!-- 9. Thư viện Kiểm thử JUnit 5 & Mockito -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>

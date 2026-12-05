@@ -44,4 +44,7 @@ Desktop.ini
 # Demo screenshots (local only)
 anh_dem/
 
+# Local runtime overrides (e.g. Gmail SMTP App Password)
+application-local.properties
+
 

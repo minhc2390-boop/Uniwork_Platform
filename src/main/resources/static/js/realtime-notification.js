@@ -251,7 +251,7 @@
     if (eventSource) {
       try {
         eventSource.close();
-      } catch (e) {}
+      } catch (e) { }
       eventSource = null;
     }
   }
@@ -281,7 +281,7 @@
     setTimeout(initSSE, 800);
 
     // Hỗ trợ toggle dropdown tùy biến (dành cho trang index.html không dùng Bootstrap dropdown)
-    const notifBtn = document.getElementById('notifDropdownBtn');
+    const notifBtn1 = document.getElementById('notifDropdownBtn');
     const notifMenu = document.getElementById('notifDropdownMenu');
     const notifClose = document.getElementById('btnCloseNotif');
 

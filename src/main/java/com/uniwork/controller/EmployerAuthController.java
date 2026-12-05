@@ -38,7 +38,7 @@ public class EmployerAuthController {
             Employer savedEmployer = employerService.registerEmployerAccount(dto);
 
             String successMessage = "Đăng ký doanh nghiệp '" + savedEmployer.getCompanyName()
-                    + "' thành công! Hồ sơ đang chờ Super Admin duyệt (PENDING). Sau khi được duyệt, vui lòng đăng nhập và mua gói dịch vụ để đăng tin tuyển dụng.";
+                    + "' thành công! Hồ sơ đang chờ Quản trị viên xét duyệt. Sau khi được duyệt, vui lòng đăng nhập và mua gói dịch vụ để đăng tin tuyển dụng.";
             redirectAttributes.addFlashAttribute("success", successMessage);
             return "redirect:/login";
         } catch (IllegalArgumentException ex) {

@@ -17,6 +17,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Set;
 
@@ -58,9 +59,7 @@ public class JobController {
         model.addAttribute("sortField", safeSort);
         model.addAttribute("sortDir", safeDir);
         model.addAttribute("categories", jobCategoryService.getAllActiveCategories());
-        model.addAttribute("employers", employerService.getAllEmployers().stream()
-                .filter(e -> !"LOCKED".equalsIgnoreCase(e.getStatus()))
-                .toList());
+        model.addAttribute("employers", employerService.getPublicApprovedEmployers());
         model.addAttribute("searchDTO", searchDTO);
         return "jobs/list";
     }
@@ -70,9 +69,18 @@ public class JobController {
      * để hiển thị đúng trạng thái nút ứng tuyển trên giao diện.
      */
     @GetMapping("/{id}")
-    public String jobDetail(@PathVariable("id") Long id, HttpSession session, Model model) {
-        jobPostingService.incrementViewCount(id);
+    public String jobDetail(@PathVariable("id") Long id,
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         JobPosting job = jobPostingService.getJobById(id);
+        if (!"ACTIVE".equalsIgnoreCase(job.getStatus())
+                || (job.getEmployer() != null && !"APPROVED".equalsIgnoreCase(job.getEmployer().getStatus()))) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Tin tuyển dụng này không còn hiển thị công khai trên hệ thống.");
+            return "redirect:/jobs";
+        }
+        jobPostingService.incrementViewCount(id);
         model.addAttribute("job", job);
 
         // Lấy thông tin người dùng hiện tại từ session (VY — phục vụ form ứng tuyển)

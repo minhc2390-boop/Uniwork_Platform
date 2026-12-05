@@ -3,8 +3,8 @@ package com.uniwork.controller;
 import com.uniwork.entity.JobApplication;
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
-import com.uniwork.repository.UserRepository;
 import com.uniwork.service.JobApplicationService;
+import com.uniwork.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +30,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 @Slf4j
 public class ProfileController {
-    private final UserRepository userRepository;
+    private final UserService userService;
     private final JobApplicationService jobApplicationService;
 
     // Hiển thị trang cá nhân của người dùng đăng nhập
@@ -45,9 +45,10 @@ public class ProfileController {
         if (sessionUser.getRole() == Role.SUPER_ADMIN) {
             return "redirect:/admin/profile";
         }
-        // Lấy dữ liệu mới nhất từ csdl ra để hiển thị (đảm bảo null-safety cho @NonNull Long id)
+        // Lấy dữ liệu mới nhất từ csdl ra để hiển thị (đảm bảo null-safety cho @NonNull
+        // Long id)
         Long userId = Objects.requireNonNull(sessionUser.getId());
-        User currentUser = userRepository.findById(userId).orElse(sessionUser);
+        User currentUser = userService.findById(userId).orElse(sessionUser);
         model.addAttribute("user", currentUser);
 
         // Lấy danh sách lịch sử nộp hồ sơ ứng tuyển nếu người dùng là Sinh viên
@@ -78,19 +79,14 @@ public class ProfileController {
 
         try {
             Long userId = Objects.requireNonNull(sessionUser.getId());
-            User user = userRepository.findById(userId)
-                    .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy thông tin người dùng!"));
-
-            // cập nhật thông tin mới
-            user.setFullName(fullName.trim());
-            user.setPhone(phone != null ? phone.trim() : null);
-            // lưu vào data base
-            userRepository.save(user);
+            User user = userService.updateProfile(userId, fullName, phone);
             // cập nhật lại thông tin mới vào session
             session.setAttribute("currentUser", user);
 
             redirectAttributes.addFlashAttribute("success", "Cập nhật thông tin cá nhân thành công!");
             log.info("Người dùng '{}' vừa cập nhật thông tin cá nhân.", user.getUsername());
+        } catch (IllegalArgumentException ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
         } catch (Exception ex) {
             log.error("Lỗi khi cập nhật hồ sơ", ex);
             redirectAttributes.addFlashAttribute("error", "Cập nhật thất bại. Vui lòng thử lại!");
@@ -110,36 +106,23 @@ public class ProfileController {
             return "redirect:/login";
         }
 
-        Long userId = Objects.requireNonNull(sessionUser.getId());
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy tài khoản!"));
-
-        // Kiểm tra mật khẩu hiện tại có đúng không
-        if (!user.getPassword().equalsIgnoreCase(currentPassword)) {
-            redirectAttributes.addFlashAttribute("pwdError", "Mật khẩu hiện tại không chính xác!");
-            return "redirect:/profile";
-        }
-
-        // Kiểm tra mật khẩu mới và xác nhận mật khẩu
-        if (!newPassword.equalsIgnoreCase(confirmPassword)) {
+        // Kiểm tra mật khẩu mới và xác nhận mật khẩu (Phân biệt chữ hoa/thường)
+        if (newPassword == null || !newPassword.equals(confirmPassword)) {
             redirectAttributes.addFlashAttribute("pwdError", "Mật khẩu mới và xác nhận mật khẩu không trùng khớp!");
             return "redirect:/profile";
         }
 
-        // Kiểm tra độ dài mật khẩu mới
-        if (newPassword.length() < 6) {
-            redirectAttributes.addFlashAttribute("pwdError", "Mật khẩu mới phải dài hơn 6 kí tự");
-            return "redirect:/profile";
+        try {
+            Long userId = Objects.requireNonNull(sessionUser.getId());
+            User user = userService.changePassword(userId, currentPassword, newPassword);
+
+            // cập nhật lại session
+            session.setAttribute("currentUser", user);
+            redirectAttributes.addFlashAttribute("pwdSuccess", "Đổi mật khẩu thành công!");
+            log.info("Người dùng '{}' đã đổi mật khẩu thành công", user.getUsername());
+        } catch (IllegalArgumentException ex) {
+            redirectAttributes.addFlashAttribute("pwdError", ex.getMessage());
         }
-
-        // lưu mật khẩu vào cơ sở dữ liệu
-        user.setPassword(newPassword);
-        userRepository.save(user);
-
-        // cập nhật lại session
-        session.setAttribute("currentUser", user);
-        redirectAttributes.addFlashAttribute("pwdSuccess", "Đổi mật khẩu thành công!");
-        log.info("Người dùng '{}' đã đổi mật khẩu thành công", user.getUsername());
 
         return "redirect:/profile";
     }

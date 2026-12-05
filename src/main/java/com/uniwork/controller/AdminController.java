@@ -78,7 +78,8 @@ public class AdminController {
         long adminCount = userService.countUsersByRole(Role.SUPER_ADMIN);
 
         List<Employer> pendingEmployersList = employerService.getEmployersByStatus("PENDING");
-        List<FinanceTransaction> pendingTransactions = financeTransactionService.getAllTransactionsOrderByCreatedAtDesc()
+        List<FinanceTransaction> pendingTransactions = financeTransactionService
+                .getAllTransactionsOrderByCreatedAtDesc()
                 .stream().filter(t -> "PENDING".equals(t.getStatus())).limit(5).toList();
 
         List<JobPosting> allJobs = jobPostingService.getAllJobs();
@@ -222,7 +223,8 @@ public class AdminController {
     }
 
     /**
-     * Giám sát & Quản lý tin tuyển dụng toàn hệ thống (Hỗ trợ Sắp xếp Sort & Phân trang Pageable)
+     * Giám sát & Quản lý tin tuyển dụng toàn hệ thống (Hỗ trợ Sắp xếp Sort & Phân
+     * trang Pageable)
      */
     @GetMapping("/jobs")
     public String monitorJobs(
@@ -242,8 +244,13 @@ public class AdminController {
         Page<JobPosting> jobPage = jobPostingService.getAllJobsPaged(page, 4, sort, normalizedDir);
         List<JobPosting> allJobs = jobPostingService.getAllJobs();
         long activeJobsCount = allJobs.stream().filter(j -> "ACTIVE".equalsIgnoreCase(j.getStatus())).count();
-        long partTimeJobsCount = allJobs.stream().filter(j -> j.getJobType() != null && (j.getJobType().toLowerCase().contains("part") || j.getJobType().toLowerCase().contains("ca xoay"))).count();
-        long internJobsCount = allJobs.stream().filter(j -> j.getJobType() != null && (j.getJobType().toLowerCase().contains("intern") || j.getJobType().toLowerCase().contains("thực tập"))).count();
+        long partTimeJobsCount = allJobs.stream().filter(j -> j.getJobType() != null
+                && (j.getJobType().toLowerCase().contains("part") || j.getJobType().toLowerCase().contains("ca xoay")))
+                .count();
+        long internJobsCount = allJobs.stream()
+                .filter(j -> j.getJobType() != null && (j.getJobType().toLowerCase().contains("intern")
+                        || j.getJobType().toLowerCase().contains("thực tập")))
+                .count();
 
         model.addAttribute("superAdmin", superAdmin);
         model.addAttribute("jobPage", jobPage);
@@ -362,7 +369,8 @@ public class AdminController {
             JobCategory updated = jobCategoryService.updateCategory(form);
             redirectAttributes.addFlashAttribute("success",
                     "Đã cập nhật danh mục \"" + updated.getName() + "\" (ID: " + updated.getId() + ").");
-            return "redirect:/admin/categories/edit/" + updated.getId() + "?page=" + page + "&sort=" + sort + "&dir=" + dir;
+            return "redirect:/admin/categories/edit/" + updated.getId() + "?page=" + page + "&sort=" + sort + "&dir="
+                    + dir;
         } catch (Exception ex) {
             redirectAttributes.addFlashAttribute("error", ex.getMessage());
             return "redirect:/admin/categories";
@@ -407,7 +415,8 @@ public class AdminController {
         model.addAttribute("sortDir", normalizedDir);
         model.addAttribute("reverseDir", reverseDir);
         model.addAttribute("totalCategories", allCats.size());
-        model.addAttribute("activeCategoriesCount", allCats.stream().filter(c -> Boolean.TRUE.equals(c.getActive())).count());
+        model.addAttribute("activeCategoriesCount",
+                allCats.stream().filter(c -> Boolean.TRUE.equals(c.getActive())).count());
     }
 
     /**
@@ -416,7 +425,8 @@ public class AdminController {
     @GetMapping("/jobs/moderation")
     public String jobModeration(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
-        if (superAdmin == null) return "redirect:/login";
+        if (superAdmin == null)
+            return "redirect:/login";
 
         List<JobPosting> allJobs = jobPostingService.getAllJobs();
         long activeJobsCount = allJobs.stream().filter(j -> "ACTIVE".equalsIgnoreCase(j.getStatus())).count();
@@ -510,10 +520,12 @@ public class AdminController {
             YearMonth ym = curYm.minusMonths(i);
             growthLabels.add("T" + ym.format(ymFmt));
             growthStudents.add(allUsers.stream()
-                    .filter(u -> u.getRole() == Role.STUDENT && u.getCreatedAt() != null && YearMonth.from(u.getCreatedAt()).equals(ym))
+                    .filter(u -> u.getRole() == Role.STUDENT && u.getCreatedAt() != null
+                            && YearMonth.from(u.getCreatedAt()).equals(ym))
                     .count());
             growthCompanies.add(allUsers.stream()
-                    .filter(u -> u.getRole() == Role.COMPANY_ADMIN && u.getCreatedAt() != null && YearMonth.from(u.getCreatedAt()).equals(ym))
+                    .filter(u -> u.getRole() == Role.COMPANY_ADMIN && u.getCreatedAt() != null
+                            && YearMonth.from(u.getCreatedAt()).equals(ym))
                     .count());
         }
 
@@ -685,12 +697,13 @@ public class AdminController {
      */
     @GetMapping("/users/admins")
     public String listAdminUsers(@RequestParam(value = "status", defaultValue = "ALL") String status,
-                                 @RequestParam(value = "keyword", required = false) String keyword,
-                                 HttpSession session,
-                                 Model model,
-                                 RedirectAttributes redirectAttributes) {
+            @RequestParam(value = "keyword", required = false) String keyword,
+            HttpSession session,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
-        if (superAdmin == null) return "redirect:/login";
+        if (superAdmin == null)
+            return "redirect:/login";
 
         List<User> adminUsers = userService.searchUsers(Role.SUPER_ADMIN, status, keyword);
         long totalCount = userService.countUsersByRole(Role.SUPER_ADMIN);
@@ -714,14 +727,16 @@ public class AdminController {
     @GetMapping("/settings")
     public String settings(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
-        if (superAdmin == null) return "redirect:/login";
+        if (superAdmin == null)
+            return "redirect:/login";
 
         model.addAttribute("superAdmin", superAdmin);
         return "admin/settings";
     }
 
     /**
-     * Điều kiện xác định tin tuyển dụng cần kiểm tra/giám sát (ẩn, hết hạn, hoặc doanh nghiệp PENDING/LOCKED).
+     * Điều kiện xác định tin tuyển dụng cần kiểm tra/giám sát (ẩn, hết hạn, hoặc
+     * doanh nghiệp PENDING/LOCKED).
      */
     public static boolean isFlaggedForModeration(JobPosting job) {
         if (job == null) {
@@ -755,12 +770,13 @@ public class AdminController {
      */
     @PostMapping("/profile/update")
     public String updateAdminProfile(@RequestParam("fullName") String fullName,
-                                     @RequestParam(value = "email", required = false) String email,
-                                     @RequestParam(value = "phone", required = false) String phone,
-                                     HttpSession session,
-                                     RedirectAttributes redirectAttributes) {
+            @RequestParam(value = "email", required = false) String email,
+            @RequestParam(value = "phone", required = false) String phone,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
-        if (superAdmin == null) return "redirect:/login";
+        if (superAdmin == null)
+            return "redirect:/login";
 
         try {
             User user = userService.findById(superAdmin.getId()).orElse(superAdmin);
@@ -786,17 +802,18 @@ public class AdminController {
      */
     @PostMapping("/profile/change-password")
     public String changeAdminPassword(@RequestParam("currentPassword") String currentPassword,
-                                      @RequestParam("newPassword") String newPassword,
-                                      @RequestParam("confirmPassword") String confirmPassword,
-                                      HttpSession session,
-                                      RedirectAttributes redirectAttributes) {
+            @RequestParam("newPassword") String newPassword,
+            @RequestParam("confirmPassword") String confirmPassword,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
-        if (superAdmin == null) return "redirect:/login";
+        if (superAdmin == null)
+            return "redirect:/login";
 
         try {
             User user = userService.findById(superAdmin.getId()).orElse(superAdmin);
-            if (!user.getPassword().equalsIgnoreCase(currentPassword)) {
-                redirectAttributes.addFlashAttribute("error", "Mật khẩu hiện tại không chính xác!");
+            if (currentPassword == null || user.getPassword() == null || !user.getPassword().equals(currentPassword)) {
+                redirectAttributes.addFlashAttribute("pwdError", "Mật khẩu hiện tại không chính xác!");
                 return "redirect:/admin/profile";
             }
             if (!newPassword.equals(confirmPassword)) {

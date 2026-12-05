@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{common/header :: header-head}"></th:block>
+  <title>Điều Khoản Sử Dụng - JOB PORTAL</title>
+  <link rel="stylesheet" th:href="@{/css/astryx-legal.css(v='20261205')}" href="/css/astryx-legal.css">
+  <script th:src="@{/js/astryx-legal.js(v='20261205')}" src="/js/astryx-legal.js" defer></script>
+</head>
+<body>
+  <nav th:replace="~{common/header :: header-nav}"></nav>
+
+  <main id="astryxLegalRoot" class="astryx-page" data-astryx-mode="light">
+    <div class="astryx-shell">
+      <!-- Topbar: Breadcrumb + Astryx SegmentedControl + Mode Switch -->
+      <div class="astryx-topbar">
+        <nav class="astryx-breadcrumbs" aria-label="Đường dẫn">
+          <a th:href="@{/}">Trang chủ</a>
+          <span>/</span>
+          <span>Thông tin hỗ trợ</span>
+          <span>/</span>
+          <strong style="color: var(--color-text-primary);">Điều khoản sử dụng</strong>
+        </nav>
+
+        <div class="astryx-toolbar-actions">
+          <div class="astryx-segmented" role="tablist" aria-label="Chuyển tài liệu">
+            <a th:href="@{/privacy-policy}" class="astryx-segment">
+              <i class="bi bi-shield-lock"></i>
+              <span>Chính sách bảo mật</span>
+            </a>
+            <a th:href="@{/terms}" class="astryx-segment is-active" aria-current="page">
+              <i class="bi bi-file-earmark-text"></i>
+              <span>Điều khoản sử dụng</span>
+            </a>
+          </div>
+
+          <button id="astryxThemeToggle" type="button" class="astryx-mode-btn" aria-label="Đổi chế độ Sáng/Tối">
+            <i class="bi bi-circle-half"></i>
+            <span id="astryxThemeLabel">Giao diện Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Card -->
+      <section class="astryx-doc-hero">
+        <div class="astryx-badge-row">
+          <span class="astryx-badge astryx-badge--info"><i class="bi bi-file-earmark-check"></i> Quy chế &amp; Điều khoản</span>
+          <span class="astryx-badge astryx-badge--warning">Không thu phí đặt cọc ứng viên</span>
+          <span class="astryx-badge astryx-badge--neutral">Phiên bản 2.0 • 12/2026</span>
+        </div>
+
+        <h1 class="astryx-display-title">Điều Khoản Sử Dụng Dịch Vụ</h1>
+        <p class="astryx-lead">
+          Khi tạo tài khoản và sử dụng nền tảng tuyển dụng JOB PORTAL, Sinh viên và Nhà tuyển dụng đồng ý tuân thủ các quy tắc về tính trung thực thông tin, kiểm duyệt doanh nghiệp và bảo vệ quyền lợi cộng đồng ứng viên.
+        </p>
+
+        <div class="astryx-meta-grid">
+          <div class="astryx-meta-item">
+            <span class="astryx-meta-label">Tài khoản Sinh viên</span>
+            <span class="astryx-meta-value">Tìm việc, nộp CV &amp; đánh giá môi trường làm việc</span>
+          </div>
+          <div class="astryx-meta-item">
+            <span class="astryx-meta-label">Tài khoản Nhà tuyển dụng</span>
+            <span class="astryx-meta-value">Xét duyệt hồ sơ đối tác trước khi hiển thị công khai</span>
+          </div>
+          <div class="astryx-meta-item">
+            <span class="astryx-meta-label">Tiếp nhận khiếu nại</span>
+            <span class="astryx-meta-value">support@jobportal.vn</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layout 2 cột -->
+      <div class="astryx-doc-layout">
+        <aside class="astryx-outline-card">
+          <div class="astryx-outline-title">Nội dung chính</div>
+          <div class="astryx-outline">
+            <div class="astryx-outline-track" aria-hidden="true">
+              <div id="astryxOutlineIndicator" class="astryx-outline-indicator"></div>
+            </div>
+            <ul id="astryxOutlineList" class="astryx-outline-list">
+              <li><a href="#general-rules" class="astryx-outline-link is-active">1. Quy định đăng ký &amp; tài khoản</a></li>
+              <li><a href="#candidate-rules" class="astryx-outline-link">2. Quyền &amp; nghĩa vụ Sinh viên</a></li>
+              <li><a href="#employer-rules" class="astryx-outline-link">3. Trách nhiệm Nhà tuyển dụng</a></li>
+              <li><a href="#operating-rules" class="astryx-outline-link">4. Quy chế duyệt &amp; xử lý vi phạm</a></li>
+              <li><a href="#role-matrix" class="astryx-outline-link">5. Quyền hạn theo nhóm người dùng</a></li>
+            </ul>
+          </div>
+
+          <div class="astryx-outline-footer">
+            <a th:href="@{/privacy-policy}" class="astryx-btn astryx-btn--secondary">Đọc Chính sách bảo mật</a>
+            <a th:href="@{/employer/register}" class="astryx-btn astryx-btn--primary">Đăng ký Doanh nghiệp</a>
+          </div>
+        </aside>
+
+        <div class="astryx-sections-stack">
+          <section id="general-rules" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">01</span>
+                <h2 class="astryx-h2">Quy định đăng ký &amp; sử dụng đúng tài khoản</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--neutral">Bắt buộc</span>
+            </div>
+            <ul class="astryx-list">
+              <li><strong>Chọn đúng loại tài khoản:</strong> Sinh viên tìm việc đăng ký tại <a th:href="@{/register}" style="color: var(--color-text-blue); font-weight: 600;">cổng Sinh viên</a>; các doanh nghiệp, cửa hàng hoặc đơn vị cần tuyển nhân sự đăng ký riêng tại <a th:href="@{/employer/register}" style="color: var(--color-text-blue); font-weight: 600;">cổng Nhà tuyển dụng</a> kèm đầy đủ thông tin công ty.</li>
+              <li><strong>Tự bảo quản thông tin đăng nhập:</strong> Người dùng có trách nhiệm giữ bí mật mật khẩu cá nhân và hộp thư email đã đăng ký (bao gồm email dùng để nhận mã OTP khôi phục tài khoản).</li>
+              <li><strong>Sử dụng đúng chức năng được cấp:</strong> Tài khoản chỉ được sử dụng các tính năng tương ứng với vai trò Sinh viên hoặc Nhà tuyển dụng đã đăng ký hợp lệ.</li>
+            </ul>
+          </section>
+
+          <section id="candidate-rules" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">02</span>
+                <h2 class="astryx-h2">Quyền lợi &amp; trách nhiệm của Sinh viên / Ứng viên</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--success">Miễn phí 100%</span>
+            </div>
+            <ul class="astryx-list">
+              <li>Sinh viên được tìm kiếm việc làm, xem hồ sơ các doanh nghiệp uy tín, nộp đơn ứng tuyển trực tuyến hoàn toàn miễn phí và chia sẻ đánh giá trung thực sau khi phỏng vấn hoặc làm việc.</li>
+              <li>Ứng viên cam kết kê khai trung thực thông tin cá nhân, không giả mạo hồ sơ người khác và không gửi đơn hàng loạt gây nhiễu quy trình tuyển dụng.</li>
+            </ul>
+          </section>
+
+          <section id="employer-rules" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">03</span>
+                <h2 class="astryx-h2">Nghĩa vụ &amp; các hành vi bị cấm đối với Nhà tuyển dụng</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--error">Kiểm soát nghiêm ngặt</span>
+            </div>
+            <ul class="astryx-list">
+              <li>Tin tuyển dụng phải nêu rõ nội dung công việc, địa điểm làm việc, thời gian và mức lương cam kết rõ ràng.</li>
+              <li><strong>Nghiêm cấm tuyệt đối:</strong> thu tiền đặt cọc giữ chỗ, thu phí đồng phục/hồ sơ trước khi đi làm, tuyển dụng đa cấp trá hình hoặc sử dụng thông tin sinh viên sai mục đích tuyển dụng.</li>
+              <li>Doanh nghiệp chỉ được hiển thị công khai và sử dụng gói dịch vụ đăng tin sau khi hoàn tất quy trình kiểm duyệt từ Ban quản trị sàn.</li>
+            </ul>
+            <div class="astryx-banner astryx-banner--error">
+              <i class="bi bi-shield-exclamation mt-1"></i>
+              <div>
+                <div class="astryx-banner-title">Cam kết bảo vệ sinh viên trước tin tuyển dụng giả mạo</div>
+                <div class="astryx-banner-desc">
+                  Bất kỳ doanh nghiệp nào bị phát hiện thu phí đặt cọc trái phép hoặc đăng tin sai sự thật sẽ bị khóa tài khoản ngay lập tức, ẩn toàn bộ tin đăng và gỡ khỏi danh sách doanh nghiệp công khai.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="operating-rules" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">04</span>
+                <h2 class="astryx-h2">Quy chế xét duyệt đối tác &amp; giải quyết phản ánh</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--warning">Kiểm duyệt trước khi đăng</span>
+            </div>
+            <ul class="astryx-list">
+              <li><strong>Xét duyệt hồ sơ doanh nghiệp mới:</strong> Sau khi doanh nghiệp gửi hồ sơ đăng ký, tài khoản sẽ ở trạng thái chờ duyệt để Quản trị viên xác minh tính xác thực trước khi hiển thị công khai trên trang chủ và danh sách đối tác.</li>
+              <li><strong>Tự động ẩn doanh nghiệp không đạt chuẩn:</strong> Các đơn vị đang chờ duyệt hoặc đang bị tạm khóa do vi phạm sẽ không xuất hiện trên trang tìm kiếm của ứng viên.</li>
+              <li><strong>Kênh tiếp nhận tố cáo:</strong> Nếu gặp tin đăng có dấu hiệu thu phí hoặc lừa đảo, bạn hãy báo ngay về email <strong>support@jobportal.vn</strong> hoặc hotline <strong>(028) 7300 5588</strong> để Ban quản trị kịp thời xử lý.</li>
+            </ul>
+          </section>
+
+          <section id="role-matrix" class="astryx-card">
+            <div class="astryx-card-header">
+              <div class="astryx-card-title-group">
+                <span class="astryx-section-index">05</span>
+                <h2 class="astryx-h2">Tóm tắt quyền hạn theo nhóm người dùng</h2>
+              </div>
+              <span class="astryx-badge astryx-badge--neutral">Quy định chung</span>
+            </div>
+            <div class="astryx-table-wrap">
+              <table class="astryx-table">
+                <thead>
+                  <tr>
+                    <th>Nhóm người dùng</th>
+                    <th>Cách tham gia</th>
+                    <th>Quyền lợi chính</th>
+                    <th>Biện pháp khi vi phạm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sinh viên / Ứng viên</td>
+                    <td>Đăng ký tài khoản cá nhân miễn phí</td>
+                    <td>Tìm việc, nộp CV, xem doanh nghiệp, cập nhật hồ sơ</td>
+                    <td>Nhắc nhở hoặc tạm khóa tài khoản</td>
+                  </tr>
+                  <tr>
+                    <td>Nhà tuyển dụng / Doanh nghiệp</td>
+                    <td>Gửi hồ sơ doanh nghiệp để xét duyệt</td>
+                    <td>Quản lý tin tuyển dụng, xem CV ứng viên, đánh giá</td>
+                    <td>Tạm khóa công ty &amp; ẩn toàn bộ tin đăng</td>
+                  </tr>
+                  <tr>
+                    <td>Ban Quản trị sàn</td>
+                    <td>Tài khoản điều hành nội bộ</td>
+                    <td>Kiểm duyệt đối tác, giám sát tin đăng &amp; bảo vệ ứng viên</td>
+                    <td>Xử lý khiếu nại và bảo đảm an toàn hệ thống</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a th:href="@{/privacy-policy}" class="astryx-btn astryx-btn--primary">Xem Chính sách bảo mật</a>
+              <a th:href="@{/register}" class="astryx-btn astryx-btn--secondary">Đăng ký Sinh viên</a>
+              <a th:href="@{/}" class="astryx-btn astryx-btn--secondary">Về Trang chủ</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer th:replace="~{common/footer :: footer}"></footer>
+</body>
+</html>

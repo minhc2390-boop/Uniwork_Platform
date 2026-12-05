@@ -34,9 +34,7 @@ public class HomeController {
         List<JobPosting> allActiveJobs = jobPostingService.getAllActiveJobs();
         List<JobPosting> latestJobs = jobPostingService.getLatestJobs();
         List<JobCategory> categories = jobCategoryService.getAllActiveCategories();
-        List<Employer> activeEmployers = employerService.getAllEmployers().stream()
-                .filter(e -> !"LOCKED".equalsIgnoreCase(e.getStatus()))
-                .toList();
+        List<Employer> activeEmployers = employerService.getPublicApprovedEmployers();
         List<Employer> featuredEmployers = activeEmployers.stream().limit(4).toList();
 
         Map<Long, Long> categoryJobCounts = allActiveJobs.stream()
@@ -47,7 +45,7 @@ public class HomeController {
                 .filter(j -> j.getEmployer() != null && j.getEmployer().getId() != null)
                 .collect(Collectors.groupingBy(j -> j.getEmployer().getId(), Collectors.counting()));
 
-        List<CompanyReview> recentReviews = companyReviewRepository.findTop3ByOrderByCreatedAtDesc();
+        List<CompanyReview> recentReviews = companyReviewRepository.findTop3PublicOrderByCreatedAtDesc();
 
         model.addAttribute("latestJobs", latestJobs);
         model.addAttribute("categories", categories);
@@ -61,5 +59,15 @@ public class HomeController {
         model.addAttribute("totalStudents", userRepository.countByRole(Role.STUDENT));
         model.addAttribute("totalCategories", categories.size());
         return "index";
+    }
+
+    @GetMapping("/privacy-policy")
+    public String privacyPolicy() {
+        return "privacy-policy";
+    }
+
+    @GetMapping("/terms")
+    public String termsOfService() {
+        return "terms";
     }
 }

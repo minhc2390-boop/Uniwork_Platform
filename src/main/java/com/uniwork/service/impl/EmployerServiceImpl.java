@@ -136,6 +136,18 @@ public class EmployerServiceImpl implements EmployerService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<Employer> getPublicApprovedEmployers() {
+        return employerRepository.findAllPublicApprovedEmployers();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean isPublicApprovedEmployer(Long id) {
+        return id != null && employerRepository.isPublicApprovedEmployer(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<Employer> getEmployersByStatus(String status) {
         if (status == null || status.equalsIgnoreCase("ALL") || status.isBlank()) {
             return employerRepository.findAllByOrderByCompanyNameAsc();
