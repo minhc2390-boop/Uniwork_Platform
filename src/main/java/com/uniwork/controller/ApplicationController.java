@@ -11,17 +11,21 @@ import com.uniwork.service.NotificationService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -36,9 +40,14 @@ import java.util.UUID;
 @Slf4j
 public class ApplicationController {
 
+    private static final Set<String> ALLOWED_CV_EXTENSIONS = Set.of(".pdf", ".doc", ".docx");
+
     private final JobApplicationService jobApplicationService;
     private final JobPostingService jobPostingService;
     private final NotificationService notificationService;
+
+    @Value("${uniwork.upload-dir:uploads}")
+    private String uploadDirectory = "uploads";
 
     /**
      * Sinh viên nộp đơn ứng tuyển vào bài đăng
@@ -76,26 +85,35 @@ public class ApplicationController {
         }
 
         // 4. Tạo DTO và lưu đơn ứng tuyển
+        Path uploadedCvPath = null;
         try {
-            // Xử lý tệp CV upload trực tiếp từ máy (Prompt #432 Animation)
+            // Kiểm tra ở backend vì thuộc tính accept trên input có thể bị bỏ qua.
             if (cvFile != null && !cvFile.isEmpty()) {
+                String originalFilename = cvFile.getOriginalFilename();
+                String ext = getFileExtension(originalFilename);
+                if (!ALLOWED_CV_EXTENSIONS.contains(ext)) {
+                    redirectAttributes.addFlashAttribute("error",
+                            "Tệp CV không hợp lệ. Vui lòng chọn tệp .pdf, .doc hoặc .docx.");
+                    return "redirect:/jobs/" + jobId;
+                }
+
                 try {
-                    Path uploadPath = Paths.get("uploads", "cv").toAbsolutePath().normalize();
-                    if (!Files.exists(uploadPath)) {
-                        Files.createDirectories(uploadPath);
-                    }
-                    String originalFilename = cvFile.getOriginalFilename();
-                    String ext = "";
-                    if (originalFilename != null && originalFilename.lastIndexOf('.') > 0) {
-                        ext = originalFilename.substring(originalFilename.lastIndexOf('.')).toLowerCase();
-                    }
-                    String safeName = UUID.randomUUID() + (ext.isEmpty() ? ".pdf" : ext);
+                    Path uploadPath = Paths.get(uploadDirectory, "cv").toAbsolutePath().normalize();
+                    Files.createDirectories(uploadPath);
+                    String safeName = UUID.randomUUID() + ext;
                     Path targetLocation = uploadPath.resolve(safeName);
-                    Files.copy(cvFile.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
+                    uploadedCvPath = targetLocation;
+                    try (var inputStream = cvFile.getInputStream()) {
+                        Files.copy(inputStream, targetLocation, StandardCopyOption.REPLACE_EXISTING);
+                    }
                     cvUrl = "/uploads/cv/" + safeName;
                     log.info("Đã lưu tệp CV tải lên của sinh viên '{}' thành công: {}", currentUser.getUsername(), cvUrl);
                 } catch (Exception ex) {
-                    log.error("Lỗi khi lưu tệp CV tải lên: {}", ex.getMessage());
+                    removeUploadedCvOnFailure(uploadedCvPath, jobId);
+                    log.error("Lỗi khi lưu tệp CV tải lên của sinh viên '{}'.", currentUser.getUsername(), ex);
+                    redirectAttributes.addFlashAttribute("error",
+                            "Không thể lưu tệp CV. Đơn ứng tuyển chưa được gửi; vui lòng thử lại.");
+                    return "redirect:/jobs/" + jobId;
                 }
             }
 
@@ -106,7 +124,12 @@ public class ApplicationController {
             dto.setStudentScheduleNotes(studentScheduleNotes != null ? studentScheduleNotes.trim() : "");
             dto.setCvUrl(cvUrl != null ? cvUrl.trim() : "");
 
-            jobApplicationService.applyForJob(dto);
+            try {
+                jobApplicationService.applyForJob(dto);
+            } catch (Exception ex) {
+                removeUploadedCvOnFailure(uploadedCvPath, jobId);
+                throw ex;
+            }
 
             log.info("Sinh viên '{}' (ID: {}) đã nộp đơn ứng tuyển vào bài đăng ID: {}",
                     currentUser.getUsername(), currentUser.getId(), jobId);
@@ -136,7 +159,8 @@ public class ApplicationController {
                     "Đã nộp hồ sơ ứng tuyển thành công! Nhà tuyển dụng sẽ liên hệ với bạn sớm nhất.");
 
         } catch (IllegalStateException e) {
-            log.warn("Sinh viên '{}' cố nộp trùng đơn ứng tuyển bài ID: {}", currentUser.getUsername(), jobId);
+            log.warn("Không thể nhận đơn ứng tuyển của sinh viên '{}' cho bài ID {}: {}",
+                    currentUser.getUsername(), jobId, e.getMessage());
             redirectAttributes.addFlashAttribute("error", e.getMessage());
 
         } catch (Exception e) {
@@ -147,5 +171,30 @@ public class ApplicationController {
         }
 
         return "redirect:/jobs/" + jobId;
+    }
+
+    private static String getFileExtension(String filename) {
+        if (filename == null || filename.isBlank()) {
+            return "";
+        }
+
+        int lastSeparator = Math.max(filename.lastIndexOf('/'), filename.lastIndexOf('\\'));
+        int lastDot = filename.lastIndexOf('.');
+        if (lastDot <= lastSeparator) {
+            return "";
+        }
+        return filename.substring(lastDot).toLowerCase(Locale.ROOT);
+    }
+
+    private void removeUploadedCvOnFailure(Path uploadedCvPath, Long jobId) {
+        if (uploadedCvPath == null) {
+            return;
+        }
+        try {
+            Files.deleteIfExists(uploadedCvPath);
+        } catch (IOException ex) {
+            log.warn("Không thể dọn tệp CV tạm sau khi đơn ứng tuyển bài ID {} thất bại: {}",
+                    jobId, ex.getMessage());
+        }
     }
 }

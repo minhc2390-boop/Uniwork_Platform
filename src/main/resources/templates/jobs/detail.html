@@ -178,7 +178,7 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold small d-flex justify-content-between align-items-center">
                             <span><i class="bi bi-file-earmark-arrow-up me-1 text-primary"></i>Tải lên CV / Hồ sơ ứng tuyển:</span>
-                            <span class="text-muted fw-normal" style="font-size: 11px;">Hỗ trợ PDF, DOCX, PNG (Tối đa 10MB)</span>
+                            <span class="text-muted fw-normal" style="font-size: 11px;">Hỗ trợ PDF, DOC, DOCX (Tối đa 10MB)</span>
                         </label>
                         <input type="hidden" name="cvUrl" id="u432CvUrl" value="">
                         
@@ -214,7 +214,7 @@
                               <p class="u432-nm"></p>
                               <button type="button" class="u432-change-btn">Chọn tệp khác</button>
                             </div>
-                            <input class="u432-file" id="u432FileInput" name="cvFile" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" tabindex="-1" aria-hidden="true">
+                            <input class="u432-file" id="u432FileInput" name="cvFile" type="file" accept=".pdf,.doc,.docx" tabindex="-1" aria-hidden="true">
                           </div>
                           <p class="u432-live" role="status"></p>
                         </div>
@@ -227,8 +227,8 @@
                           var dz = q('.u432-dz'), ring = q('.u432-ring .pg'), nm = q('.u432-nm'), tag = q('.u432-doc .tg'), tagT = q('.u432-doc text'), file = q('.u432-file'), live = q('.u432-live'), changeBtn = q('.u432-change-btn');
                           var cvUrlInput = document.getElementById('u432CvUrl');
                           var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                          var T = { ok: 'Đã sẵn sàng nộp', big: 'Vượt quá 10MB cho phép' };
-                          var COL = { pdf: '#E5484D', png: '#8E4EC6', jpg: '#0090FF', jpeg: '#0090FF', doc: '#2B63D9', docx: '#2B63D9', zip: '#C27A12' };
+                          var T = { ok: 'Đã sẵn sàng nộp', big: 'Vượt quá 10MB cho phép', invalid: 'Chỉ hỗ trợ tệp PDF, DOC hoặc DOCX' };
+                          var COL = { pdf: '#E5484D', doc: '#2B63D9', docx: '#2B63D9' };
                           var busy = false, raf = 0;
                           function size(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + 'KB' : (b / 1048576).toFixed(1) + 'MB'; }
                           function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -237,6 +237,15 @@
                             if (busy || !f) return;
                             busy = true;
                             var ext = (/\.([a-z0-9]+)$/i.exec(f.name) || [, 'file'])[1].toLowerCase();
+                            if (['pdf', 'doc', 'docx'].indexOf(ext) === -1) {
+                              root.classList.remove('is-up', 'is-done', 'is-out', 'is-drag');
+                              root.classList.add('is-err');
+                              live.textContent = T.invalid;
+                              if (cvUrlInput) cvUrlInput.value = '';
+                              file.value = '';
+                              busy = false;
+                              return;
+                            }
                             tag.style.setProperty('--c', COL[ext] || '#1D4ED8');
                             tagT.textContent = ext.slice(0, 4).toUpperCase();
                             root.classList.remove('is-done', 'is-out', 'is-err', 'is-drag');

@@ -1,6 +1,7 @@
 package com.uniwork.service.impl;
 
 import com.uniwork.dto.JobApplicationDTO;
+import com.uniwork.entity.Employer;
 import com.uniwork.entity.JobApplication;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.User;
@@ -14,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -46,6 +48,19 @@ public class JobApplicationServiceImpl implements JobApplicationService {
 
         JobPosting job = jobPostingRepository.findById(dto.getJobPostingId())
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy tin tuyển dụng"));
+
+        if (!"ACTIVE".equalsIgnoreCase(job.getStatus())) {
+            throw new IllegalStateException("Tin tuyển dụng này hiện không còn nhận hồ sơ ứng tuyển.");
+        }
+
+        Employer employer = job.getEmployer();
+        if (employer == null || !"APPROVED".equalsIgnoreCase(employer.getStatus())) {
+            throw new IllegalStateException("Nhà tuyển dụng chưa được phê duyệt hoặc không còn hoạt động.");
+        }
+
+        if (job.getDeadline() != null && job.getDeadline().isBefore(LocalDate.now())) {
+            throw new IllegalStateException("Tin tuyển dụng đã quá hạn nộp hồ sơ.");
+        }
 
         JobApplication application = JobApplication.builder()
                 .student(student)

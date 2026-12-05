@@ -281,7 +281,6 @@
     setTimeout(initSSE, 800);
 
     // Hỗ trợ toggle dropdown tùy biến (dành cho trang index.html không dùng Bootstrap dropdown)
-    const notifBtn = document.getElementById('notifDropdownBtn');
     const notifMenu = document.getElementById('notifDropdownMenu');
     const notifClose = document.getElementById('btnCloseNotif');
 
