@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common/header :: header-head}"></head>
+<body style="background-color: #F8FAFC;">
+
+<nav th:replace="~{common/header :: header-nav}"></nav>
+
+<!-- Hero Header -->
+<section style="background: linear-gradient(135deg, #102B50 0%, #1D4ED8 100%); padding: 48px 0 84px;">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-9">
+                <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold"
+                      style="background: rgba(255,255,255,0.14); color: #E0F2FE; font-size: 12px; letter-spacing: 0.4px;">
+                    <i class="bi bi-building-check me-1"></i>
+                    <span th:text="#{empReg.badge}">Cổng Doanh Nghiệp Cần Thơ</span>
+                </span>
+                <h1 class="fw-bold text-white mb-3" style="font-family: 'Manrope', sans-serif; font-size: clamp(1.75rem, 3vw, 2.35rem);"
+                    th:text="#{empReg.title}">
+                    Đăng Ký Tài Khoản Nhà Tuyển Dụng
+                </h1>
+                <p class="text-white-50 mb-0 mx-auto" style="max-width: 720px; font-size: 15px; line-height: 1.65;"
+                   th:text="#{empReg.subtitle}">
+                    Hoàn tất thông tin đại diện và hồ sơ doanh nghiệp để kết nối với cộng đồng sinh viên TP. Cần Thơ. Hồ sơ công ty sẽ được quản trị viên xét duyệt nhanh chóng.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Registration Form (3 Sections) -->
+<section class="pb-5" style="margin-top: -52px;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-10">
+
+                <!-- Alerts -->
+                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm mb-4 border-0" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <span th:text="${error}">Lỗi đăng ký</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm mb-4 border-0" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <span th:text="${success}">Đăng ký thành công</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <form th:action="@{/employer/register}" th:object="${form}" method="post" enctype="multipart/form-data" id="employerRegisterForm">
+
+                    <!-- ========================================================= -->
+                    <!-- PHẦN 1: THÔNG TIN TÀI KHOẢN ĐẠI DIỆN                      -->
+                    <!-- ========================================================= -->
+                    <div class="card border-0 rounded-4 shadow-sm mb-4 overflow-hidden">
+                        <div class="card-header bg-white border-bottom px-4 py-3.5 d-flex align-items-center gap-3">
+                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold text-white flex-shrink-0"
+                                  style="width: 34px; height: 34px; background: #102B50; font-size: 14px;">1</span>
+                            <div>
+                                <h5 class="fw-bold mb-0" style="font-family: 'Manrope', sans-serif; color: #102B50; font-size: 17px;"
+                                    th:text="#{empReg.step1.title}">Phần 1: Thông tin tài khoản đại diện</h5>
+                                <div class="text-secondary small" th:text="#{empReg.step1.desc}">
+                                    Tài khoản dùng để đăng nhập vào Cổng Quản Trị Tuyển Dụng (Company Admin).
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="empFullName" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.fullName}">Họ và tên người đại diện</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="empFullName" name="fullName"
+                                           th:value="*{fullName}" th:placeholder="#{empReg.ph.fullName}" placeholder="VD: Nguyễn Minh Khoa - Quản lý Nhân sự" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="empUsername" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.username}">Tên đăng nhập</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="empUsername" name="username"
+                                           th:value="*{username}" th:placeholder="#{empReg.ph.username}" placeholder="VD: hr_cafecantho" required autocomplete="username">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="empEmail" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.email}">Email đăng nhập &amp; liên hệ</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="email" class="form-control" id="empEmail" name="email"
+                                           th:value="*{email}" th:placeholder="#{empReg.ph.email}" placeholder="tuyendung@doanhnghiep.vn" required autocomplete="email">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="empPhone" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.phone}">Số điện thoại liên hệ</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="tel" class="form-control" id="empPhone" name="phone"
+                                           th:value="*{phone}" th:placeholder="#{empReg.ph.phone}" placeholder="VD: 0292 3888 999 / 0939 xxx xxx" required autocomplete="tel">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="empPassword" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.password}">Mật khẩu (≥6 ký tự)</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="password" class="form-control" id="empPassword" name="password"
+                                           minlength="6" th:placeholder="#{empReg.ph.password}" placeholder="Nhập mật khẩu tối thiểu 6 ký tự" required autocomplete="new-password">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="empConfirmPassword" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.confirmPassword}">Xác nhận mật khẩu</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="password" class="form-control" id="empConfirmPassword" name="confirmPassword"
+                                           minlength="6" th:placeholder="#{empReg.ph.confirmPassword}" placeholder="Nhập lại mật khẩu xác nhận" required autocomplete="new-password">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================================= -->
+                    <!-- PHẦN 2: HỒ SƠ CÔNG TY GỬI LÊN SÀN                         -->
+                    <!-- ========================================================= -->
+                    <div class="card border-0 rounded-4 shadow-sm mb-4 overflow-hidden">
+                        <div class="card-header bg-white border-bottom px-4 py-3.5 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold text-white flex-shrink-0"
+                                      style="width: 34px; height: 34px; background: #1D4ED8; font-size: 14px;">2</span>
+                                <div>
+                                    <h5 class="fw-bold mb-0" style="font-family: 'Manrope', sans-serif; color: #102B50; font-size: 17px;"
+                                        th:text="#{empReg.step2.title}">Phần 2: Hồ sơ công ty gửi lên sàn</h5>
+                                    <div class="text-secondary small" th:text="#{empReg.step2.desc}">
+                                        Thông tin doanh nghiệp sẽ được gửi ở trạng thái Chờ duyệt (PENDING) để đảm bảo uy tín trên sàn.
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-1.5 small">
+                                <i class="bi bi-shield-check me-1"></i><span th:text="#{empReg.verifiedBadge}">Kiểm duyệt minh bạch</span>
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="companyName" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.companyName}">Tên công ty / Cửa hàng</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="companyName" name="companyName"
+                                           th:value="*{companyName}" th:placeholder="#{empReg.ph.companyName}" placeholder="VD: Highlands Coffee Bến Ninh Kiều" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="companyWebsite" class="form-label small fw-semibold text-dark"
+                                           th:text="#{empReg.website}">Website doanh nghiệp</label>
+                                    <input type="url" class="form-control" id="companyWebsite" name="website"
+                                           th:value="*{website}" th:placeholder="#{empReg.ph.website}" placeholder="https://doanhnghiep.vn">
+                                </div>
+                                <div class="col-12 col-md-5">
+                                    <label for="companyDistrict" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.district}">Quận / Huyện tại TP. Cần Thơ</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select" id="companyDistrict" name="district" required>
+                                        <option th:each="dist : ${canThoDistricts}"
+                                                th:value="${dist}"
+                                                th:text="${dist}"
+                                                th:selected="*{district} == ${dist}">Quận Ninh Kiều</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-7">
+                                    <label for="detailAddress" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.detailAddress}">Địa chỉ chi tiết (Số nhà, đường, phường/xã)</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="detailAddress" name="detailAddress"
+                                           th:value="*{detailAddress}" th:placeholder="#{empReg.ph.detailAddress}" placeholder="VD: Số 209 Đường 30/4, Phường Xuân Khánh" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="companyDescription" class="form-label small fw-semibold text-dark"
+                                           th:text="#{empReg.companyDesc}">Mô tả doanh nghiệp &amp; môi trường làm việc</label>
+                                    <textarea class="form-control" id="companyDescription" name="description" rows="3"
+                                              th:text="*{description}" th:placeholder="#{empReg.ph.companyDesc}"
+                                              placeholder="Giới thiệu lĩnh vực hoạt động, quy mô chi nhánh tại Cần Thơ và văn hóa làm việc dành cho sinh viên..."></textarea>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="logoFile" class="form-label small fw-semibold text-dark"
+                                           th:text="#{empReg.logoFile}">Tải lên Logo công ty (Tùy chọn)</label>
+                                    <input type="file" class="form-control" id="logoFile" name="logoFile"
+                                           accept="image/png, image/jpeg, image/jpg, image/webp, image/svg+xml">
+                                    <div class="form-text small" th:text="#{empReg.logoHelp}">PNG, JPG, WEBP, SVG — Tối đa 5MB.</div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="companyLogo" class="form-label small fw-semibold text-dark"
+                                           th:text="#{empReg.logoUrl}">Hoặc dán đường dẫn Logo (URL)</label>
+                                    <input type="url" class="form-control" id="companyLogo" name="companyLogo"
+                                           th:value="*{companyLogo}" th:placeholder="#{empReg.ph.logoUrl}" placeholder="https://example.com/logo.png">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================================= -->
+                    <!-- PHẦN 3: TÙY CHỌN ĐĂNG NGAY TIN TUYỂN DỤNG ĐẦU TIÊN        -->
+                    <!-- ========================================================= -->
+                    <div class="card border-0 rounded-4 shadow-sm mb-4 overflow-hidden">
+                        <div class="card-header bg-white border-bottom px-4 py-3.5">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold text-white flex-shrink-0"
+                                          style="width: 34px; height: 34px; background: #0EA5E9; font-size: 14px;">3</span>
+                                    <div>
+                                        <h5 class="fw-bold mb-0" style="font-family: 'Manrope', sans-serif; color: #102B50; font-size: 17px;"
+                                            th:text="#{empReg.step3.title}">Phần 3: Đăng ngay tin tuyển dụng đầu tiên (Tùy chọn)</h5>
+                                        <div class="text-secondary small" th:text="#{empReg.step3.desc}">
+                                            Bật tùy chọn này nếu bạn muốn tạo sẵn bài đăng tuyển dụng đầu tiên ngay khi đăng ký.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="postFirstJobToggle"
+                                           name="postFirstJob" value="true" th:checked="*{postFirstJob}"
+                                           style="width: 44px; height: 22px; cursor: pointer;">
+                                    <label class="form-check-label fw-semibold ms-2 small text-primary" for="postFirstJobToggle"
+                                           style="cursor: pointer;" th:text="#{empReg.step3.toggle}">
+                                        Đăng ngay tin tuyển dụng đầu tiên
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="firstJobSection" class="card-body p-4" th:classappend="*{postFirstJob} ? '' : 'd-none'">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="jobTitle" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.jobTitle}">Tiêu đề tin tuyển dụng</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control first-job-required" id="jobTitle" name="jobTitle"
+                                           th:value="*{jobTitle}" th:placeholder="#{empReg.ph.jobTitle}"
+                                           placeholder="VD: Tuyển Nhân Viên Pha Chế Part-Time Ca Linh Hoạt Cho Sinh Viên">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="jobCategoryId" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.jobCategory}">Danh mục ngành nghề</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select first-job-required" id="jobCategoryId" name="categoryId">
+                                        <option value="" th:text="#{empReg.jobCategorySelect}">-- Chọn danh mục ngành nghề --</option>
+                                        <option th:each="cat : ${categories}"
+                                                th:value="${cat.id}"
+                                                th:text="${cat.name}"
+                                                th:selected="*{categoryId} != null and *{categoryId} == ${cat.id}">Ngành nghề</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="jobType" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.jobType}">Loại hình công việc</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select first-job-required" id="jobType" name="jobType">
+                                        <option th:each="type : ${jobTypes}"
+                                                th:value="${type}"
+                                                th:text="${type}"
+                                                th:selected="*{jobType} == ${type}">Part-time</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="salaryRange" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.salaryRange}">Mức lương</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control first-job-required" id="salaryRange" name="salaryRange"
+                                           th:value="*{salaryRange}" th:placeholder="#{empReg.ph.salaryRange}" placeholder="VD: 24.000đ - 28.000đ / giờ">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="deadline" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.deadline}">Hạn nộp hồ sơ</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="date" class="form-control first-job-required" id="deadline" name="deadline"
+                                           th:value="*{deadline}">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="jobDistrict" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.jobDistrict}">Khu vực làm việc (Cần Thơ)</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select first-job-required" id="jobDistrict" name="jobDistrict">
+                                        <option th:each="dist : ${canThoDistricts}"
+                                                th:value="${dist}"
+                                                th:text="${dist}"
+                                                th:selected="*{jobDistrict} == ${dist}">Quận Ninh Kiều</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="shiftSchedule" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.shiftSchedule}">Ca làm việc</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control first-job-required" id="shiftSchedule" name="shiftSchedule"
+                                           th:value="*{shiftSchedule}" th:placeholder="#{empReg.ph.shiftSchedule}"
+                                           placeholder="VD: Ca sáng (07:00 - 11:30), Ca tối (17:30 - 22:30)">
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex flex-wrap gap-1.5">
+                                        <span class="badge bg-light text-secondary border px-2.5 py-1.5 rounded-pill shift-preset-chip"
+                                              style="cursor: pointer; font-weight: 500;"
+                                              th:each="shift : ${popularShifts}" th:text="${shift}">Ca sáng</span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="jobDescription" class="form-label small fw-semibold text-dark">
+                                        <span th:text="#{empReg.jobDescription}">Mô tả công việc</span> <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control first-job-required" id="jobDescription" name="jobDescription" rows="4"
+                                              th:text="*{jobDescription}" th:placeholder="#{empReg.ph.jobDescription}"
+                                              placeholder="- Mô tả nhiệm vụ chính trong ca làm việc&#10;- Thời gian hỗ trợ sinh viên xoay ca theo lịch học"></textarea>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="jobRequirements" class="form-label small fw-semibold text-dark"
+                                           th:text="#{empReg.jobRequirements}">Yêu cầu ứng viên (Tùy chọn)</label>
+                                    <textarea class="form-control" id="jobRequirements" name="jobRequirements" rows="3"
+                                              th:text="*{jobRequirements}" th:placeholder="#{empReg.ph.jobRequirements}"
+                                              placeholder="VD: Sinh viên ĐH/CĐ tại Cần Thơ, nhanh nhẹn, trung thực..."></textarea>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="jobBenefits" class="form-label small fw-semibold text-dark"
+                                           th:text="#{empReg.jobBenefits}">Quyền lợi (Tùy chọn)</label>
+                                    <textarea class="form-control" id="jobBenefits" name="jobBenefits" rows="3"
+                                              th:text="*{jobBenefits}" th:placeholder="#{empReg.ph.jobBenefits}"
+                                              placeholder="VD: Bao ăn ca, thưởng doanh số, hỗ trợ dấu mộc thực tập..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Area -->
+                    <div class="card border-0 rounded-4 shadow-sm">
+                        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                            <div class="small text-secondary">
+                                <span th:text="#{empReg.studentPrompt}">Bạn là Sinh viên đang tìm việc làm?</span>
+                                <a th:href="@{/register}" class="fw-semibold text-primary text-decoration-none ms-1"
+                                   th:text="#{empReg.studentLink}">Đăng ký tài khoản Sinh viên</a>
+                                <span class="mx-2 text-muted">|</span>
+                                <span th:text="#{empReg.loginPrompt}">Đã có tài khoản doanh nghiệp?</span>
+                                <a th:href="@{/login}" class="fw-semibold text-dark text-decoration-none ms-1"
+                                   th:text="#{empReg.loginLink}">Đăng nhập ngay</a>
+                            </div>
+                            <button type="submit" class="btn btn-lg rounded-pill px-4 fw-bold text-white shadow-sm text-nowrap"
+                                    style="background-color: #102B50; font-size: 15px;">
+                                <i class="bi bi-building-check me-2"></i>
+                                <span th:text="#{empReg.submit}">Hoàn Tất Đăng Ký Doanh Nghiệp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{common/footer :: footer}"></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.getElementById('postFirstJobToggle');
+    var section = document.getElementById('firstJobSection');
+    var requiredFields = document.querySelectorAll('.first-job-required');
+
+    function syncFirstJobState() {
+        var enabled = toggle && toggle.checked;
+        if (section) {
+            section.classList.toggle('d-none', !enabled);
+        }
+        requiredFields.forEach(function (el) {
+            if (enabled) {
+                el.setAttribute('required', 'required');
+            } else {
+                el.removeAttribute('required');
+            }
+        });
+    }
+
+    if (toggle) {
+        syncFirstJobState();
+        toggle.addEventListener('change', syncFirstJobState);
+    }
+
+    // Preset shift chips click handler
+    var shiftInput = document.getElementById('shiftSchedule');
+    document.querySelectorAll('.shift-preset-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            if (shiftInput) {
+                shiftInput.value = chip.textContent.trim();
+                shiftInput.focus();
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>

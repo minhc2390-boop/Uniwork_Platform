@@ -8,7 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hồ Sơ Cá Nhân - JOB PORTAL</title>
+    <title th:text="#{profile.pageTitle}">Hồ Sơ Cá Nhân - JOB PORTAL</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,46 +45,46 @@
             <div th:if="${success}" class="alert-box alert-success" th:text="${success}"></div>
             <div th:if="${error}" class="alert-box alert-error" th:text="${error}"></div>
 
-            <h3 style="margin-bottom:20px; font-size:18px; color:#334155;">Thông tin cá nhân</h3>
+            <h3 style="margin-bottom:20px; font-size:18px; color:#334155;" th:text="#{profile.personalInfo}">Thông tin cá nhân</h3>
 
             <!-- Form cập nhật thông tin gọi vào POST /profile/update -->
             <form th:action="@{/profile/update}" method="POST">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label style="display:block; margin-bottom:6px; font-weight:600;">Tên tài khoản</label>
+                        <label style="display:block; margin-bottom:6px; font-weight:600;" th:text="#{profile.username}">Tên tài khoản</label>
                         <input type="text" th:value="${user.username}" class="form-control"
                             style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px; background:#f1f5f9;"
                             readonly>
                     </div>
 
                     <div class="form-group">
-                        <label style="display:block; margin-bottom:6px; font-weight:600;">Email đăng ký</label>
+                        <label style="display:block; margin-bottom:6px; font-weight:600;" th:text="#{profile.email}">Email đăng ký</label>
                         <input type="email" th:value="${user.email}" class="form-control"
                             style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px; background:#f1f5f9;"
                             readonly>
                     </div>
 
                     <div class="form-group">
-                        <label style="display:block; margin-bottom:6px; font-weight:600;">Họ và tên</label>
+                        <label style="display:block; margin-bottom:6px; font-weight:600;" th:text="#{profile.fullName}">Họ và tên</label>
                         <input type="text" name="fullName" th:value="${user.fullName}" class="form-control"
                             style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;" required>
                     </div>
 
                     <div class="form-group">
-                        <label style="display:block; margin-bottom:6px; font-weight:600;">Số điện thoại</label>
-                        <input type="text" name="phone" th:value="${user.phone}" placeholder="Nhập số điện thoại"
+                        <label style="display:block; margin-bottom:6px; font-weight:600;" th:text="#{profile.phone}">Số điện thoại</label>
+                        <input type="text" name="phone" th:value="${user.phone}" th:placeholder="#{profile.phonePh}" placeholder="Nhập số điện thoại"
                             class="form-control"
                             style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;">
                     </div>
                 </div>
 
-                <button type="submit" class="btn-save">Lưu thay đổi</button>
+                <button type="submit" class="btn-save" th:text="#{profile.saveChanges}">Lưu thay đổi</button>
             </form>
         </div>
 
         <!-- 2. THẺ ĐỔI MẬT KHẨU -->
         <div class="profile-card">
-            <h3 style="margin-bottom:20px; font-size:18px; color:#334155;">Bảo mật & Đổi mật khẩu</h3>
+            <h3 style="margin-bottom:20px; font-size:18px; color:#334155;" th:text="#{profile.securityTitle}">Bảo mật &amp; Đổi mật khẩu</h3>
 
             <!-- Thông báo đổi mật khẩu -->
             <div th:if="${pwdSuccess}" class="alert-box alert-success" th:text="${pwdSuccess}"></div>
@@ -94,27 +94,27 @@
             <form th:action="@{/profile/change-password}" method="POST">
                 <div class="password-grid">
                     <div class="form-group">
-                        <label style="display:block; margin-bottom:6px; font-weight:600;">Mật khẩu hiện tại</label>
-                        <input type="password" name="currentPassword" placeholder="Nhập mật khẩu cũ"
+                        <label style="display:block; margin-bottom:6px; font-weight:600;" th:text="#{profile.currentPassword}">Mật khẩu hiện tại</label>
+                        <input type="password" name="currentPassword" th:placeholder="#{profile.currentPasswordPh}" placeholder="Nhập mật khẩu cũ"
                             class="form-control"
                             style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;" required>
                     </div>
 
                     <div class="form-group">
-                        <label style="display:block; margin-bottom:6px; font-weight:600;">Mật khẩu mới</label>
-                        <input type="password" name="newPassword" placeholder="Tối thiểu 6 ký tự" class="form-control"
+                        <label style="display:block; margin-bottom:6px; font-weight:600;" th:text="#{profile.newPassword}">Mật khẩu mới</label>
+                        <input type="password" name="newPassword" th:placeholder="#{profile.newPasswordPh}" placeholder="Tối thiểu 6 ký tự" class="form-control"
                             style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;" required>
                     </div>
 
                     <div class="form-group">
-                        <label style="display:block; margin-bottom:6px; font-weight:600;">Xác nhận mật khẩu</label>
-                        <input type="password" name="confirmPassword" placeholder="Nhập lại mật khẩu mới"
+                        <label style="display:block; margin-bottom:6px; font-weight:600;" th:text="#{profile.confirmPassword}">Xác nhận mật khẩu</label>
+                        <input type="password" name="confirmPassword" th:placeholder="#{profile.confirmPasswordPh}" placeholder="Nhập lại mật khẩu mới"
                             class="form-control"
                             style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;" required>
                     </div>
                 </div>
 
-                <button type="submit" class="btn-save" style="background:#475569;">Cập nhật mật khẩu</button>
+                <button type="submit" class="btn-save" style="background:#475569;" th:text="#{profile.updatePassword}">Cập nhật mật khẩu</button>
             </form>
         </div>
 
@@ -123,18 +123,18 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                 <h3 style="margin:0; font-size:18px; color:#334155;">
                     <i data-lucide="briefcase" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#0284c7;"></i>
-                    Lịch sử nộp hồ sơ ứng tuyển
+                    <span th:text="#{profile.appHistory}">Lịch sử nộp hồ sơ ứng tuyển</span>
                 </h3>
                 <span style="font-size:13px; color:#64748b; font-weight:600;" th:if="${myApplications != null}">
-                    Tổng số: <strong style="color:#0284c7;" th:text="${myApplications.size()}">0</strong> đơn
+                    <span th:text="#{profile.totalApps}">Tổng số:</span> <strong style="color:#0284c7;" th:text="${myApplications.size()}">0</strong> <span th:text="#{profile.appsUnit}">đơn</span>
                 </span>
             </div>
 
             <!-- Nếu chưa nộp hồ sơ nào -->
             <div th:if="${myApplications == null or #lists.isEmpty(myApplications)}" style="text-align:center; padding:30px 10px; color:#94a3b8;">
                 <i data-lucide="inbox" style="width:40px;height:40px;margin:0 auto 10px;display:block;color:#cbd5e1;"></i>
-                <p style="margin-bottom:12px; font-size:14px;">Bạn chưa nộp hồ sơ ứng tuyển công việc nào.</p>
-                <a th:href="@{/jobs}" style="display:inline-block; padding:8px 18px; background:#142B4A; color:#fff; border-radius:20px; font-size:13px; font-weight:600; text-decoration:none;">Tìm việc làm ngay</a>
+                <p style="margin-bottom:12px; font-size:14px;" th:text="#{profile.noApps}">Bạn chưa nộp hồ sơ ứng tuyển công việc nào.</p>
+                <a th:href="@{/jobs}" style="display:inline-block; padding:8px 18px; background:#142B4A; color:#fff; border-radius:20px; font-size:13px; font-weight:600; text-decoration:none;" th:text="#{profile.findJobsNow}">Tìm việc làm ngay</a>
             </div>
 
             <!-- Danh sách đơn đã nộp -->
@@ -142,12 +142,12 @@
                 <table style="width:100%; border-collapse:collapse; font-size:13.5px;">
                     <thead>
                         <tr style="border-bottom:2px solid #e2e8f0; text-align:left; color:#475569; font-size:12px; text-transform:uppercase;">
-                            <th style="padding:10px 8px;">Vị trí tuyển dụng</th>
-                            <th style="padding:10px 8px;">Doanh nghiệp</th>
-                            <th style="padding:10px 8px;">Lịch rảnh</th>
-                            <th style="padding:10px 8px;">Ngày nộp</th>
-                            <th style="padding:10px 8px; text-align:center;">Trạng thái</th>
-                            <th style="padding:10px 8px; text-align:end;">Thao tác</th>
+                            <th style="padding:10px 8px;" th:text="#{profile.colPosition}">Vị trí tuyển dụng</th>
+                            <th style="padding:10px 8px;" th:text="#{profile.colCompany}">Doanh nghiệp</th>
+                            <th style="padding:10px 8px;" th:text="#{profile.colSchedule}">Lịch rảnh</th>
+                            <th style="padding:10px 8px;" th:text="#{profile.colAppliedDate}">Ngày nộp</th>
+                            <th style="padding:10px 8px; text-align:center;" th:text="#{profile.colStatus}">Trạng thái</th>
+                            <th style="padding:10px 8px; text-align:end;" th:text="#{profile.colAction}">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -161,22 +161,23 @@
                             </td>
                             <td style="padding:12px 8px; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                                 <span th:if="${app.studentScheduleNotes != null and !app.studentScheduleNotes.isEmpty()}" th:text="${app.studentScheduleNotes}" style="color:#0284c7; font-size:12.5px;">Ca tối</span>
-                                <span th:if="${app.studentScheduleNotes == null or app.studentScheduleNotes.isEmpty()}" style="color:#94a3b8; font-size:12px;">Linh hoạt</span>
+                                <span th:if="${app.studentScheduleNotes == null or app.studentScheduleNotes.isEmpty()}" style="color:#94a3b8; font-size:12px;" th:text="#{profile.flexible}">Linh hoạt</span>
                             </td>
                             <td style="padding:12px 8px; white-space:nowrap;">
                                 <div style="font-weight:600; color:#334155;" th:if="${app.appliedAt != null}" th:text="${#temporals.format(app.appliedAt, 'dd/MM/yyyy')}">20/12/2026</div>
                                 <small style="color:#94a3b8; font-size:11px;" th:if="${app.appliedAt != null}" th:text="${#temporals.format(app.appliedAt, 'HH:mm')}">14:00</small>
                             </td>
                             <td style="padding:12px 8px; text-align:center; white-space:nowrap;">
-                                <span th:if="${app.status == 'PENDING'}" style="background:#fffbeb; color:#d97706; padding:3px 10px; border-radius:20px; font-weight:600; font-size:11.5px; border:1px solid #fde68a;">Chờ duyệt</span>
-                                <span th:if="${app.status == 'REVIEWING'}" style="background:#eff6ff; color:#2563eb; padding:3px 10px; border-radius:20px; font-weight:600; font-size:11.5px; border:1px solid #bfdbfe;">Đang xem</span>
-                                <span th:if="${app.status == 'INTERVIEW'}" style="background:#fef3c7; color:#b45309; padding:3px 10px; border-radius:20px; font-weight:700; font-size:11.5px; border:1px solid #fcd34d;">Mời phỏng vấn</span>
-                                <span th:if="${app.status == 'ACCEPTED'}" style="background:#ecfdf5; color:#059669; padding:3px 10px; border-radius:20px; font-weight:700; font-size:11.5px; border:1px solid #a7f3d0;">Đã trúng tuyển</span>
-                                <span th:if="${app.status == 'REJECTED'}" style="background:#fef2f2; color:#dc2626; padding:3px 10px; border-radius:20px; font-weight:600; font-size:11.5px; border:1px solid #fecaca;">Từ chối</span>
+                                <span th:if="${app.status == 'PENDING'}" style="background:#fffbeb; color:#d97706; padding:3px 10px; border-radius:20px; font-weight:600; font-size:11.5px; border:1px solid #fde68a;" th:text="#{profile.statusPending}">Chờ duyệt</span>
+                                <span th:if="${app.status == 'REVIEWING'}" style="background:#eff6ff; color:#2563eb; padding:3px 10px; border-radius:20px; font-weight:600; font-size:11.5px; border:1px solid #bfdbfe;" th:text="#{profile.statusReviewing}">Đang xem</span>
+                                <span th:if="${app.status == 'INTERVIEW'}" style="background:#fef3c7; color:#b45309; padding:3px 10px; border-radius:20px; font-weight:700; font-size:11.5px; border:1px solid #fcd34d;" th:text="#{profile.statusInterview}">Mời phỏng vấn</span>
+                                <span th:if="${app.status == 'ACCEPTED'}" style="background:#ecfdf5; color:#059669; padding:3px 10px; border-radius:20px; font-weight:700; font-size:11.5px; border:1px solid #a7f3d0;" th:text="#{profile.statusAccepted}">Đã trúng tuyển</span>
+                                <span th:if="${app.status == 'REJECTED'}" style="background:#fef2f2; color:#dc2626; padding:3px 10px; border-radius:20px; font-weight:600; font-size:11.5px; border:1px solid #fecaca;" th:text="#{profile.statusRejected}">Từ chối</span>
                             </td>
                             <td style="padding:12px 8px; text-align:end; white-space:nowrap;">
                                 <a th:if="${app.jobPosting != null}" th:href="@{/jobs/{id}(id=${app.jobPosting.id})}" target="_blank"
-                                   style="display:inline-block; padding:4px 10px; background:#f1f5f9; color:#0284c7; border-radius:6px; font-size:12px; font-weight:600; text-decoration:none;">
+                                   style="display:inline-block; padding:4px 10px; background:#f1f5f9; color:#0284c7; border-radius:6px; font-size:12px; font-weight:600; text-decoration:none;"
+                                   th:text="#{profile.viewJob}">
                                     Xem tin
                                 </a>
                             </td>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đăng Nhập - Job Portal</title>
+  <title th:text="#{login.pageTitle}">Đăng Nhập - Job Portal</title>
   <!-- Google Fonts thống nhất Manrope & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,20 +31,23 @@
           </span>
         </a>
         <div class="login-intro-body">
-          <h1 class="login-headline">Kết nối cơ hội.<br>Kiến tạo tương lai.</h1>
-          <p class="login-subtext">Nền tảng tuyển dụng chuyên nghiệp giúp bạn khám phá những cơ hội nghề nghiệp phù hợp, kết nối với doanh nghiệp và phát triển sự nghiệp bền vững.</p>
+          <h1 class="login-headline">
+            <span th:text="#{login.headline1}">Kết nối cơ hội.</span><br>
+            <span th:text="#{login.headline2}">Kiến tạo tương lai.</span>
+          </h1>
+          <p class="login-subtext" th:text="#{login.subtext}">Nền tảng tuyển dụng chuyên nghiệp giúp bạn khám phá những cơ hội nghề nghiệp phù hợp, kết nối với doanh nghiệp và phát triển sự nghiệp bền vững.</p>
           <div class="login-points-stack">
             <div class="login-point-item">
               <span class="login-point-bar"></span>
-              <span>Khám phá cơ hội nghề nghiệp đa dạng.</span>
+              <span th:text="#{login.point1}">Khám phá cơ hội nghề nghiệp đa dạng.</span>
             </div>
             <div class="login-point-item">
               <span class="login-point-bar"></span>
-              <span>Kết nối với doanh nghiệp và nhà tuyển dụng.</span>
+              <span th:text="#{login.point2}">Kết nối với doanh nghiệp và nhà tuyển dụng.</span>
             </div>
             <div class="login-point-item">
               <span class="login-point-bar"></span>
-              <span>Chủ động phát triển hành trình sự nghiệp.</span>
+              <span th:text="#{login.point3}">Chủ động phát triển hành trình sự nghiệp.</span>
             </div>
           </div>
         </div>
@@ -55,9 +58,15 @@
 
       <div class="login-form-col">
         <div class="login-card-standalone">
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+            <div style="display: inline-flex; border: 1px solid #CBD5E1; border-radius: 999px; overflow: hidden; font-size: 11.5px; font-weight: 700;">
+              <a th:href="@{/login(lang='vi')}" th:style="${#locale.language != 'en'} ? 'padding: 4px 10px; background: #1D4ED8; color: #fff; text-decoration: none;' : 'padding: 4px 10px; background: #F8FAFC; color: #475569; text-decoration: none;'">VI</a>
+              <a th:href="@{/login(lang='en')}" th:style="${#locale.language == 'en'} ? 'padding: 4px 10px; background: #1D4ED8; color: #fff; text-decoration: none;' : 'padding: 4px 10px; background: #F8FAFC; color: #475569; text-decoration: none;'">EN</a>
+            </div>
+          </div>
           <div class="login-card-header">
-            <h2 class="login-form-title">Chào mừng bạn quay trở lại</h2>
-            <p class="login-form-subtitle">Đăng nhập để tiếp tục hành trình nghề nghiệp của bạn.</p>
+            <h2 class="login-form-title" th:text="#{login.title}">Chào mừng bạn quay trở lại</h2>
+            <p class="login-form-subtitle" th:text="#{login.subtitle}">Đăng nhập để tiếp tục hành trình nghề nghiệp của bạn.</p>
           </div>
 
           <!-- Thông báo lỗi hoặc thành công -->
@@ -71,7 +80,7 @@
               <div class="u025-box">
                 <input class="u025-in" type="text" id="loginUsername" name="username" th:value="${username}" required autocomplete="username">
                 <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
-                <label class="u025-lab" for="loginUsername">Tên đăng nhập hoặc Email</label>
+                <label class="u025-lab" for="loginUsername" th:text="#{login.username}">Tên đăng nhập hoặc Email</label>
                 <span class="u025-ok" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7.3l2.7 2.7L11 4.5"/></svg></span>
               </div>
               <div class="u025-help"><span class="u025-msg" aria-live="polite"></span></div>
@@ -81,24 +90,20 @@
               <div class="u025-box">
                 <input class="u025-in" type="password" id="loginPassword" name="password" required autocomplete="current-password">
                 <span class="u025-line" aria-hidden="true"><i class="l"></i><i class="g"></i><i class="r"></i></span>
-                <label class="u025-lab" for="loginPassword">Mật khẩu</label>
+                <label class="u025-lab" for="loginPassword" th:text="#{login.password}">Mật khẩu</label>
               </div>
             </div>
 
-            <div class="form-forgot-row">
-              <a href="#" class="login-forgot-link">Quên mật khẩu?</a>
-            </div>
-
-            <button type="submit" class="login-btn-submit u025-btn">ĐĂNG NHẬP</button>
+            <button type="submit" class="login-btn-submit u025-btn" th:text="#{login.submit}">ĐĂNG NHẬP</button>
           </form>
 
           <p class="login-switch-prompt">
-            Chưa có tài khoản?
-            <a th:href="@{/register}" href="register.html" class="login-switch-link">Đăng ký ngay</a>
+            <span th:text="#{login.noAccount}">Chưa có tài khoản?</span>
+            <a th:href="@{/register}" href="register.html" class="login-switch-link" th:text="#{login.registerNow}">Đăng ký ngay</a>
           </p>
 
           <div class="login-return-box">
-            <a th:href="@{/}" href="index.html" class="login-return-link">Quay về Trang chủ</a>
+            <a th:href="@{/}" href="index.html" class="login-return-link" th:text="#{login.backHome}">Quay về Trang chủ</a>
           </div>
         </div>
       </div>

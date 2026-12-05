@@ -1,5 +1,6 @@
 package com.uniwork.service;
 
+import com.uniwork.dto.EmployerRegisterDTO;
 import com.uniwork.entity.Employer;
 import com.uniwork.entity.User;
 
@@ -11,6 +12,8 @@ import java.util.Optional;
  * @author Hùng Anh - Company Admin Portal (Phần Tin Tuyển Dụng)
  */
 public interface EmployerService {
+
+    Employer registerEmployerAccount(EmployerRegisterDTO form, String resolvedLogoUrl);
 
     Optional<Employer> findByUserId(Long userId);
 

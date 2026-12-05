@@ -35,6 +35,9 @@ class AuthControllerTest {
     @Mock
     private EmployerService employerService;
 
+    @Mock
+    private com.uniwork.service.JobCategoryService jobCategoryService;
+
     @InjectMocks
     private AuthController authController;
 
@@ -68,7 +71,7 @@ class AuthControllerTest {
     @DisplayName("Kiểm tra mở trang đăng nhập thành công")
     void should_ReturnLoginPage() {
         Model model = new ConcurrentModel();
-        String view = authController.loginPage(null, null, model);
+        String view = authController.loginPage(null, null, null, model);
         assertEquals("login", view);
     }
 
@@ -76,12 +79,16 @@ class AuthControllerTest {
     @DisplayName("Kiểm tra mở trang đăng nhập kèm thông báo đã đăng ký hoặc đăng xuất")
     void should_SetAttributes_When_RegisteredOrLogoutParamProvided() {
         Model model1 = new ConcurrentModel();
-        authController.loginPage("true", null, model1);
+        authController.loginPage("true", null, null, model1);
         assertTrue(model1.containsAttribute("success"));
 
         Model model2 = new ConcurrentModel();
-        authController.loginPage(null, "true", model2);
+        authController.loginPage(null, null, "true", model2);
         assertTrue(model2.containsAttribute("info"));
+
+        Model model3 = new ConcurrentModel();
+        authController.loginPage(null, "true", null, model3);
+        assertTrue(model3.containsAttribute("success"));
     }
 
     @Test

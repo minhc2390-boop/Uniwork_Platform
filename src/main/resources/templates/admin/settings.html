@@ -10,173 +10,200 @@
         <div th:replace="~{admin/common/layout :: topbar('Cấu Hình Hệ Thống')}"></div>
 
         <div class="employer-content">
-            <!-- 1. Tiêu đề và mô tả -->
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-                <div>
-                    <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
-                        Cấu Hình &amp; Thiết Lập Hệ Thống
-                    </h3>
-                    <p class="text-secondary small mb-0" style="font-size: 13.5px;">
-                        Tùy chỉnh thông số vận hành sàn giao dịch việc làm, chính sách tuyển dụng và an toàn bảo mật tài khoản
-                    </p>
-                </div>
-                <div>
-                    <button type="button" class="btn-act btn-act-primary px-3 py-2 fw-semibold" onclick="handleSaveSettings();">
-                        Lưu thay đổi cấu hình
-                    </button>
-                </div>
+            <!-- Thông báo Flash từ Backend -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                <span th:text="${success}">Đã lưu cấu hình thành công!</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                <span th:text="${error}">Có lỗi xảy ra!</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
 
-            <!-- 2. Chia Thành 4 Nhóm Card Cấu Hình Riêng Biệt -->
-            <div class="row g-4">
-                <!-- Nhóm 1: Thông tin hệ thống -->
-                <div class="col-12 col-lg-6">
-                    <div class="portal-card mb-0 h-100">
-                        <div class="portal-card-header d-flex justify-content-between align-items-center">
-                            <h6 class="portal-card-title">1. Thông Tin Nền Tảng &amp; Đơn Vị Quản Trị</h6>
-                            <span class="badge-status badge-neutral">Cơ bản</span>
-                        </div>
-                        <div class="portal-card-body">
-                            <div class="mb-3">
-                                <label class="form-label small fw-semibold text-secondary">Tên thương hiệu hệ thống</label>
-                                <input type="text" class="form-control form-control-sm" value="JOB PORTAL - Cổng Tuyển Dụng Sinh Viên Cần Thơ" style="font-size: 13.5px;">
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label small fw-semibold text-secondary">Đơn vị chủ quản</label>
-                                <input type="text" class="form-control form-control-sm form-control-readonly" value="Trường Cao Đẳng FPT Polytechnic Cần Thơ" readonly style="font-size: 13.5px;">
-                                <div class="form-text text-muted" style="font-size: 11px;">Cố định theo giấy phép đào tạo</div>
-                            </div>
-                            <div class="row g-2 mb-3">
-                                <div class="col-6">
-                                    <label class="form-label small fw-semibold text-secondary">Email tiếp nhận hỗ trợ</label>
-                                    <input type="email" class="form-control form-control-sm" value="hotro@jobportal.cantho.vn" style="font-size: 13.5px;">
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label small fw-semibold text-secondary">Hotline điều hành</label>
-                                    <input type="text" class="form-control form-control-sm" value="0292.7300.888" style="font-size: 13.5px;">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="form-label small fw-semibold text-secondary">Địa chỉ văn phòng đại diện</label>
-                                <input type="text" class="form-control form-control-sm" value="Số 288, Đường Nguyễn Văn Cừ Nối Dài, Quận Ninh Kiều, TP. Cần Thơ" style="font-size: 13.5px;">
-                            </div>
-                        </div>
+            <form th:action="@{/admin/settings}" method="post">
+                <!-- 1. Tiêu đề và nút Lưu thật -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1" style="font-family: 'Manrope', sans-serif; font-size: 24px; color: var(--navy-primary);">
+                            Cấu Hình &amp; Thiết Lập Hệ Thống
+                        </h3>
+                        <p class="text-secondary small mb-0" style="font-size: 13.5px;">
+                            Tùy chỉnh thông số vận hành sàn giao dịch việc làm, chính sách tuyển dụng và an toàn bảo mật tài khoản
+                        </p>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn-act btn-act-primary px-3 py-2 fw-semibold">
+                            Lưu thay đổi cấu hình
+                        </button>
                     </div>
                 </div>
 
-                <!-- Nhóm 2: Cấu hình website & Vận hành -->
-                <div class="col-12 col-lg-6">
-                    <div class="portal-card mb-0 h-100">
-                        <div class="portal-card-header d-flex justify-content-between align-items-center">
-                            <h6 class="portal-card-title">2. Cấu Hình Website &amp; Vận Hành Sàn</h6>
-                            <span class="badge-status badge-approved">Đang chạy</span>
-                        </div>
-                        <div class="portal-card-body">
-                            <div class="mb-3">
-                                <label class="form-label small fw-semibold text-secondary">Trạng thái website</label>
-                                <select class="form-select form-select-sm" style="font-size: 13.5px;">
-                                    <option selected>Hoạt động bình thường (Online 24/7)</option>
-                                    <option>Bảo trì hệ thống định kỳ (Chỉ Super Admin đăng nhập)</option>
-                                </select>
+                <!-- 2. Chia Thành 4 Nhóm Card Cấu Hình Riêng Biệt -->
+                <div class="row g-4">
+                    <!-- Nhóm 1: Thông tin hệ thống -->
+                    <div class="col-12 col-lg-6">
+                        <div class="portal-card mb-0 h-100">
+                            <div class="portal-card-header d-flex justify-content-between align-items-center">
+                                <h6 class="portal-card-title">1. Thông Tin Nền Tảng &amp; Đơn Vị Quản Trị</h6>
+                                <span class="badge-status badge-neutral">Cơ bản</span>
                             </div>
-                            <div class="row g-2 mb-3">
-                                <div class="col-6">
-                                    <label class="form-label small fw-semibold text-secondary">Tin hiển thị mỗi trang</label>
-                                    <input type="number" class="form-control form-control-sm" value="10" min="5" max="50" style="font-size: 13.5px;">
+                            <div class="portal-card-body">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-secondary" for="siteName">Tên thương hiệu hệ thống</label>
+                                    <input type="text" id="siteName" name="siteName" class="form-control form-control-sm"
+                                           th:value="${config.siteName}" required style="font-size: 13.5px;">
                                 </div>
-                                <div class="col-6">
-                                    <label class="form-label small fw-semibold text-secondary">Hạn hiển thị tin (Ngày)</label>
-                                    <input type="number" class="form-control form-control-sm" value="30" min="7" max="90" style="font-size: 13.5px;">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-secondary">Đơn vị chủ quản</label>
+                                    <input type="text" class="form-control form-control-sm form-control-readonly"
+                                           th:value="${config.managingOrganization}" readonly style="font-size: 13.5px;">
+                                    <div class="form-text text-muted" style="font-size: 11px;">Cố định theo giấy phép đào tạo</div>
                                 </div>
-                            </div>
-                            <div>
-                                <label class="form-label small fw-semibold text-secondary">Phạm vi địa lý trọng tâm</label>
-                                <input type="text" class="form-control form-control-sm form-control-readonly" value="9 Quận/Huyện TP. Cần Thơ (Ninh Kiều, Cái Răng, Bình Thủy...)" readonly style="font-size: 13.5px;">
-                                <div class="form-text text-muted" style="font-size: 11px;">Thiết lập khu vực ưu tiên theo định hướng địa phương</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Nhóm 3: Cấu hình kiểm duyệt tuyển dụng -->
-                <div class="col-12 col-lg-6">
-                    <div class="portal-card mb-0 h-100">
-                        <div class="portal-card-header d-flex justify-content-between align-items-center">
-                            <h6 class="portal-card-title">3. Chính Sách Kiểm Duyệt &amp; Bảo Vệ Sinh Viên</h6>
-                            <span class="badge-status badge-warning">Bảo vệ cao</span>
-                        </div>
-                        <div class="portal-card-body">
-                            <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-secondary" for="supportEmail">Email tiếp nhận hỗ trợ</label>
+                                        <input type="email" id="supportEmail" name="supportEmail" class="form-control form-control-sm"
+                                               th:value="${config.supportEmail}" required style="font-size: 13.5px;">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-secondary" for="hotline">Hotline điều hành</label>
+                                        <input type="text" id="hotline" name="hotline" class="form-control form-control-sm"
+                                               th:value="${config.hotline}" required style="font-size: 13.5px;">
+                                    </div>
+                                </div>
                                 <div>
-                                    <div class="fw-bold small text-dark">Kiểm duyệt doanh nghiệp trước khi đăng bài</div>
-                                    <div class="text-secondary" style="font-size: 12px;">Bắt buộc đối chiếu giấy phép hoạt động hoặc cơ sở kinh doanh</div>
+                                    <label class="form-label small fw-semibold text-secondary" for="officeAddress">Địa chỉ văn phòng đại diện</label>
+                                    <input type="text" id="officeAddress" name="officeAddress" class="form-control form-control-sm"
+                                           th:value="${config.officeAddress}" required style="font-size: 13.5px;">
                                 </div>
-                                <span class="badge-status badge-active">Bắt buộc</span>
                             </div>
+                        </div>
+                    </div>
 
-                            <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                    <!-- Nhóm 2: Cấu hình website & Vận hành -->
+                    <div class="col-12 col-lg-6">
+                        <div class="portal-card mb-0 h-100">
+                            <div class="portal-card-header d-flex justify-content-between align-items-center">
+                                <h6 class="portal-card-title">2. Cấu Hình Website &amp; Vận Hành Sàn</h6>
+                                <span th:if="${config.siteStatus == 'ONLINE'}" class="badge-status badge-approved">Đang chạy</span>
+                                <span th:if="${config.siteStatus == 'MAINTENANCE'}" class="badge-status badge-warning">Đang bảo trì</span>
+                            </div>
+                            <div class="portal-card-body">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-secondary" for="siteStatus">Trạng thái website</label>
+                                    <select id="siteStatus" name="siteStatus" class="form-select form-select-sm" style="font-size: 13.5px;">
+                                        <option value="ONLINE" th:selected="${config.siteStatus == 'ONLINE'}">Hoạt động bình thường (Online 24/7)</option>
+                                        <option value="MAINTENANCE" th:selected="${config.siteStatus == 'MAINTENANCE'}">Bảo trì hệ thống định kỳ (Chỉ Super Admin đăng nhập)</option>
+                                    </select>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-secondary" for="jobsPerPage">Tin hiển thị mỗi trang</label>
+                                        <input type="number" id="jobsPerPage" name="jobsPerPage" class="form-control form-control-sm"
+                                               th:value="${config.jobsPerPage}" min="5" max="50" required style="font-size: 13.5px;">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-secondary" for="jobExpiryDays">Hạn hiển thị tin (Ngày)</label>
+                                        <input type="number" id="jobExpiryDays" name="jobExpiryDays" class="form-control form-control-sm"
+                                               th:value="${config.jobExpiryDays}" min="7" max="90" required style="font-size: 13.5px;">
+                                    </div>
+                                </div>
                                 <div>
-                                    <div class="fw-bold small text-dark">Chế tài 1-Click khóa cơ sở vi phạm</div>
-                                    <div class="text-secondary" style="font-size: 12px;">Gỡ ngay toàn bộ bài đăng nếu phát hiện hành vi gian lận</div>
+                                    <label class="form-label small fw-semibold text-secondary">Phạm vi địa lý trọng tâm</label>
+                                    <input type="text" class="form-control form-control-sm form-control-readonly"
+                                           value="9 Quận/Huyện TP. Cần Thơ (Ninh Kiều, Cái Răng, Bình Thủy...)" readonly style="font-size: 13.5px;">
+                                    <div class="form-text text-muted" style="font-size: 11px;">Thiết lập khu vực ưu tiên theo định hướng địa phương</div>
                                 </div>
-                                <span class="badge-status badge-active">Kích hoạt</span>
                             </div>
+                        </div>
+                    </div>
 
-                            <div>
-                                <label class="form-label small fw-semibold text-secondary">Danh sách từ khóa nhạy cảm tự động chặn (Blacklist)</label>
-                                <textarea class="form-control form-control-sm" rows="3" style="font-size: 12.5px;">thu phí đồng phục, đặt cọc hồ sơ, làm giàu online, đa cấp, gõ văn bản 15 triệu, đầu tư sinh lời</textarea>
-                                <div class="form-text text-muted" style="font-size: 11px;">Phân tách các từ khóa bằng dấu phẩy</div>
+                    <!-- Nhóm 3: Cấu hình kiểm duyệt tuyển dụng -->
+                    <div class="col-12 col-lg-6">
+                        <div class="portal-card mb-0 h-100">
+                            <div class="portal-card-header d-flex justify-content-between align-items-center">
+                                <h6 class="portal-card-title">3. Chính Sách Kiểm Duyệt &amp; Bảo Vệ Sinh Viên</h6>
+                                <span class="badge-status badge-warning">Bảo vệ cao</span>
+                            </div>
+                            <div class="portal-card-body">
+                                <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                    <div>
+                                        <label class="fw-bold small text-dark mb-0" for="requireCompanyApproval">Kiểm duyệt doanh nghiệp trước khi đăng bài</label>
+                                        <div class="text-secondary" style="font-size: 12px;">Bắt buộc đối chiếu giấy phép hoạt động hoặc cơ sở kinh doanh</div>
+                                    </div>
+                                    <div class="form-check form-switch m-0">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="requireCompanyApproval"
+                                               name="requireCompanyApproval" value="true" th:checked="${config.requireCompanyApproval}">
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3" style="background: var(--navy-light); border: 1px solid var(--border-color);">
+                                    <div>
+                                        <label class="fw-bold small text-dark mb-0" for="enableOneClickLock">Chế tài 1-Click khóa cơ sở vi phạm</label>
+                                        <div class="text-secondary" style="font-size: 12px;">Gỡ ngay toàn bộ bài đăng nếu phát hiện hành vi gian lận</div>
+                                    </div>
+                                    <div class="form-check form-switch m-0">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="enableOneClickLock"
+                                               name="enableOneClickLock" value="true" th:checked="${config.enableOneClickLock}">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="form-label small fw-semibold text-secondary" for="blacklistKeywords">Danh sách từ khóa nhạy cảm tự động chặn (Blacklist)</label>
+                                    <textarea id="blacklistKeywords" name="blacklistKeywords" class="form-control form-control-sm" rows="3"
+                                              th:text="${config.blacklistKeywords}" style="font-size: 12.5px;"></textarea>
+                                    <div class="form-text text-muted" style="font-size: 11px;">Phân tách các từ khóa bằng dấu phẩy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 4: Cấu hình tài khoản & Bảo mật -->
+                    <div class="col-12 col-lg-6">
+                        <div class="portal-card mb-0 h-100">
+                            <div class="portal-card-header d-flex justify-content-between align-items-center">
+                                <h6 class="portal-card-title">4. Cấu Hình Tài Khoản &amp; An Toàn Bảo Mật</h6>
+                                <span class="badge-status badge-neutral">Bảo mật</span>
+                            </div>
+                            <div class="portal-card-body">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-secondary">Mật khẩu mặc định khi Super Admin Reset</label>
+                                    <input type="text" class="form-control form-control-sm form-control-readonly" value="123456" readonly style="font-size: 13.5px;">
+                                    <div class="form-text text-muted" style="font-size: 11px;">Mặc định chuẩn toàn sàn cho sinh viên và doanh nghiệp</div>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-secondary" for="sessionTimeoutMinutes">Hết hạn phiên Session</label>
+                                        <input type="number" id="sessionTimeoutMinutes" name="sessionTimeoutMinutes" class="form-control form-control-sm"
+                                               th:value="${config.sessionTimeoutMinutes}" min="15" max="240" required style="font-size: 13.5px;">
+                                        <div class="form-text text-muted" style="font-size: 11px;">Thời gian tính bằng phút</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-secondary" for="minPasswordLength">Độ dài mật khẩu tối thiểu</label>
+                                        <input type="number" id="minPasswordLength" name="minPasswordLength" class="form-control form-control-sm"
+                                               th:value="${config.minPasswordLength}" min="6" max="16" required style="font-size: 13.5px;">
+                                        <div class="form-text text-muted" style="font-size: 11px;">Tối thiểu 6 ký tự</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center p-2.5 rounded-3 border" style="background: #F8FAFC;">
+                                    <div>
+                                        <label class="small fw-semibold text-dark mb-0" for="enableAdminAuditLog">Ghi log nhật ký hoạt động quản trị viên</label>
+                                        <div class="text-secondary" style="font-size: 11px;">Ghi nhận mọi thao tác phê duyệt, khóa và đổi mật khẩu</div>
+                                    </div>
+                                    <div class="form-check form-switch m-0">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="enableAdminAuditLog"
+                                               name="enableAdminAuditLog" value="true" th:checked="${config.enableAdminAuditLog}">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Nhóm 4: Cấu hình tài khoản & Bảo mật -->
-                <div class="col-12 col-lg-6">
-                    <div class="portal-card mb-0 h-100">
-                        <div class="portal-card-header d-flex justify-content-between align-items-center">
-                            <h6 class="portal-card-title">4. Cấu Hình Tài Khoản &amp; An Toàn Bảo Mật</h6>
-                            <span class="badge-status badge-neutral">Bảo mật</span>
-                        </div>
-                        <div class="portal-card-body">
-                            <div class="mb-3">
-                                <label class="form-label small fw-semibold text-secondary">Mật khẩu mặc định khi Super Admin Reset</label>
-                                <input type="text" class="form-control form-control-sm form-control-readonly" value="123456" readonly style="font-size: 13.5px;">
-                                <div class="form-text text-muted" style="font-size: 11px;">Mặc định chuẩn toàn sàn cho sinh viên và doanh nghiệp</div>
-                            </div>
-                            <div class="row g-2 mb-3">
-                                <div class="col-6">
-                                    <label class="form-label small fw-semibold text-secondary">Hết hạn phiên Session</label>
-                                    <input type="number" class="form-control form-control-sm" value="60" min="15" max="240" style="font-size: 13.5px;">
-                                    <div class="form-text text-muted" style="font-size: 11px;">Thời gian tính bằng phút</div>
-                                </div>
-                                <div class="col-6">
-                                    <label class="form-label small fw-semibold text-secondary">Độ dài mật khẩu tối thiểu</label>
-                                    <input type="number" class="form-control form-control-sm" value="6" min="6" max="16" style="font-size: 13.5px;">
-                                    <div class="form-text text-muted" style="font-size: 11px;">Tối thiểu 6 ký tự</div>
-                                </div>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center p-2.5 rounded-3 border" style="background: #F8FAFC;">
-                                <div>
-                                    <span class="small fw-semibold text-dark">Ghi log nhật ký hoạt động quản trị viên</span>
-                                    <div class="text-secondary" style="font-size: 11px;">Ghi nhận mọi thao tác phê duyệt, khóa và đổi mật khẩu</div>
-                                </div>
-                                <span class="badge-status badge-active">Đang ghi log</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </form>
         </div>
     </div>
 </div>
 
 <div th:replace="~{admin/common/layout :: scripts}"></div>
-
-<script>
-function handleSaveSettings() {
-    showAdminToast('Đã lưu toàn bộ cấu hình hệ thống Super Admin thành công!', 'success');
-}
-</script>
 </body>
 </html>

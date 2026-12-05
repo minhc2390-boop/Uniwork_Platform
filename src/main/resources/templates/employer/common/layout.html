@@ -105,6 +105,16 @@
         </div>
 
         <div class="d-flex align-items-center gap-3">
+            <!-- Bộ chuyển đổi ngôn ngữ VI / EN (i18n) -->
+            <div class="btn-group btn-group-sm rounded-pill border overflow-hidden flex-shrink-0" role="group" aria-label="Language switcher" style="border-color: #CBD5E1 !important;">
+                <a href="?lang=vi" data-lang="vi" class="btn btn-sm px-2 py-1 fw-semibold emp-lang-switch-btn"
+                   th:classappend="${#locale.language != 'en'} ? 'btn-primary text-white' : 'btn-light text-secondary'"
+                   style="font-size: 11.5px; line-height: 1.2;">VI</a>
+                <a href="?lang=en" data-lang="en" class="btn btn-sm px-2 py-1 fw-semibold emp-lang-switch-btn"
+                   th:classappend="${#locale.language == 'en'} ? 'btn-primary text-white' : 'btn-light text-secondary'"
+                   style="font-size: 11.5px; line-height: 1.2;">EN</a>
+            </div>
+
             <a th:href="@{/employer/jobs/create}" class="btn btn-primary-custom d-none d-sm-inline-flex align-items-center btn-sm">Tạo tin tuyển dụng</a>
 
             <div class="vr mx-1 d-none d-sm-block"></div>
@@ -161,6 +171,20 @@
                     overlay.classList.remove('show');
                 });
             }
+
+            // Employer Portal language switcher preserving current URL & query params
+            document.querySelectorAll('.emp-lang-switch-btn').forEach(function (btn) {
+                var targetLang = btn.getAttribute('data-lang');
+                if (targetLang) {
+                    try {
+                        var url = new URL(window.location.href);
+                        url.searchParams.set('lang', targetLang);
+                        btn.setAttribute('href', url.pathname + url.search + url.hash);
+                    } catch (e) {
+                        btn.setAttribute('href', '?lang=' + targetLang);
+                    }
+                }
+            });
 
             // Init Employer Account Menu (Prompt #408)
             var rootEmp = document.querySelector('.u408-emp');

@@ -9,8 +9,8 @@
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Trang Chủ</a></li>
-            <li class="breadcrumb-item"><a th:href="@{/jobs}" class="text-decoration-none">Tìm Việc</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none" th:text="#{nav.home}">Trang Chủ</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/jobs}" class="text-decoration-none" th:text="#{nav.jobs}">Tìm Việc</a></li>
             <li class="breadcrumb-item active" aria-current="page" th:text="${job.title}">Chi Tiết Công Việc</li>
         </ol>
     </nav>
@@ -23,7 +23,7 @@
                     <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1.5 rounded-pill fw-semibold">
                         <i class="bi bi-clock me-1"></i><span th:text="${job.jobType}">Part-time</span>
                     </span>
-                    <span class="text-muted small"><i class="bi bi-eye me-1"></i><span th:text="${job.viewCount}">0</span> lượt xem</span>
+                    <span class="text-muted small"><i class="bi bi-eye me-1"></i><span th:text="${job.viewCount}">0</span> <span th:text="#{jobDetail.views}">lượt xem</span></span>
                 </div>
                 <h3 class="fw-bold text-dark mb-2" th:text="${job.title}">Tên công việc</h3>
                 <h5 class="text-secondary mb-3">
@@ -32,38 +32,38 @@
                 </h5>
                 <div class="d-flex flex-wrap gap-3 p-3 bg-light rounded-3 mb-4 job-quick-info">
                     <div>
-                        <small class="text-muted d-block">Mức Lương:</small>
+                        <small class="text-muted d-block" th:text="#{jobDetail.salary}">Mức Lương:</small>
                         <strong class="text-success fs-5" th:text="${job.salaryRange}">25.000đ/giờ</strong>
                     </div>
                     <div class="border-start ps-3">
-                        <small class="text-muted d-block">Địa điểm:</small>
+                        <small class="text-muted d-block" th:text="#{jobDetail.location}">Địa điểm:</small>
                         <strong class="text-dark" th:text="${job.location != null ? job.location : 'TP. Cần Thơ'}">TP. Cần Thơ</strong>
                     </div>
                     <div class="border-start ps-3">
-                        <small class="text-muted d-block">Hạn nộp hồ sơ:</small>
+                        <small class="text-muted d-block" th:text="#{jobDetail.deadline}">Hạn nộp hồ sơ:</small>
                         <strong class="text-danger" th:if="${job.deadline != null}" th:text="${#temporals.format(job.deadline, 'dd/MM/yyyy')}">31/12/2026</strong>
-                        <strong class="text-muted" th:if="${job.deadline == null}">Tuyển liên tục</strong>
+                        <strong class="text-muted" th:if="${job.deadline == null}" th:text="#{jobDetail.continuous}">Tuyển liên tục</strong>
                     </div>
                 </div>
 
                 <!-- Job Sections -->
                 <div class="mb-4">
-                    <h5 class="fw-bold text-primary mb-2"><i class="bi bi-card-text me-2"></i>Mô tả công việc:</h5>
+                    <h5 class="fw-bold text-primary mb-2"><i class="bi bi-card-text me-2"></i><span th:text="#{jobDetail.description}">Mô tả công việc:</span></h5>
                     <p class="text-secondary leading-relaxed" th:text="${job.description}">Mô tả chi tiết...</p>
                 </div>
 
                 <div class="mb-4">
-                    <h5 class="fw-bold text-primary mb-2"><i class="bi bi-check2-circle me-2"></i>Yêu cầu ứng viên:</h5>
+                    <h5 class="fw-bold text-primary mb-2"><i class="bi bi-check2-circle me-2"></i><span th:text="#{jobDetail.requirements}">Yêu cầu ứng viên:</span></h5>
                     <p class="text-secondary leading-relaxed" th:text="${job.requirements}">Yêu cầu...</p>
                 </div>
 
                 <div class="mb-4">
-                    <h5 class="fw-bold text-primary mb-2"><i class="bi bi-gift me-2"></i>Quyền lợi &amp; Đãi ngộ cho sinh viên:</h5>
+                    <h5 class="fw-bold text-primary mb-2"><i class="bi bi-gift me-2"></i><span th:text="#{jobDetail.benefits}">Quyền lợi &amp; Đãi ngộ cho sinh viên:</span></h5>
                     <p class="text-secondary leading-relaxed" th:text="${job.benefits}">Quyền lợi...</p>
                 </div>
 
                 <div class="p-3 bg-info bg-opacity-10 border border-info border-opacity-25 rounded-3">
-                    <h6 class="fw-bold text-info mb-1"><i class="bi bi-calendar-event me-2"></i>Lịch ca làm việc:</h6>
+                    <h6 class="fw-bold text-info mb-1"><i class="bi bi-calendar-event me-2"></i><span th:text="#{jobDetail.shiftSchedule}">Lịch ca làm việc:</span></h6>
                     <p class="mb-0 text-dark small" th:text="${job.shiftSchedule}">Ca sáng/tối...</p>
                 </div>
             </div>
@@ -85,27 +85,27 @@
 
             <!-- Apply Card -->
             <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-center">
-                <h5 class="fw-bold mb-3">Ứng Tuyển Công Việc Này</h5>
-                <p class="text-muted small mb-4">Hồ sơ sẽ được gửi trực tiếp đến bộ phận tuyển dụng của doanh nghiệp.</p>
+                <h5 class="fw-bold mb-3" th:text="#{jobDetail.applyCardTitle}">Ứng Tuyển Công Việc Này</h5>
+                <p class="text-muted small mb-4" th:text="#{jobDetail.applyCardDesc}">Hồ sơ sẽ được gửi trực tiếp đến bộ phận tuyển dụng của doanh nghiệp.</p>
 
                 <!-- Trường hợp 1: Sinh viên đã nộp rồi -->
                 <div th:if="${hasApplied}" class="alert alert-success rounded-3 py-3 mb-2">
                     <i class="bi bi-patch-check-fill fs-5 me-2"></i>
-                    <strong>Bạn đã nộp hồ sơ!</strong><br>
-                    <small class="text-muted">Vui lòng chờ phản hồi từ nhà tuyển dụng.</small>
+                    <strong th:text="#{jobDetail.alreadyApplied}">Bạn đã nộp hồ sơ!</strong><br>
+                    <small class="text-muted" th:text="#{jobDetail.waitResponse}">Vui lòng chờ phản hồi từ nhà tuyển dụng.</small>
                 </div>
 
                 <!-- Trường hợp 2: Chưa đăng nhập hoặc không phải sinh viên -->
                 <div th:if="${currentUser == null}">
                     <a th:href="@{/login}" class="btn btn-warning w-100 py-2 rounded-pill fw-bold text-dark shadow-sm mb-2">
-                        <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập để ứng tuyển
+                        <i class="bi bi-box-arrow-in-right me-1"></i><span th:text="#{jobDetail.loginToApply}">Đăng nhập để ứng tuyển</span>
                     </a>
                 </div>
 
                 <!-- Trường hợp 3: Đăng nhập là COMPANY_ADMIN hoặc SUPER_ADMIN (không cho nộp) -->
                 <div th:if="${currentUser != null and currentUser.role.name() != 'STUDENT'}">
                     <div class="alert alert-info rounded-3 py-2 small mb-2">
-                        <i class="bi bi-info-circle me-1"></i>Tài khoản nhà tuyển dụng không thể ứng tuyển.
+                        <i class="bi bi-info-circle me-1"></i><span th:text="#{jobDetail.employerCannotApply}">Tài khoản nhà tuyển dụng không thể ứng tuyển.</span>
                     </div>
                 </div>
 
@@ -113,25 +113,25 @@
                 <div th:if="${currentUser != null and currentUser.role.name() == 'STUDENT' and !hasApplied}">
                     <button type="button" class="btn btn-warning w-100 py-2 rounded-pill fw-bold text-dark shadow-sm mb-2"
                             data-bs-toggle="modal" data-bs-target="#applyModal">
-                        <i class="bi bi-send-fill me-1"></i>Nộp Hồ Sơ Ngay
+                        <i class="bi bi-send-fill me-1"></i><span th:text="#{jobDetail.applyNowBtn}">Nộp Hồ Sơ Ngay</span>
                     </button>
                 </div>
 
                 <a th:href="@{/jobs}" class="btn btn-outline-secondary btn-sm w-100 rounded-pill py-2">
-                    <i class="bi bi-arrow-left me-1"></i>Tìm việc khác
+                    <i class="bi bi-arrow-left me-1"></i><span th:text="#{jobDetail.findOtherJobs}">Tìm việc khác</span>
                 </a>
             </div>
 
             <!-- Employer Card -->
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white" th:if="${job.employer != null}">
-                <h6 class="fw-bold text-uppercase small text-muted mb-3">Thông Tin Nhà Tuyển Dụng</h6>
+                <h6 class="fw-bold text-uppercase small text-muted mb-3" th:text="#{jobDetail.employerInfo}">Thông Tin Nhà Tuyển Dụng</h6>
                 <h5 class="fw-bold text-dark mb-2" th:text="${job.employer.companyName}">Tên công ty</h5>
                 <p class="text-secondary small mb-3" th:text="${job.employer.description}">Mô tả</p>
                 <p class="text-muted small mb-1"><i class="bi bi-geo-alt me-2 text-danger"></i><span th:text="${job.employer.address}">Địa chỉ</span></p>
-                <p class="text-muted small mb-1"><i class="bi bi-globe me-2 text-primary"></i><a th:href="${job.employer.website}" target="_blank" class="text-decoration-none" th:text="${job.employer.website}">Website</a></p>
+                <p class="text-muted small mb-1" th:if="${job.employer.website != null and !job.employer.website.isBlank()}"><i class="bi bi-globe me-2 text-primary"></i><a th:href="${job.employer.website}" target="_blank" rel="noopener noreferrer" class="text-decoration-none" th:text="${job.employer.website}">Website</a></p>
                 <p class="text-muted small mb-0"><i class="bi bi-envelope me-2 text-warning"></i><span th:text="${job.employer.contactEmail}">Email</span></p>
                 <a th:href="@{'/companies/' + ${job.employer.id}}" class="btn btn-outline-primary btn-sm rounded-pill w-100 mt-3 fw-semibold">
-                    <i class="bi bi-buildings me-1"></i>Xem Hồ Sơ Doanh Nghiệp
+                    <i class="bi bi-buildings me-1"></i><span th:text="#{jobDetail.viewCompanyProfile}">Xem Hồ Sơ Doanh Nghiệp</span>
                 </a>
             </div>
         </div>
@@ -144,7 +144,7 @@
         <div class="modal-content rounded-4 border-0 shadow">
             <div class="modal-header border-0 pb-0">
                 <h5 class="modal-title fw-bold" id="applyModalLabel">
-                    <i class="bi bi-send-check text-primary me-2"></i>Nộp Hồ Sơ Ứng Tuyển
+                    <i class="bi bi-send-check text-primary me-2"></i><span th:text="#{jobDetail.modalTitle}">Nộp Hồ Sơ Ứng Tuyển</span>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -154,31 +154,33 @@
                     <!-- Thông tin tự động từ session (hiển thị để sinh viên xác nhận) -->
                     <div class="alert alert-info border-0 small py-2 mb-3" th:if="${currentUser != null}">
                         <i class="bi bi-person-check-fill me-1"></i>
-                        Nộp với tư cách: <strong th:text="${currentUser.fullName != null ? currentUser.fullName : currentUser.username}">Sinh viên</strong>
+                        <span th:text="#{jobDetail.applyingAs}">Nộp với tư cách:</span> <strong th:text="${currentUser.fullName != null ? currentUser.fullName : currentUser.username}">Sinh viên</strong>
                         — <span th:text="${currentUser.email}">email</span>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold small">
-                            <i class="bi bi-chat-left-text me-1 text-primary"></i>Thư giới thiệu / Lý do ứng tuyển:
+                            <i class="bi bi-chat-left-text me-1 text-primary"></i><span th:text="#{jobDetail.coverLetter}">Thư giới thiệu / Lý do ứng tuyển:</span>
                         </label>
                         <textarea name="coverLetter" class="form-control rounded-3" rows="3"
+                                  th:placeholder="#{jobDetail.coverLetterPh}"
                                   placeholder="Viết vài dòng giới thiệu bản thân và lý do bạn muốn ứng tuyển vị trí này..."></textarea>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold small">
-                            <i class="bi bi-calendar-week me-1 text-success"></i>Lịch rảnh / Thời gian có thể làm việc:
+                            <i class="bi bi-calendar-week me-1 text-success"></i><span th:text="#{jobDetail.scheduleNotes}">Lịch rảnh / Thời gian có thể làm việc:</span>
                         </label>
                         <input type="text" name="studentScheduleNotes" class="form-control rounded-3"
+                               th:placeholder="#{jobDetail.scheduleNotesPh}"
                                placeholder="Rảnh ca tối 2, 4, 6 và cả ngày Chủ Nhật...">
                     </div>
 
                     <!-- Khu vực Tải lên File Hồ Sơ / CV (Áp dụng Prompt #432 Lucian UX/UI Animation) -->
                     <div class="mb-3">
                         <label class="form-label fw-semibold small d-flex justify-content-between align-items-center">
-                            <span><i class="bi bi-file-earmark-arrow-up me-1 text-primary"></i>Tải lên CV / Hồ sơ ứng tuyển:</span>
-                            <span class="text-muted fw-normal" style="font-size: 11px;">Hỗ trợ PDF, DOCX, PNG (Tối đa 10MB)</span>
+                            <span><i class="bi bi-file-earmark-arrow-up me-1 text-primary"></i><span th:text="#{jobDetail.uploadCv}">Tải lên CV / Hồ sơ ứng tuyển:</span></span>
+                            <span class="text-muted fw-normal" style="font-size: 11px;" th:text="#{jobDetail.uploadCvHint}">Hỗ trợ PDF, DOCX, PNG (Tối đa 10MB)</span>
                         </label>
                         <input type="hidden" name="cvUrl" id="u432CvUrl" value="">
                         
@@ -189,9 +191,9 @@
                               <span class="u432-ar" aria-hidden="true">
                                 <svg viewBox="0 0 24 24"><path d="M12 16V5M7 9.5 12 4.5l5 5"/><path d="M5 15v2.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
                               </span>
-                              <b>Kéo và thả tệp CV của bạn vào đây</b>
-                              <b aria-hidden="true">Thả tay để tải tệp lên ngay</b>
-                              <small>hoặc <button type="button" class="u432-br" tabindex="-1">chọn từ thiết bị</button> • Tối đa 10MB</small>
+                              <b th:text="#{jobDetail.dropCv}">Kéo và thả tệp CV của bạn vào đây</b>
+                              <b aria-hidden="true" th:text="#{jobDetail.dropRelease}">Thả tay để tải tệp lên ngay</b>
+                              <small><button type="button" class="u432-br" tabindex="-1" th:text="#{jobDetail.chooseOtherFile}">Chọn tệp</button> • Max 10MB</small>
                             </div>
                             <div class="u432-up" aria-hidden="true">
                               <div class="u432-st">
@@ -308,13 +310,13 @@
                     </div>
 
                     <div class="alert alert-warning border-0 small mb-0 py-2">
-                        <i class="bi bi-shield-check me-1"></i>Hệ thống cam kết bảo mật thông tin sinh viên và không thu bất kỳ khoản phí nào.
+                        <i class="bi bi-shield-check me-1"></i><span th:text="#{jobDetail.securityNotice}">Hệ thống cam kết bảo mật thông tin sinh viên và không thu bất kỳ khoản phí nào.</span>
                     </div>
 
                     <div class="modal-footer border-0 pt-3 px-0 pb-0">
-                        <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                        <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal" th:text="#{footer.modal.close}">Đóng</button>
                         <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">
-                            <i class="bi bi-send-fill me-1"></i>Xác Nhận Nộp Hồ Sơ
+                            <i class="bi bi-send-fill me-1"></i><span th:text="#{jobDetail.confirmApply}">Xác Nhận Nộp Hồ Sơ</span>
                         </button>
                     </div>
                 </form>

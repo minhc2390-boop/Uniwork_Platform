@@ -1,0 +1,236 @@
+# =====================================================================
+# Từ điển cụm từ ghép (VI ||| EN) — chỉ chứa cụm từ đầy đủ (KHÔNG chứa từ đơn ngắn)
+# Tự động sắp xếp theo độ dài giảm dần khi nạp để tránh dịch đè
+# =====================================================================
+
+# --- Địa điểm TP. Cần Thơ & Việt Nam ---
+Quận Ninh Kiều, TP. Cần Thơ ||| Ninh Kieu District, Can Tho City
+Quận Cái Răng, TP. Cần Thơ ||| Cai Rang District, Can Tho City
+Quận Bình Thủy, TP. Cần Thơ ||| Binh Thuy District, Can Tho City
+Quận Ô Môn, TP. Cần Thơ ||| O Mon District, Can Tho City
+Quận Thốt Nốt, TP. Cần Thơ ||| Thot Not District, Can Tho City
+Huyện Phong Điền, TP. Cần Thơ ||| Phong Dien District, Can Tho City
+Huyện Cờ Đỏ, TP. Cần Thơ ||| Co Do District, Can Tho City
+Huyện Thới Lai, TP. Cần Thơ ||| Thoi Lai District, Can Tho City
+Huyện Vĩnh Thạnh, TP. Cần Thơ ||| Vinh Thanh District, Can Tho City
+Quận Ninh Kiều ||| Ninh Kieu District
+Quận Cái Răng ||| Cai Rang District
+Quận Bình Thủy ||| Binh Thuy District
+Quận Ô Môn ||| O Mon District
+Quận Thốt Nốt ||| Thot Not District
+Huyện Phong Điền ||| Phong Dien District
+Huyện Cờ Đỏ ||| Co Do District
+Huyện Thới Lai ||| Thoi Lai District
+Huyện Vĩnh Thạnh ||| Vinh Thanh District
+TP. Hồ Chí Minh ||| Ho Chi Minh City
+TP. Cần Thơ ||| Can Tho City
+TP.HCM ||| HCMC
+Hà Nội ||| Hanoi
+Đà Nẵng ||| Da Nang
+Cần Thơ ||| Can Tho
+
+# --- Hình thức công việc ---
+Part-time (Bán thời gian) ||| Part-time
+Thực tập sinh (Internship) ||| Internship
+Freelance / Làm từ xa ||| Freelance / Remote
+Ca xoay linh hoạt (Đăng ký theo lịch học sinh viên) ||| Flexible Rotating Shifts (Matches Student Class Schedule)
+Ca xoay linh hoạt ||| Flexible Shifts
+Full-time (Toàn thời gian) ||| Full-time
+Toàn thời gian ||| Full-time
+Bán thời gian ||| Part-time
+
+# --- Ca làm việc ---
+Ca sáng (07:00 - 11:30), Ca tối (17:30 - 22:30), đăng ký theo tuần ||| Morning (07:00 - 11:30), Evening (17:30 - 22:30), weekly registration
+Ca sáng (08:00 - 13:00) hoặc Ca tối (17:30 - 22:30) ||| Morning (08:00 - 13:00) or Evening (17:30 - 22:30)
+Ca sáng (08:00 - 12:00) hoặc Ca chiều (13:30 - 17:30) ||| Morning (08:00 - 12:00) or Afternoon (13:30 - 17:30)
+Ca tối (18:00 - 22:00) hoặc Thứ Bảy, Chủ Nhật ||| Evening (18:00 - 22:00) or Saturday & Sunday
+Ca chiều tối (16:30 - 21:30) & Cuối tuần ||| Evening (16:30 - 21:30) & Weekends
+Ca chiều: 14:00 - 18:30 hoặc Ca tối: 17:30 - 22:00 ||| Afternoon: 14:00 - 18:30 or Evening: 17:30 - 22:00
+Ca xoay: 07:30 - 12:00 hoặc 13:00 - 17:30 ||| Rotating: 07:30 - 12:00 or 13:00 - 17:30
+Ca đêm (21:00 - 02:00 sáng hôm sau) ||| Night shift (21:00 - 02:00 next morning)
+Ca trưa (11:30 - 15:30) từ Thứ 2 đến Thứ 6 ||| Midday (11:30 - 15:30), Mon to Fri
+Ca tối (18:30 - 21:00) Thứ 3, 5, 7 ||| Evening (18:30 - 21:00), Tue/Thu/Sat
+Giờ hành chính: 08:30 - 17:30 (Thứ 2 - Thứ 6) ||| Office hours: 08:30 - 17:30 (Mon - Fri)
+Linh hoạt 3–4 ngày/tuần theo lịch học kỳ ||| Flexible 3–4 days/week per semester schedule
+Linh hoạt 3 - 4 ngày/tuần theo lịch báo cáo đồ án ||| Flexible 3–4 days/week per project schedule
+Full-time hoặc Part-time linh hoạt 4 buổi/tuần ||| Full-time or flexible Part-time (4 sessions/week)
+08:00 - 12:00 hoặc 13:30 - 17:30 (Thứ 2 - Thứ 6) ||| 08:00 - 12:00 or 13:30 - 17:30 (Mon - Fri)
+17:30 - 20:30 (Thứ 2, 4, 6 hoặc Thứ 3, 5, 7) ||| 17:30 - 20:30 (Mon/Wed/Fri or Tue/Thu/Sat)
+18:30 - 20:30 (3 buổi/tuần) ||| 18:30 - 20:30 (3 sessions/week)
+18:00 - 22:30 (Đăng ký 4-5 buổi/tuần) ||| 18:00 - 22:30 (4–5 shifts/week)
+06:30 - 11:30 (Đăng ký xoay ca theo tuần) ||| 06:30 - 11:30 (Weekly rotating shifts)
+07:00 - 11:30 (Thứ 2 đến Thứ 7) ||| 07:00 - 11:30 (Mon to Sat)
+19:00 - 21:00 (Thứ 3 và Thứ 5) ||| 19:00 - 21:00 (Tue & Thu)
+13:30 - 18:00 (Linh hoạt 4-6 ca/tuần) ||| 13:30 - 18:00 (Flexible 4–6 shifts/week)
+Ca linh hoạt theo lịch chiếu phim rạp (4 tiếng/ca) ||| Flexible shifts per movie schedule (4 hrs/shift)
+Làm việc linh hoạt tại nhà hoặc văn phòng (15-20 giờ/tuần) ||| Flexible remote or office work (15–20 hrs/week)
+Cuối tuần (Thứ 7 & Chủ Nhật) ||| Weekends (Sat & Sun)
+Ca sáng ||| Morning shift
+Ca trưa ||| Midday shift
+Ca chiều ||| Afternoon shift
+Ca tối ||| Evening shift
+Ca đêm ||| Night shift
+Ca linh hoạt ||| Flexible shifts
+
+# --- Lương & Kinh nghiệm ---
++ Thưởng doanh số ||| + Sales Bonus
+(Phụ cấp ca đêm cao) ||| (High Night Allowance)
+đ / buổi (2 tiếng) |||  VND / session (2 hrs)
+đ / buổi (90 phút) |||  VND / session (90 mins)
+đ / giờ |||  VND / hr
+đ/giờ |||  VND/hr
+đ / tháng |||  VND / mo
+đ/tháng |||  VND/mo
+triệu/tháng ||| M VND/mo
+đ/h |||  VND/hr
+Thỏa thuận ||| Negotiable
+3+ năm ||| 3+ yrs
+2+ năm ||| 2+ yrs
+1-2 năm ||| 1-2 yrs
+1+ năm ||| 1+ yr
+
+# --- Đánh giá, Trạng thái & Cụm từ Employer Portal ---
+Lương: Đúng hạn ||| Salary: On-time
+Lương: Hay trễ lương ||| Salary: Frequently delayed
+Lương: Giam lương / Phạt vô lý ||| Salary: Withheld / Unfair fines
+Môi trường: Thân thiện hỗ trợ ||| Environment: Friendly & supportive
+Môi trường: Chuyên nghiệp ||| Environment: Professional
+Môi trường: Áp lực / Bóc lột ||| Environment: High pressure
+Cổng Quản Trị Tuyển Dụng ||| Employer Recruitment Portal
+Cổng Nhà Tuyển Dụng ||| Employer Portal
+Trụ sở: ||| Headquarters:
+Đã kích hoạt ||| Active
+Đang tuyển ||| Active
+Chờ duyệt ||| Pending
+Đã duyệt ||| Approved
+Đã đóng ||| Closed
+Đã ẩn ||| Hidden
+Hết hạn ||| Expired
+Không hạn ||| No deadline
+(Đã hết hạn) ||| (Expired)
+Chờ xem ||| Pending
+Đang xem ||| Reviewing
+Mời PV ||| Interview
+Mời phỏng vấn ||| Interview Invited
+Đã nhận việc ||| Hired
+Đã nhận ||| Accepted
+Nhận việc ||| Accept
+Từ chối ||| Rejected
+Gia hạn ||| Extend
+Xem CV ||| View CV
+Chưa đính kèm ||| Not attached
+Linh hoạt theo ca ||| Flexible shifts
+Vị trí tuyển dụng ||| Job Position
+Tiêu đề tin tuyển dụng ||| Job Title
+Quận / Huyện Cần Thơ ||| Can Tho District
+Ca làm việc ||| Work Shift
+Mức lương ||| Salary
+Hạn nộp ||| Deadline
+Trạng thái ||| Status
+Lượt xem ||| Views
+Thao tác ||| Actions
+Ứng viên ||| Applicant
+Thông tin liên hệ ||| Contact Info
+Vị trí ứng tuyển ||| Applied Position
+Lịch rảnh đăng ký ||| Available Schedule
+Hồ sơ CV ||| CV / Resume
+Ngày nộp ||| Applied Date
+Tổng đơn ||| Total
+Về trang tin tuyển dụng ||| Back to Job Postings
+Xem bài đăng tuyển ||| View Job Postings
+Gia Hạn Tin Tuyển Dụng ||| Extend Job Deadline
+Xác nhận Gia hạn ||| Confirm Extension
+Đóng cửa sổ ||| Close
+Hủy bỏ ||| Cancel
+Hủy chỉnh sửa ||| Cancel Editing
+Lưu thay đổi ||| Save Changes
+Xem trước tin tuyển dụng ||| Preview Job Posting
+Thông tin vị trí & Ngành nghề ||| Position & Category Details
+Địa điểm & Ca làm việc Cần Thơ ||| Can Tho Location & Shift Schedule
+Nội dung chi tiết bài đăng ||| Detailed Job Description
+Xuất bản tin tuyển dụng ||| Publish Job Posting
+Lưu & Trạng thái ||| Save & Status
+Trạng thái tin ||| Posting Status
+Danh mục nghề nghiệp ||| Job Category
+Hình thức làm việc ||| Job Type
+Địa chỉ cụ thể nơi làm việc ||| Specific Workplace Address
+Ca làm việc gợi ý cho sinh viên ||| Suggested Student Shifts
+Hạn nộp hồ sơ ||| Application Deadline
+Mô tả công việc ||| Job Description
+Yêu cầu ứng viên ||| Candidate Requirements
+Quyền lợi được hưởng ||| Benefits & Perks
+Mã tin tuyển dụng: ||| Job ID:
+Tổng lượt xem hiện tại: ||| Current Total Views:
+Doanh nghiệp tuyển dụng: ||| Hiring Company:
+Kích hoạt ngay (Hiển thị cho sinh viên) ||| Publish immediately (Visible to students)
+Tạm ẩn (Lưu bản nháp) ||| Hide temporarily (Save as draft)
+Kích hoạt (Hiển thị công khai) ||| Active (Publicly visible)
+Tạm ẩn (Đóng tin tuyển dụng) ||| Hidden (Paused)
+Tổng quan mức độ hài lòng ||| Satisfaction Overview
+Tiêu chí đánh giá trung bình ||| Average Rating Criteria
+Nhận xét chi tiết từ sinh viên ||| Detailed Student Reviews
+Tất cả số sao ||| All Stars
+Doanh nghiệp phản hồi ||| Company Reply
+Phản Hồi Nhận Xét Của Sinh Viên ||| Reply to Student Review
+Đăng phản hồi ||| Post Reply
+Phản hồi ||| Reply
+Mã hóa đơn ||| Invoice ID
+Tên gói ||| Package
+Số tiền ||| Amount
+Ngày tạo ||| Created Date
+Đang cập nhật ||| Updating
+Chưa có ||| N/A
+3 lượt ||| 3 credits
+10 lượt ||| 10 credits
+30 lượt ||| 30 credits
+5 lượt ||| 5 credits
+50 hồ sơ CV ||| 50 CV profiles
+đăng tin tuyển dụng mới ||| new job postings
+đăng tin tuyển dụng ||| job postings
+Mở khóa xem thông tin ||| Unlock contact details for
+lượt đánh giá ||| reviews
+Dựa trên ||| Based on
+từ sinh viên ||| from students
+5 sao ||| 5 stars
+4 sao ||| 4 stars
+3 sao ||| 3 stars
+2 sao ||| 2 stars
+1 sao ||| 1 star
+5 Sao ||| 5 Stars
+4 Sao ||| 4 Stars
+3 Sao ||| 3 Stars
+Vị trí: ||| Position:
+Nộp lúc: ||| Submitted:
+Điện thoại: ||| Phone:
+Lịch rảnh: ||| Schedule:
+Lời nhắn: ||| Message:
+Cập nhật yêu cầu, mức lương, ca làm hoặc điều chỉnh hạn nộp hồ sơ trên Job Portal ||| Update requirements, salary, work shifts, or application deadline on Job Portal
+Đăng tin tuyển sinh viên làm part-time, ca linh hoạt hoặc thực tập tại TP. Cần Thơ trên Job Portal ||| Post part-time, flexible shift, or internship jobs for students in Can Tho City on Job Portal
+Tin sau khi đăng sẽ tiếp cận sinh viên Cần Thơ trên Job Portal. ||| Once published, this job will reach students across Can Tho on Job Portal.
+Chọn ngành nghề phù hợp ||| Select a job category
+Hồ sơ công ty được hiển thị ưu tiên trên sàn tuyển dụng Job Portal Cần Thơ. ||| Your company profile receives priority visibility on Job Portal Can Tho.
+Doanh nghiệp Job Portal ||| Job Portal Employer
+Hệ thống tự động cập nhật URL khi kéo thả ảnh, hoặc bạn có thể nhập link trực tiếp. ||| URL updates automatically on upload, or you can paste a direct image link.
+Tự động điền khi tải ảnh hoặc nhập URL... ||| Auto-filled after upload or paste image URL...
+Tìm theo tiêu đề, ca, quận... ||| Search by title, shift, district...
+Bài đăng tuyển dụng: ||| Job Posting:
+Hạn nộp hiện tại: ||| Current Deadline:
+Chọn nhanh số ngày gia hạn thêm: ||| Quick extend by days:
++7 ngày (1 tuần) ||| +7 days (1 week)
++15 ngày ||| +15 days
++30 ngày (1 tháng) ||| +30 days (1 month)
++60 ngày (2 tháng) ||| +60 days (2 months)
+--- HOẶC CHỌN NGÀY CỤ THỂ --- ||| --- OR PICK A SPECIFIC DATE ---
+Ngày kết thúc nhận hồ sơ mới: ||| New application deadline:
+Nếu chọn ngày cụ thể, hệ thống sẽ ưu tiên áp dụng ngày này. ||| If a specific date is picked, it takes priority over quick days.
+Phản hồi đến ||| Replying to
+Nội dung phản hồi chính thức ||| Official response message
+Phản hồi này sẽ hiển thị công khai trên hồ sơ đánh giá của công ty trên Job Portal. ||| This reply will be publicly visible on your company review profile.
+Đăng ký tài khoản doanh nghiệp thành công! Hồ sơ công ty đang chờ quản trị viên phê duyệt (PENDING). Vui lòng đăng nhập. ||| Employer account registered successfully! Your company profile is pending admin approval (PENDING). Please sign in.
+Đăng ký tài khoản thành công! Vui lòng đăng nhập. ||| Account registered successfully! Please sign in.
+Bạn đã đăng xuất khỏi hệ thống! ||| You have signed out successfully!
+Tên đăng nhập / Email hoặc mật khẩu không chính xác! ||| Invalid username/email or password!
+Đã nộp hồ sơ ứng tuyển thành công! Nhà tuyển dụng sẽ liên hệ với bạn sớm nhất. ||| Application submitted successfully! The employer will contact you soon.
+Cập nhật thông tin cá nhân thành công! ||| Personal profile updated successfully!
+Cập nhật thông tin hồ sơ doanh nghiệp thành công! ||| Company profile updated successfully!
+Đổi mật khẩu thành công! ||| Password changed successfully!

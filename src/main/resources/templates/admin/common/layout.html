@@ -33,15 +33,24 @@
         <div class="nav-group-title">Vận Hành Tuyển Dụng</div>
         <a th:href="@{/admin/companies}" class="nav-item-link" th:classappend="${activeMenu == 'companies' ? 'active' : ''}">
             <span>Quản lý công ty</span>
-            <span class="badge-status badge-neutral" style="font-size: 10px; padding: 2px 6px;">9</span>
+            <span class="badge-status badge-warning"
+                  th:if="${pendingCompaniesCount != null and pendingCompaniesCount > 0}"
+                  th:text="${pendingCompaniesCount}"
+                  style="font-size: 10px; padding: 2px 6px;"></span>
         </a>
         <a th:href="@{/admin/jobs}" class="nav-item-link" th:classappend="${activeMenu == 'jobs' ? 'active' : ''}">
             <span>Quản lý tin tuyển dụng</span>
-            <span class="badge-status badge-neutral" style="font-size: 10px; padding: 2px 6px;">27</span>
+            <span class="badge-status badge-neutral"
+                  th:if="${totalJobsCount != null and totalJobsCount > 0}"
+                  th:text="${totalJobsCount}"
+                  style="font-size: 10px; padding: 2px 6px;"></span>
         </a>
         <a th:href="@{/admin/jobs/moderation}" class="nav-item-link" th:classappend="${activeMenu == 'job-moderation' ? 'active' : ''}">
             <span>Giám sát tin tuyển dụng</span>
-            <span class="badge-status badge-warning" style="font-size: 10px; padding: 2px 6px;">1</span>
+            <span class="badge-status badge-warning"
+                  th:if="${pendingJobsCount != null and pendingJobsCount > 0}"
+                  th:text="${pendingJobsCount}"
+                  style="font-size: 10px; padding: 2px 6px;"></span>
         </a>
 
         <div class="nav-group-title">Báo Cáo &amp; Tài Chính</div>
@@ -50,7 +59,10 @@
         </a>
         <a th:href="@{/admin/finance}" class="nav-item-link" th:classappend="${activeMenu == 'finance' ? 'active' : ''}">
             <span>Doanh thu &amp; Hóa đơn</span>
-            <span class="badge-status badge-warning" style="font-size: 10px; padding: 2px 6px;">8</span>
+            <span class="badge-status badge-warning"
+                  th:if="${pendingInvoicesCount != null and pendingInvoicesCount > 0}"
+                  th:text="${pendingInvoicesCount}"
+                  style="font-size: 10px; padding: 2px 6px;"></span>
         </a>
         <a th:href="@{/admin/finance#packagesSection}" class="nav-item-link" th:classappend="${activeMenu == 'packages' ? 'active' : ''}">
             <span>Gói dịch vụ đăng bài</span>

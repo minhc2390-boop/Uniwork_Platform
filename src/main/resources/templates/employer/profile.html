@@ -177,8 +177,20 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="d-flex gap-2">
-                                    <a href="#" id="livePreviewWebsite" class="btn btn-outline-custom btn-sm" target="_blank">Website</a>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <a th:href="${employer != null and employer.website != null and !employer.website.isBlank() ? employer.website : ''}"
+                                       th:classappend="${employer == null or employer.website == null or employer.website.isBlank()} ? ' d-none' : ''"
+                                       id="livePreviewWebsite"
+                                       class="btn btn-outline-custom btn-sm"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        <i class="bi bi-globe me-1"></i>Website
+                                    </a>
+                                    <span id="livePreviewNoWebsite"
+                                          th:classappend="${employer != null and employer.website != null and !employer.website.isBlank()} ? ' d-none' : ''"
+                                          class="badge bg-light text-secondary border fw-normal px-2.5 py-2 small">
+                                        Chưa cập nhật website
+                                    </span>
                                 </div>
                             </div>
 
@@ -385,7 +397,19 @@
 
         function syncPreview() {
             if (nameInput && liveName) liveName.textContent = nameInput.value || 'Tên Công Ty';
-            if (websiteInput && liveWebsite) liveWebsite.href = websiteInput.value || '#';
+            var noWebsiteBadge = document.getElementById('livePreviewNoWebsite');
+            if (websiteInput && liveWebsite) {
+                var rawWebsite = websiteInput.value.trim();
+                if (rawWebsite) {
+                    liveWebsite.href = rawWebsite;
+                    liveWebsite.classList.remove('d-none');
+                    if (noWebsiteBadge) noWebsiteBadge.classList.add('d-none');
+                } else {
+                    liveWebsite.removeAttribute('href');
+                    liveWebsite.classList.add('d-none');
+                    if (noWebsiteBadge) noWebsiteBadge.classList.remove('d-none');
+                }
+            }
             if (emailInput && liveEmail) liveEmail.textContent = emailInput.value || 'hr@company.com';
             if (phoneInput && livePhone) livePhone.textContent = phoneInput.value || 'Đang cập nhật';
             if (addressInput && liveAddress) liveAddress.textContent = addressInput.value || 'TP. Cần Thơ';

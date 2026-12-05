@@ -1,0 +1,367 @@
+# =====================================================================
+# Từ điển dịch khớp chính xác (VI ||| EN)
+# Chỉ áp dụng khi toàn bộ đoạn chữ hiển thị khớp 100% -> không bao giờ dịch nhầm từ ghép
+# =====================================================================
+
+# --- 1. Danh mục ngành nghề (JobCategory) ---
+Phục Vụ & Pha Chế Cà Phê / Trà Sữa ||| Cafe / Milk Tea Barista & Server
+Phù hợp làm thêm ca sáng/chiều/tối linh hoạt theo thời khóa biểu học tại Cần Thơ ||| Flexible morning/afternoon/evening part-time shifts aligned with student schedules in Can Tho
+Thực Tập Sinh CNTT & Kỹ Thuật (Internship) ||| IT & Engineering Internship
+Dành cho sinh viên CNTT các trường ĐH Cần Thơ, FPT Polytechnic, Kỹ Thuật Công Nghệ ||| For IT students at Can Tho University, FPT Polytechnic, and CTUET
+Bán Hàng & Thu Ngân Siêu Thị / Shop ||| Retail Sales & Supermarket Cashier
+Làm việc tại các trung tâm thương mại Vincom, Lotte Mart, GO! Cần Thơ ||| Work at major shopping malls: Vincom, Lotte Mart, GO! Can Tho
+Gia Sư & Trợ Giảng Trung Tâm ||| Tutor & Teaching Assistant
+Dành cho sinh viên có thế mạnh tiếng Anh, Toán, Lập trình căn bản ||| For students strong in English, Mathematics, or introductory Programming
+Đa ngành nghề ||| Multi-industry
+
+# --- 2. Doanh nghiệp Cần Thơ (Employer) ---
+Highlands Coffee Bến Ninh Kiều ||| Highlands Coffee Ninh Kieu Pier
+Đường Hai Bà Trưng, Phường Tân An, Quận Ninh Kiều, TP. Cần Thơ ||| Hai Ba Trung St., Tan An Ward, Ninh Kieu District, Can Tho City
+Chi nhánh Highlands Coffee bờ kè Bến Ninh Kiều tuyển dụng nhân sự part-time theo ca cho sinh viên. ||| Highlands Coffee Ninh Kieu Pier branch hiring flexible shift-based part-time student staff.
+
+FPT Software Cần Thơ ||| FPT Software Can Tho
+Đường 30/4, Phường Xuân Khánh, Quận Ninh Kiều, TP. Cần Thơ ||| 30/4 Street, Xuan Khanh Ward, Ninh Kieu District, Can Tho City
+Văn phòng công nghệ phần mềm FPT tại Cần Thơ với các chương trình Fresher/Internship chuyên nghiệp. ||| FPT Software office in Can Tho offering professional Fresher and Internship programs.
+
+Đại Siêu Thị GO! Cần Thơ (Big C cũ) ||| GO! Can Tho Hypermarket (formerly Big C)
+Lô số 1, KDC Hưng Phú 1, Phường Hưng Phú, Quận Cái Răng, TP. Cần Thơ ||| Lot 1, Hung Phu 1 Residential Area, Hung Phu Ward, Cai Rang District, Can Tho City
+Trung tâm mua sắm và ẩm thực lớn hàng đầu khu vực Tây Nam Bộ tại Quận Cái Răng. ||| Leading shopping and dining hypermarket in the Mekong Delta located in Cai Rang District.
+
+Phúc Long Coffee & Tea Vincom Xuân Khánh ||| Phuc Long Coffee & Tea Vincom Xuan Khanh
+209 Đường 30 Tháng 4, Phường Xuân Khánh, Quận Ninh Kiều, TP. Cần Thơ ||| 209 30/4 Street, Xuan Khanh Ward, Ninh Kieu District, Can Tho City
+Cửa hàng trà và cà phê Phúc Long hàng đầu tại TTTM Vincom Plaza Xuân Khánh Cần Thơ. ||| Flagship Phuc Long tea & coffee store at Vincom Plaza Xuan Khanh, Can Tho.
+
+Cụm Rạp Chiếu Phim CGV Vincom Hùng Vương ||| CGV Cinemas Vincom Hung Vuong
+Số 2 Đường Hùng Vương, Phường Thới Bình, Quận Ninh Kiều, TP. Cần Thơ ||| 2 Hung Vuong St., Thoi Binh Ward, Ninh Kieu District, Can Tho City
+Cụm rạp chiếu phim chuẩn quốc tế tại Cần Thơ với môi trường làm việc sôi động cho sinh viên. ||| International-standard cinema complex in Can Tho with a vibrant student-friendly work environment.
+
+Hệ Thống Anh Văn Hội Việt Mỹ VUS Cần Thơ ||| VUS English Center Can Tho
+Đường 3 Tháng 2, Phường Xuân Khánh, Quận Ninh Kiều, TP. Cần Thơ ||| 3/2 Street, Xuan Khanh Ward, Ninh Kieu District, Can Tho City
+Tổ chức đào tạo tiếng Anh uy tín hàng đầu cho học sinh và sinh viên ĐBSCL. ||| Leading English language training organization for students across the Mekong Delta.
+
+Trung Tâm Thương Mại & Siêu Thị Lotte Mart Cần Thơ ||| Lotte Mart Shopping Center & Hypermarket Can Tho
+Số 84 Đường Mậu Thân, Phường An Hòa, Quận Ninh Kiều, TP. Cần Thơ ||| 84 Mau Than St., An Hoa Ward, Ninh Kieu District, Can Tho City
+Đại siêu thị Hàn Quốc tại khu vực Mậu Thân với hàng ngàn việc làm bán thời gian năng động. ||| Korean hypermarket on Mau Than St. offering dynamic part-time jobs for students.
+
+Hệ Thống Trà Sữa TocoToco Cần Thơ ||| TocoToco Milk Tea Can Tho
+Số 55 Đường 30 Tháng 4, Phường An Lạc, Quận Ninh Kiều, TP. Cần Thơ ||| 55 30/4 Street, An Lac Ward, Ninh Kieu District, Can Tho City
+Thương hiệu trà sữa thuần Việt, cần tuyển 15 bạn sinh viên làm thêm ca xoay linh hoạt. ||| Vietnamese milk tea brand hiring 15 students for flexible rotating shifts.
+
+Công Ty Đầu Tư Tài Chính Toàn Cầu SkyInvest ||| SkyInvest Global Financial Investment Co.
+Đường Nguyễn Văn Cừ, Phường An Khánh, Quận Ninh Kiều, TP. Cần Thơ ||| Nguyen Van Cu St., An Khanh Ward, Ninh Kieu District, Can Tho City
+Tài khoản đã bị Super Admin kích hoạt chế tài KHÓA 1-CLICK do có dấu hiệu lừa đảo thu tiền cọc đồng phục và đa cấp đối với sinh viên. ||| Account suspended by Super Admin via 1-CLICK LOCK due to suspected uniform deposit fraud and MLM practices targeting students.
+
+Đơn vị tuyển dụng sinh viên làm thêm và thực tập uy tín tại TP. Cần Thơ. ||| Trusted part-time and internship employer for students in Can Tho City.
+Đơn vị tuyển dụng sinh viên uy tín hàng đầu tại TP. Cần Thơ. ||| Trusted student recruitment partner in Can Tho City.
+Đơn vị tuyển dụng sinh viên tại TP. Cần Thơ ||| Student employer in Can Tho City
+Đơn vị tuyển dụng sinh viên làm thêm và thực tập tại TP. Cần Thơ ||| Part-time & internship employer in Can Tho City
+
+# --- 3. 24 Tin tuyển dụng mẫu (JobPosting) ---
+Nhân Viên Pha Chế / Phục Vụ Ca Xoay Sinh Viên (Bến Ninh Kiều) ||| Student Rotating-Shift Barista / Server (Ninh Kieu Pier)
+Pha chế đồ uống, phục vụ khách du lịch và người dân tại Bến Ninh Kiều. Môi trường trẻ trung, năng động. ||| Prepare beverages and serve tourists and locals at Ninh Kieu Pier in a young, dynamic environment.
+Sinh viên ĐH Cần Thơ, FPT Poly Cần Thơ, Nam Cần Thơ... nhanh nhẹn, trung thực, không yêu cầu kinh nghiệm. ||| Students from Can Tho University, FPT Polytechnic, Nam Can Tho University; agile, honest, no experience required.
+Được đào tạo pha chế chuẩn chuỗi, giảm giá 50% đồ uống, hỗ trợ ký giấy xác nhận thực tập. ||| Chain-standard barista training, 50% drink discount, and internship confirmation stamp support.
+
+Thực Tập Sinh Java / Spring Boot Backend (Trợ Cấp 5–8 Triệu) ||| Java / Spring Boot Backend Intern (5–8M VND Allowance)
+Tham gia các dự án chuyển đổi số thực tế, làm việc với Spring Boot, JPA, SQL Server và REST API. ||| Join real digital transformation projects using Spring Boot, JPA, SQL Server, and REST APIs.
+Sinh viên chuyên ngành CNTT/Lập trình phần mềm, nắm vững Java căn bản và OOP. ||| IT/Software Engineering students with solid fundamentals in Java and OOP.
+Có mentor hướng dẫn 1-1, trợ cấp thực tập hấp dẫn, cơ hội lên nhân viên chính thức. ||| 1-on-1 mentorship, competitive internship allowance, and full-time conversion opportunities.
+
+Thu Ngân & Kiểm Kê Hàng Hóa Ca Tối / Cuối Tuần (GO! Cái Răng) ||| Evening & Weekend Cashier & Inventory Staff (GO! Cai Rang)
+Thực hiện thanh toán tại quầy thu ngân, hỗ trợ khách hàng sắp xếp quầy kệ hàng hóa gọn gàng. ||| Process customer checkout at POS counters and keep store shelves neat and organized.
+Trung thực, cẩn thận, ưu tiên sinh viên các trường gần khu vực Cái Răng và Ninh Kiều. ||| Honest and detail-oriented; preference for students near Cai Rang and Ninh Kieu.
+Phụ cấp ăn ca, thưởng lễ tết theo quy định, tăng lương nếu gắn bó lâu dài. ||| Shift meal allowance, holiday bonuses, and pay raises for long-term commitment.
+
+Nhân Viên Pha Chế Trà Sữa & Thu Ngân Ca Sáng/Tối (Phúc Long Vincom) ||| Morning/Evening Milk Tea Barista & Cashier (Phuc Long Vincom)
+Nhận order, pha chế các dòng trà sữa và cà phê Phúc Long theo công thức chuẩn chuỗi. ||| Take orders and craft Phuc Long signature tea and coffee drinks following chain recipes.
+Ngoại hình sáng, giao tiếp thân thiện, không cần kinh nghiệm sẽ được đào tạo bài bản. ||| Friendly communication and neat appearance; no experience needed, full training provided.
+Phụ cấp gửi xe, giảm 40% menu toàn hệ thống, đăng ký ca theo tuần linh hoạt. ||| Parking allowance, 40% storewide menu discount, and flexible weekly shift scheduling.
+
+Nhân Viên Soát Vé & Bán Bắp Nước Rạp Chiếu Phim (CGV Hùng Vương) ||| Cinema Ticket & Concession Staff (CGV Hung Vuong)
+Soát vé khách hàng vào rạp chiếu, hỗ trợ bán bắp rang bơ, nước giải khát tại quầy Concession. ||| Check movie tickets at theater entrances and serve popcorn and beverages at the Concession counter.
+Trung thực, vui vẻ, thích xem phim, ưu tiên sinh viên năm 1, 2, 3. ||| Honest, cheerful, movie lovers; freshmen, sophomores, and juniors encouraged to apply.
+Xem phim miễn phí định kỳ tại CGV Cần Thơ, môi trường trẻ trung cực kỳ thân thiện. ||| Free periodic movie tickets at CGV Can Tho and a super friendly youth work environment.
+
+Trợ Giảng Tiếng Anh Lớp Thiếu Nhi Ca Tối 2-4-6 (VUS Cần Thơ) ||| Kids English Evening Teaching Assistant Mon-Wed-Fri (VUS Can Tho)
+Hỗ trợ giáo viên bản ngữ quản lý lớp học, kèm cặp học viên nhí trong các hoạt động tương tác. ||| Assist native English teachers with classroom management and support young learners in interactive activities.
+Sinh viên tiếng Anh hoặc có chứng chỉ IELTS 6.0 / TOEIC 650 trở lên, yêu trẻ em. ||| English majors or IELTS 6.0 / TOEIC 650+ holders who enjoy working with children.
+Luyện giao tiếp tiếng Anh trực tiếp với giáo viên nước ngoài, cấp chứng nhận kinh nghiệm giảng dạy. ||| Practice English directly with foreign teachers and earn a teaching experience certificate.
+
+Nhân Viên Tiếp Thị & Sắp Xếp Gian Hàng Bánh Kẹo (Lotte Mart Mậu Thân) ||| Confectionery Merchandising & Promotion Staff (Lotte Mart Mau Than)
+Chăm sóc quầy kệ, kiểm tra hạn sử dụng sản phẩm và tư vấn hàng hóa cho khách mua sắm. ||| Maintain shelves, inspect product expiry dates, and assist shoppers with product recommendations.
+Sức khỏe tốt, chăm chỉ, có phương tiện đi lại tự túc. ||| Good health, hardworking attitude, and own transportation.
+Thưởng doanh số siêu thị hàng tháng, cấp đồng phục miễn phí, môi trường làm việc máy lạnh mát mẻ. ||| Monthly supermarket sales bonus, free uniform, and air-conditioned workspace.
+
+Thực Tập Sinh Lập Trình Frontend ReactJS / TypeScript (Có Trợ Cấp) ||| Frontend ReactJS / TypeScript Intern (Paid Allowance)
+Xây dựng giao diện Web App hiện đại với ReactJS, TailwindCSS, gọi API RESTful từ Spring Boot backend. ||| Build modern web UIs using ReactJS and TailwindCSS integrated with Spring Boot REST APIs.
+Sinh viên CNTT năm 3 hoặc năm cuối, biết cơ bản HTML/CSS/JS và thư viện React. ||| 3rd or final-year IT students with basic HTML/CSS/JS and React knowledge.
+Được cấp laptop xịn, tham gia teambuilding, hỗ trợ dấu mộc báo cáo thực tập tốt nghiệp. ||| Company laptop provided, team-building events, and graduation internship report certification.
+
+Gia Sư Dạy Kèm Toán & Khoa Học Cấp 2 Tại Nhà (Quận Cái Răng) ||| Home Tutor for Secondary Math & Science (Cai Rang District)
+Kèm cặp 1-1 cho học sinh lớp 7-8 các môn Toán và Khoa học tự nhiên, hỗ trợ giải bài tập về nhà. ||| 1-on-1 tutoring for grade 7–8 students in Math and Natural Sciences, assisting with homework.
+Sinh viên Sư phạm Toán, Kỹ thuật hoặc có điểm thi đại học môn Toán từ 8.0 trở lên. ||| Math Education/Engineering students or university entrance Math score 8.0+.
+Thu nhập ổn định, gia đình học sinh hỗ trợ tiền xăng xe, thời gian học tập linh động. ||| Stable income, fuel allowance from host family, and flexible schedule.
+
+Nhân Viên Order & Thu Ngân Ca Trưa 11:30 - 15:30 (Highlands Cần Thơ) ||| Midday Order & POS Cashier 11:30 - 15:30 (Highlands Can Tho)
+Vận hành hệ thống máy tính tiền POS, đón tiếp khách hàng văn phòng ăn trưa và uống cà phê. ||| Operate POS cashier systems and welcome office lunch & coffee guests.
+Nhanh nhẹn, cẩn thận tiền bạc, ưu tiên sinh viên học ca sáng xong làm ca trưa. ||| Quick, accurate with cash handling; ideal for students finishing morning classes.
+Bao cơm trưa, giảm giá đồ uống chuỗi Highlands, nhận lương đúng ngày mùng 5 hàng tháng. ||| Free lunch, Highlands drink discounts, and punctual salary payment on the 5th of every month.
+
+Nhân Viên Đóng Gói Giỏ Quà Khuyến Mãi (GO! Hưng Phú Cần Thơ) ||| Promotional Gift Basket Packaging Staff (GO! Hung Phu Can Tho)
+Thực hiện đóng gói các giỏ quà tặng, kiểm tra tem nhãn mã vạch tại khu vực kho trung chuyển. ||| Assemble gift baskets and check barcode labels at the transit warehouse area.
+Khéo tay, cẩn thận, không yêu cầu bằng cấp hay kinh nghiệm. ||| Dexterous and careful; no degree or prior experience required.
+Hỗ trợ ăn giữa ca, công việc nhẹ nhàng trong kho mát, có thể đăng ký làm theo ngày. ||| Shift meal provided, light work in cool warehouse, flexible daily registration.
+
+Thực Tập Sinh Kiểm Thử Phần Mềm QA / QC (FPT Software Cần Thơ) ||| Software Testing QA / QC Intern (FPT Software Can Tho)
+Viết test case, thực thi test thủ công (Manual Test) và học hỏi tự động hóa kiểm thử với Selenium. ||| Write test cases, run manual tests, and learn test automation with Selenium.
+Sinh viên CNTT/Hệ thống thông tin, tư duy logic tốt, cẩn thận và kiên nhẫn. ||| IT/Information Systems students with strong logical thinking, attention to detail, and patience.
+Đào tạo bài bản theo quy trình CMMI Level 5, hỗ trợ thi chứng chỉ quốc tế ISTQB. ||| Structured CMMI Level 5 training and ISTQB international certification exam support.
+
+Nhân Viên Hướng Dẫn Phòng Chiếu & Vệ Sinh Rạp Ca Tối (CGV Cần Thơ) ||| Evening Theater Usher & Hall Support Staff (CGV Can Tho)
+Kiểm tra phòng chiếu phim trước và sau suất chiếu, hỗ trợ hướng dẫn khách tìm đúng số ghế. ||| Inspect cinema halls before/after screenings and guide guests to their seats.
+Sạch sẽ, nhanh nhẹn, trung thực, có thái độ phục vụ chu đáo. ||| Neat, agile, honest, with attentive customer service attitude.
+Thưởng vé xem phim hàng tháng, tham gia các buổi công chiếu phim bom tấn độc quyền. ||| Monthly free movie tickets and exclusive blockbuster premiere access.
+
+Trợ Giảng Khóa Luyện Thi IELTS Sinh Viên Cần Thơ (VUS) ||| IELTS Prep Course Teaching Assistant (VUS Can Tho)
+Chấm bài Writing và Speaking cho sinh viên các trường ĐH Cần Thơ, giải đáp thắc mắc ngữ pháp. ||| Grade Writing & Speaking practice for university students and clarify grammar questions.
+Điểm IELTS tối thiểu 6.5 (không kỹ năng nào dưới 6.0), phát âm tiếng Anh chuẩn. ||| Minimum IELTS 6.5 (no band below 6.0) with clear English pronunciation.
+Được tiếp cận ngân hàng đề thi IELTS độc quyền của VUS, môi trường học thuật chuyên nghiệp. ||| Access VUS's exclusive IELTS test bank in a professional academic environment.
+
+Nhân Viên Pha Chế Cà Phê Truyền Thống Ca Sáng (Highlands Hai Bà Trưng) ||| Morning Traditional Coffee Barista (Highlands Hai Ba Trung)
+Pha cà phê phin, freeze trà xanh, chuẩn bị nguyên vật liệu đầu ngày tại bờ kè bến Ninh Kiều. ||| Brew Vietnamese phin coffee, matcha freeze, and prep morning ingredients at Ninh Kieu Pier.
+Đúng giờ, có trách nhiệm, ưu tiên ứng viên có thể gắn bó từ 3 tháng trở lên. ||| Punctual and responsible; candidates committing 3+ months preferred.
+Lương tháng 13 theo quy định chuỗi, thưởng sinh nhật, quà tết cho nhân viên. ||| 13th-month bonus per chain policy, birthday rewards, and Tet holiday gifts.
+
+Nhân Viên Chăm Sóc Khách Hàng & Quầy Dịch Vụ (Lotte Mart An Hòa) ||| Customer Care & Service Desk Associate (Lotte Mart An Hoa)
+Tiếp nhận ý kiến đóng góp của khách hàng, giải quyết đổi trả hàng hóa theo quy định Lotte. ||| Handle customer inquiries and process product exchanges/returns per Lotte standards.
+Giọng nói nhẹ nhàng, giao tiếp tốt, bình tĩnh xử lý tình huống phát sinh. ||| Pleasant voice, strong communication, and calm problem-solving skills.
+Được đào tạo kỹ năng chăm sóc khách hàng chuẩn Hàn Quốc, cơ hội thăng tiến lên Trưởng ca. ||| Korean-standard customer service training with advancement path to Shift Leader.
+
+Thực Tập Sinh Lập Trình Mobile Flutter / Android Native (FPT Software) ||| Mobile Flutter / Android Native Intern (FPT Software)
+Tham gia phát triển các ứng dụng di động đa nền tảng với Flutter / Dart hoặc Android Kotlin. ||| Develop cross-platform mobile apps with Flutter/Dart or native Android Kotlin.
+Sinh viên CNTT nắm chắc kiến thức lập trình hướng đối tượng OOP và cấu trúc dữ liệu. ||| IT students with solid OOP and Data Structures knowledge.
+Được hướng dẫn trực tiếp từ Tech Lead dày dặn kinh nghiệm, hỗ trợ thiết bị test máy thật. ||| Direct guidance from experienced Tech Leads and real test devices provided.
+
+Nhân Viên Thu Ngân Quầy Bánh Mì & Nước Uống Ca Sáng (Phúc Long Cần Thơ) ||| Morning Bakery & Beverage Counter Cashier (Phuc Long Can Tho)
+Nướng bánh mì, pha cà phê mang đi (Take-away) cho khách hàng công sở và sinh viên đi học buổi sáng. ||| Warm pastries and prepare takeaway coffee for morning commuters and students.
+Nhanh nhẹn, trung thực, có thể dậy sớm đi làm ca sáng. ||| Energetic, honest, and comfortable with early morning shifts.
+Bao ăn sáng tại quán, phụ cấp gửi xe Vincom, chế độ thưởng lễ tết hấp dẫn. ||| Free breakfast on shift, Vincom parking allowance, and attractive holiday bonuses.
+
+Gia Sư Dạy Kèm Tiếng Anh Giao Tiếp Cho Người Đi Làm (Ninh Kiều) ||| Conversational English Tutor for Working Professionals (Ninh Kieu)
+Kèm 1-1 kỹ năng phát âm và giao tiếp đàm phán cơ bản cho nhân viên văn phòng tại Cần Thơ. ||| 1-on-1 coaching in pronunciation and basic business conversation for office workers in Can Tho.
+Sinh viên năm cuối ngành Ngôn Ngữ Anh hoặc có chứng chỉ quốc tế, năng nổ và kiên nhẫn. ||| Final-year English majors or certified speakers; enthusiastic and patient.
+Thu nhập cao, linh hoạt địa điểm học tại quán cà phê yên tĩnh hoặc tại nhà học viên. ||| High pay with flexible locations at quiet cafes or student homes.
+
+Nhân Viên Bán Hàng & Tiếp Thị Nước Giải Khát Ca Chiều (GO! Cái Răng) ||| Afternoon Beverage Sales & Sampling Promoter (GO! Cai Rang)
+Mời khách dùng thử sản phẩm nước giải khát mới, tư vấn chương trình khuyến mãi giảm giá tại siêu thị. ||| Offer product tastings and introduce supermarket beverage promotions to shoppers.
+Giao tiếp hoạt bát, tươi cười, không nói ngọng, có sức khỏe tốt. ||| Outgoing, cheerful communicator with good stamina.
+Thưởng hoa hồng theo số lượng sản phẩm bán ra, nhận quà tặng của hãng định kỳ. ||| Sales commission per unit sold plus periodic brand gifts.
+
+Thực Tập Sinh Hỗ Trợ Kỹ Thuật IT Helpdesk & Quản Trị Mạng (FPT Cần Thơ) ||| IT Helpdesk & Network Administration Intern (FPT Can Tho)
+Cài đặt hệ điều hành, cấu hình mạng LAN/Wifi văn phòng, hỗ trợ nhân sự xử lý sự cố máy tính. ||| Install OS, configure office LAN/Wi-Fi networks, and troubleshoot staff workstations.
+Sinh viên ngành Mạng máy tính hoặc CNTT, biết lắp ráp phần cứng máy tính PC. ||| Computer Networking or IT students familiar with PC hardware assembly.
+Làm việc trong môi trường công nghệ hiện đại, cơ hội chuyển tiếp thành nhân viên chính thức. ||| Modern tech workplace with full-time conversion opportunities.
+
+Nhân Viên Pha Chế & Phục Vụ Ca Đêm 21:00 - 02:00 (Highlands Cần Thơ) ||| Night Shift Barista & Server 21:00 - 02:00 (Highlands Can Tho)
+Phục vụ khách đêm tại khu vực trung tâm bến Ninh Kiều, dọn dẹp và chốt ca cuối ngày. ||| Serve late-night guests at central Ninh Kieu Pier and handle closing duties.
+Nam/Nữ từ 18 tuổi trở lên, có sức khỏe làm ca đêm, có phương tiện đi lại an toàn. ||| Ages 18+, fit for night shifts, with safe personal transportation.
+Phụ cấp ăn đêm 30.000đ/ca, tiền tip chia đều hàng tuần, hỗ trợ tiền xăng xe. ||| 30,000 VND/shift night meal allowance, weekly shared tips, and fuel stipend.
+
+Nhân Viên Kỹ Thuật Máy Chiếu & Vận Hành Phòng Chiếu Phim (CGV) ||| Cinema Projection Technician & Booth Operator (CGV)
+Kiểm tra danh sách suất chiếu phim, vận hành hệ thống âm thanh vòm Dolby Atmos và máy chiếu kỹ thuật số. ||| Manage screening schedules and operate Dolby Atmos surround sound & digital projectors.
+Sinh viên Điện tử, CNTT hoặc đam mê công nghệ nghe nhìn, cẩn thận và ham học hỏi. ||| Electronics/IT students or AV tech enthusiasts who are careful and eager to learn.
+Được chuyên gia kỹ thuật CGV đào tạo chuyển giao công nghệ, miễn phí xem phim không giới hạn. ||| Hands-on training from CGV tech experts and unlimited free movie screenings.
+
+Cộng Tác Viên Soạn Tài Liệu & Đề Thi Tiếng Anh Tiểu Học (VUS Cần Thơ) ||| Primary English Materials & Test Content Collaborator (VUS Can Tho)
+Biên soạn bài tập, thiết kế slide bài giảng tương tác bằng Canva / PowerPoint cho giáo viên bản ngữ. ||| Create worksheets and interactive Canva/PowerPoint teaching slides for native teachers.
+Thành thạo tin học văn phòng, có gu thẩm mỹ tốt, tiếng Anh đọc viết khá. ||| Proficient in MS Office/Canva, good design sense, and solid English reading/writing.
+Chủ động thời gian làm việc không gò bó, phù hợp làm thêm trong ký túc xá sinh viên. ||| Self-paced flexible schedule ideal for working remotely from student dorms.
+
+# --- 4. Đánh giá mẫu (CompanyReview) ---
+Quán trả lương cực kỳ đúng hạn, quản lý rất thương sinh viên ||| Always pays on time, managers genuinely care about students
+Mình làm ca tối 17:30 - 22:30 tại Bến Ninh Kiều được 6 tháng. Lương ngày 5 hàng tháng ting ting đúng ngày. Anh quản lý luôn sắp ca tránh lịch thi giữa kỳ của mình. ||| I worked the 17:30 - 22:30 evening shift at Ninh Kieu Pier for 6 months. Salary arrives right on the 5th every month, and the manager always schedules around my midterm exams.
+Môi trường pha chế chuyên nghiệp, được giảm 50% menu ||| Professional barista environment with 50% staff menu discount
+Được học công thức pha Phin Sữa Đá chuẩn chuỗi. Nước uống được giảm giá 50% cho nhân viên. Rất khuyến khích các bạn sinh viên năm 1-2 ứng tuyển thử sức. ||| Learned chain-standard Phin Sua Da recipes with 50% off drinks for staff. Highly recommended for 1st and 2nd-year students!
+
+# --- 5. Trang lỗi & Cổng Nhà Tuyển Dụng (Employer Portal) ---
+Đã Xảy Ra Lỗi ||| An Error Occurred
+Trang bạn tìm kiếm không tồn tại hoặc hệ thống đang bảo trì. ||| The page you are looking for does not exist or the system is under maintenance.
+Về Trang Chủ ||| Back to Home
+Nhà Tuyển Dụng ||| Employer
+Tuyển dụng ||| Recruitment
+Tổng quan ||| Overview
+Tổng quan tuyển dụng ||| Recruitment Overview
+Tổng quan bảng điều khiển ||| Dashboard Overview
+Quản lý tin đăng ||| Manage Job Postings
+Quản lý tin tuyển dụng ||| Manage Job Postings
+Quản Lý Tin Tuyển Dụng ||| Manage Job Postings
+Quản lý ứng viên ||| Manage Applicants
+Quản lý hồ sơ ứng viên ||| Manage Candidate Applications
+Quản Lý Hồ Sơ Ứng Viên ||| Manage Candidate Applications
+Doanh nghiệp ||| Company
+Hồ sơ công ty ||| Company Profile
+Hồ sơ doanh nghiệp ||| Company Profile
+Hồ sơ Doanh nghiệp ||| Company Profile
+Hồ Sơ Doanh Nghiệp ||| Company Profile
+Hồ sơ & Thương hiệu Doanh nghiệp ||| Company Profile & Branding
+Đánh giá & Nhận xét ||| Reviews & Ratings
+Đánh Giá & Nhận Xét ||| Reviews & Ratings
+Đánh Giá & Nhận Xét Doanh Nghiệp ||| Company Reviews & Ratings
+Tài chính & Gói dịch vụ ||| Finance & Packages
+Tài Chính & Gói Dịch Vụ ||| Finance & Service Packages
+Tài Chính & Gói Dịch Vụ Tuyển Dụng ||| Finance & Recruitment Packages
+Hệ thống Job Portal ||| Job Portal System
+Xem sàn việc làm ||| View Job Board
+Tài khoản cá nhân ||| Personal Account
+Tài Khoản Cá Nhân ||| Personal Account
+Nhà tuyển dụng Job Portal ||| Job Portal Employer
+Tạo tin tuyển dụng ||| Post a Job
+Tạo Tin Tuyển Dụng Mới ||| Create New Job Posting
+Đăng tin tuyển dụng mới ||| Post a New Job
+Đăng Tin Tuyển Dụng Mới ||| Post a New Job
+Chỉnh sửa tin tuyển dụng ||| Edit Job Posting
+Chỉnh Sửa Tin Tuyển Dụng ||| Edit Job Posting
+Cập Nhật Tin Tuyển Dụng ||| Update Job Posting
+CỔNG DOANH NGHIỆP TUYỂN DỤNG ||| EMPLOYER RECRUITMENT PORTAL
+Chào mừng bạn trở lại với hệ thống quản trị tuyển dụng Job Portal. Quản lý các vị trí việc làm, tiếp nhận hồ sơ và kết nối ứng viên sinh viên Cần Thơ hiệu quả. ||| Welcome back to the Job Portal recruitment console. Manage openings, review applications, and connect with students in Can Tho effectively.
+Đăng tin tuyển dụng ||| Post a Job
+Danh sách ứng viên ||| Applicant List
+Tổng bài đăng ||| Total Job Postings
+Đang quản lý ||| Under management
+Tin đang hoạt động ||| Active Jobs
+Hiển thị trên sàn ||| Visible on job board
+Hồ sơ ứng tuyển ||| Total Applications
+Ứng viên đã nộp ||| Candidates applied
+Hồ sơ chờ xử lý ||| Pending Applications
+Cần phản hồi sớm ||| Needs prompt review
+Thống kê ứng tuyển & Lượt xem tin ||| Applications & Job Views Analytics
+Mức độ tương tác của sinh viên Cần Thơ trên nền tảng Job Portal ||| Student engagement metrics on Job Portal Can Tho
+7 ngày qua ||| Last 7 days
+30 ngày qua ||| Last 30 days
+Hoạt động gần đây ||| Recent Activity
+Thời gian thực ||| Real-time
+Tin tuyển dụng gần đây ||| Recent Job Postings
+Các tin đăng được cập nhật mới nhất ||| Most recently updated job postings
+Xem tất cả ||| View All
+Ứng viên mới nộp ||| Recent Applicants
+Hồ sơ sinh viên ứng tuyển gần đây ||| Latest student applications
+Tất cả ||| All
+Chưa có đơn ứng tuyển mới nào. ||| No new applications yet.
+Chưa có bài đăng tuyển dụng nào! ||| No job postings yet!
+Chưa có bài đăng nào. ||| No job postings yet.
+Hãy tạo bài tuyển dụng đầu tiên để sinh viên các trường tại Cần Thơ dễ dàng tìm thấy và ứng tuyển. ||| Create your first job posting so students across Can Tho can discover and apply easily.
+Chưa có đơn ứng tuyển nào! ||| No applications yet!
+Khi sinh viên nộp hồ sơ vào các bài tuyển dụng của công ty bạn, danh sách ứng viên sẽ xuất hiện tại đây. ||| When students apply to your job postings, their applications will appear here.
+Đăng tin ngay ||| Post Job Now
+Đăng tin mới ||| New Job
+Đang hiển thị ||| Active
+Đã ẩn / Tạm dừng ||| Hidden / Paused
+Tổng lượt xem ||| Total Views
+Quản lý nhận diện thương hiệu công ty và thông tin tuyển dụng hiển thị cho sinh viên trên Job Portal ||| Manage your company brand identity and public recruitment details shown to students on Job Portal
+Chỉnh sửa hồ sơ ||| Edit Profile
+Xem trước giao diện ||| Preview Profile
+Logo & Nhận diện ||| Logo & Identity
+Kéo & thả ảnh logo vào đây ||| Drag & drop your logo here
+Chọn tệp từ thiết bị ||| Browse from device
+Đường dẫn Logo (URL) ||| Logo URL
+Thông tin chi tiết Doanh nghiệp ||| Company Details
+Tên doanh nghiệp / Cửa hàng ||| Company / Store Name
+Website doanh nghiệp ||| Company Website
+Email nhận CV & Liên hệ ||| Recruitment Contact Email
+Số điện thoại hotline ||| Hotline Phone Number
+Địa chỉ chi nhánh / Trụ sở Cần Thơ ||| Can Tho Branch / Office Address
+Giới thiệu doanh nghiệp & Môi trường làm việc ||| Company Overview & Work Culture
+Xem trước ||| Preview
+Lưu thông tin công ty ||| Save Company Profile
+Doanh nghiệp đã xác minh ||| Verified Employer
+Chưa cập nhật website ||| No website listed
+Về chúng tôi ||| About Us
+Thông tin vị trí tuyển dụng ||| Open Positions Overview
+Vị trí tuyển dụng đang được mở cho sinh viên Cần Thơ trên Job Portal ||| Active job openings available for students in Can Tho on Job Portal
+Thông tin liên hệ ||| Contact Information
+Email tuyển dụng: ||| Recruitment Email:
+Hotline / Điện thoại: ||| Hotline / Phone:
+Khu vực hoạt động: ||| Operating Area:
+Gói Dịch Vụ Đang Dùng ||| Current Plan
+Gói Cơ Bản (Standard) ||| Standard Plan
+Lượt Đăng Tin Còn Lại ||| Remaining Job Credits
+Thời Hạn Sử Dụng ||| Valid Until
+Nâng cấp gói ngay ||| Upgrade Plan Now
+Bảng Giá Các Gói Dịch Vụ Tuyển Dụng ||| Recruitment Service Packages
+Áp dụng cho doanh nghiệp tại TP. Cần Thơ ||| Applicable for employers in Can Tho City
+Gói Khởi Đầu ||| Starter Plan
+Gói Tuyển Gấp ||| Urgent Hiring Plan
+Gói Doanh Nghiệp ||| Enterprise Plan
+PHỔ BIẾN NHẤT ||| MOST POPULAR
+Đăng ký gói ||| Subscribe Plan
+Đăng ký ngay ||| Subscribe Now
+Lịch Sử Giao Dịch & Đăng Ký Gói ||| Transaction & Subscription History
+Thông Tin Chuyển Khoản Thanh Toán ||| Bank Transfer Payment Information
+Tôi đã chuyển khoản ||| I Have Transferred
+Phù hợp hộ kinh doanh & quán cà phê ||| Ideal for small businesses & coffee shops
+Tối ưu tuyển dụng sinh viên ca gấp ||| Optimized for urgent student shift hiring
+Giải pháp tuyển dụng quy mô lớn ||| Large-scale enterprise recruitment solution
+Thời hạn sử dụng: 30 ngày ||| Validity: 30 days
+Thời hạn sử dụng: 90 ngày ||| Validity: 90 days
+Hiển thị tin tuyển dụng trong 30 ngày ||| Job posting displayed for 30 days
+Hỗ trợ duyệt tin trong giờ hành chính ||| Moderation support during business hours
+Nhận hồ sơ ứng tuyển trực tuyến ||| Receive online student applications
+Ưu tiên đẩy tin lên đầu trang danh sách ||| Priority top-of-list job placement
+Huy hiệu "Tuyển Gấp" thu hút sinh viên ||| "Urgent" badge to attract student applicants
+Hỗ trợ duyệt tin siêu tốc trong 15 phút ||| Express 15-minute job approval support
+Thông báo ứng viên nộp đơn tức thì ||| Instant real-time applicant notifications
+Vị trí hiển thị ưu tiên tại trang chủ ||| Featured priority placement on homepage
+Huy hiệu doanh nghiệp uy tín xác thực ||| Verified trusted employer badge
+Chuyên viên CSKH hỗ trợ riêng 24/7 ||| Dedicated 24/7 customer support specialist
+Gói dịch vụ đăng ký: ||| Selected Package:
+Số tiền cần thanh toán: ||| Amount Due:
+Tài khoản ngân hàng tiếp nhận: ||| Receiving Bank Account:
+Ngân hàng: ||| Bank:
+Vietcombank (Chi nhánh Cần Thơ) ||| Vietcombank (Can Tho Branch)
+Số tài khoản: ||| Account Number:
+Chủ tài khoản: ||| Account Holder:
+Nội dung chuyển khoản: ||| Transfer Reference:
+Hệ thống sẽ tự động duyệt và kích hoạt quyền lợi gói trong vòng 15 phút sau khi nhận được chuyển khoản. ||| The system will verify and activate your package within 15 minutes after receiving the transfer.
+Lắng nghe phản hồi từ sinh viên Cần Thơ đã từng làm việc để nâng cao uy tín thương hiệu tuyển dụng trên Job Portal ||| Listen to feedback from Can Tho students to strengthen your employer brand on Job Portal
+96% sinh viên khuyến nghị làm việc ||| 96% of students recommend working here
+Môi trường làm việc ||| Work Environment
+Linh hoạt ca làm việc ||| Shift Flexibility
+Lương thưởng đúng hạn ||| On-Time Salary
+Sự hỗ trợ của Quản lý ||| Manager Support
+Thân thiện, trẻ trung ||| Friendly & youthful
+Tạo điều kiện lịch học ||| Flexible with class schedules
+Minh bạch theo giờ ||| Transparent hourly pay
+Hướng dẫn tận tình ||| Dedicated guidance
+Ứng viên mới nộp hồ sơ ||| New applicant submitted
+Nguyễn Hoàng Nam ứng tuyển vị trí Nhân viên pha chế ca tối. ||| Nguyen Hoang Nam applied for Evening Shift Barista.
+10 phút trước ||| 10 minutes ago
+Đã duyệt lịch phỏng vấn ||| Interview scheduled
+Lê Thị Mai được duyệt vào vòng phỏng vấn trực tiếp. ||| Le Thi Mai advanced to the in-person interview round.
+2 giờ trước ||| 2 hours ago
+Gia hạn bài đăng thành công ||| Job deadline extended
+Tin Tuyển dụng ca linh hoạt được gia hạn thêm 30 ngày. ||| Flexible shift job posting extended by 30 days.
+Hôm qua lúc 16:30 ||| Yesterday at 16:30
+Đánh giá 5 sao từ sinh viên ||| New 5-star student review
+Trần Văn An để lại nhận xét tích cực về môi trường làm việc. ||| Tran Van An left positive feedback on the work environment.
+2 ngày trước ||| 2 days ago
+Hồ sơ Doanh nghiệp đang CHỜ SUPER ADMIN PHÊ DUYỆT (PENDING) ||| Your Company Profile is PENDING SUPER ADMIN APPROVAL
+Tài khoản của bạn đã được đăng ký thành công. Ban quản trị đang kiểm duyệt giấy tờ và chi nhánh tại Cần Thơ để phòng chống tin lừa đảo/đa cấp. Sau khi được duyệt, bạn sẽ có thể đăng bài tuyển dụng công khai. ||| Your account is registered. Administrators are verifying your Can Tho branch details to keep the board safe. Once approved, your job postings will go live.
+CẢNH BÁO: Doanh nghiệp của bạn đang bị TẠM KHÓA (LOCKED) ||| WARNING: Your Company Account is SUSPENDED (LOCKED)
+Tài khoản đã bị tạm khóa bởi Super Admin do khiếu nại nợ lương hoặc vi phạm quy chế bảo vệ sinh viên Cần Thơ. Mọi bài đăng hiện đã bị ẩn khỏi sàn. ||| This account has been suspended by Super Admin due to wage or policy violations. All job postings are currently hidden.
+Chi tiết hồ sơ ứng viên ||| Applicant Profile Detail
+Chi Tiết Ứng Viên & Hồ Sơ CV ||| Applicant Details & CV
+Quay lại danh sách ||| Back to List
+Chấp nhận hồ sơ ||| Accept Application
+Đang xem xét ||| Mark as Reviewing
+Hẹn lịch phỏng vấn ||| Schedule Interview
+Từ chối hồ sơ ||| Reject Application
+Ghi chú tuyển dụng nội bộ ||| Internal Recruiter Notes
+
+# --- 6. Các từ đơn ngắn (CHỈ dịch khi khớp chính xác 100%, không nằm trong cụm từ) ---
+Sửa ||| Edit
+Ẩn ||| Hide
+Hiện ||| Show
+Tìm ||| Search
+Hủy ||| Cancel
+Đóng ||| Close
+Mã ||| ID

@@ -3,10 +3,12 @@ package com.uniwork.controller;
 import com.uniwork.entity.Employer;
 import com.uniwork.entity.JobPosting;
 import com.uniwork.entity.Role;
+import com.uniwork.entity.SystemConfig;
 import com.uniwork.entity.User;
 import com.uniwork.repository.EmployerRepository;
 import com.uniwork.repository.JobApplicationRepository;
 import com.uniwork.repository.JobPostingRepository;
+import com.uniwork.repository.SystemConfigRepository;
 import com.uniwork.repository.UserRepository;
 import com.uniwork.service.EmployerService;
 import com.uniwork.service.JobPostingService;
@@ -19,6 +21,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -39,6 +43,7 @@ public class AdminController {
     private final JobApplicationRepository jobApplicationRepository;
     private final UserService userService;
     private final UserRepository userRepository;
+    private final SystemConfigRepository systemConfigRepository;
 
     private User getAuthenticatedSuperAdmin(HttpSession session) {
         if (session == null) return null;
@@ -193,19 +198,158 @@ public class AdminController {
     }
 
     /**
-     * Kiểm duyệt & Giám sát bài đăng vi phạm
+     * Kiểm duyệt & Giám sát bài đăng tuyển dụng (dữ liệu thật từ CSDL)
      */
     @GetMapping("/jobs/moderation")
-    public String jobModeration(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+    public String jobModeration(@RequestParam(value = "status", defaultValue = "ALL") String status,
+                                HttpSession session,
+                                Model model,
+                                RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
         if (superAdmin == null) return "redirect:/login";
 
-        List<JobPosting> allJobs = jobPostingRepository.findAll();
+        List<JobPosting> allJobs = jobPostingRepository.findAllByOrderByCreatedAtDesc();
+        long activeJobsCount = jobPostingRepository.countByStatus("ACTIVE");
+        long pendingJobsCount = jobPostingRepository.countByStatus("PENDING");
+        long reportedJobsCount = jobPostingRepository.countByStatus("REPORTED");
+        long rejectedJobsCount = jobPostingRepository.countByStatus("REJECTED")
+                + jobPostingRepository.countByStatus("HIDDEN")
+                + jobPostingRepository.countByStatus("CLOSED");
+
+        String filterStatus = status != null ? status.trim().toUpperCase() : "ALL";
+        List<JobPosting> moderationJobs = allJobs.stream()
+                .filter(job -> {
+                    if ("ALL".equals(filterStatus)) {
+                        return true;
+                    }
+                    if ("NEEDS_REVIEW".equals(filterStatus)) {
+                        return "PENDING".equalsIgnoreCase(job.getStatus())
+                                || "REPORTED".equalsIgnoreCase(job.getStatus());
+                    }
+                    if ("RESTRICTED".equals(filterStatus)) {
+                        return "REJECTED".equalsIgnoreCase(job.getStatus())
+                                || "HIDDEN".equalsIgnoreCase(job.getStatus())
+                                || "CLOSED".equalsIgnoreCase(job.getStatus());
+                    }
+                    return filterStatus.equalsIgnoreCase(job.getStatus());
+                })
+                .sorted(Comparator.comparingInt(this::moderationPriority))
+                .toList();
+
         model.addAttribute("superAdmin", superAdmin);
-        model.addAttribute("jobs", allJobs);
+        model.addAttribute("jobs", moderationJobs);
         model.addAttribute("totalJobs", allJobs.size());
+        model.addAttribute("activeJobsCount", activeJobsCount);
+        model.addAttribute("moderationPendingCount", pendingJobsCount);
+        model.addAttribute("reportedJobsCount", reportedJobsCount);
+        model.addAttribute("rejectedJobsCount", rejectedJobsCount);
+        model.addAttribute("currentStatus", filterStatus);
 
         return "admin/jobs/moderation";
+    }
+
+    private int moderationPriority(JobPosting job) {
+        if (job == null || job.getStatus() == null) return 99;
+        return switch (job.getStatus().toUpperCase()) {
+            case "REPORTED" -> 0;
+            case "PENDING" -> 1;
+            case "HIDDEN" -> 2;
+            case "REJECTED" -> 3;
+            case "CLOSED" -> 4;
+            default -> 5;
+        };
+    }
+
+    /**
+     * Phê duyệt tin tuyển dụng -> ACTIVE
+     */
+    @PostMapping("/jobs/{id}/approve")
+    public String approveJob(@PathVariable("id") Long id,
+                             HttpSession session,
+                             RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            JobPosting job = jobPostingService.getJobById(id);
+            job.setStatus("ACTIVE");
+            jobPostingService.saveJob(job);
+            log.info("Super Admin '{}' đã DUYỆT tin tuyển dụng #JOB-{} ({})", superAdmin.getUsername(), id, job.getTitle());
+            redirectAttributes.addFlashAttribute("success",
+                    "Đã phê duyệt tin tuyển dụng #JOB-" + id + " ('" + job.getTitle() + "') hiển thị công khai!");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi khi duyệt tin: " + ex.getMessage());
+        }
+        return "redirect:/admin/jobs/moderation";
+    }
+
+    /**
+     * Ẩn tin tuyển dụng -> HIDDEN
+     */
+    @PostMapping("/jobs/{id}/hide")
+    public String hideJob(@PathVariable("id") Long id,
+                          HttpSession session,
+                          RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            JobPosting job = jobPostingService.getJobById(id);
+            job.setStatus("HIDDEN");
+            jobPostingService.saveJob(job);
+            log.info("Super Admin '{}' đã ẨN tin tuyển dụng #JOB-{} ({})", superAdmin.getUsername(), id, job.getTitle());
+            redirectAttributes.addFlashAttribute("warning",
+                    "Đã ẩn tin tuyển dụng #JOB-" + id + " ('" + job.getTitle() + "') khỏi sàn việc làm.");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi khi ẩn tin: " + ex.getMessage());
+        }
+        return "redirect:/admin/jobs/moderation";
+    }
+
+    /**
+     * Từ chối / Gỡ tin tuyển dụng vi phạm -> REJECTED
+     */
+    @PostMapping("/jobs/{id}/reject")
+    public String rejectJob(@PathVariable("id") Long id,
+                            HttpSession session,
+                            RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            JobPosting job = jobPostingService.getJobById(id);
+            job.setStatus("REJECTED");
+            jobPostingService.saveJob(job);
+            log.warn("Super Admin '{}' đã TỪ CHỐI tin tuyển dụng #JOB-{} ({})", superAdmin.getUsername(), id, job.getTitle());
+            redirectAttributes.addFlashAttribute("warning",
+                    "Đã từ chối / gỡ tin tuyển dụng #JOB-" + id + " ('" + job.getTitle() + "').");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi khi từ chối tin: " + ex.getMessage());
+        }
+        return "redirect:/admin/jobs/moderation";
+    }
+
+    /**
+     * Khóa vĩnh viễn tin tuyển dụng vi phạm -> CLOSED
+     */
+    @PostMapping("/jobs/{id}/lock")
+    public String lockJob(@PathVariable("id") Long id,
+                          HttpSession session,
+                          RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            JobPosting job = jobPostingService.getJobById(id);
+            job.setStatus("CLOSED");
+            jobPostingService.saveJob(job);
+            log.warn("Super Admin '{}' đã KHÓA tin tuyển dụng #JOB-{} ({})", superAdmin.getUsername(), id, job.getTitle());
+            redirectAttributes.addFlashAttribute("warning",
+                    "Đã khóa tin tuyển dụng #JOB-" + id + " ('" + job.getTitle() + "'). Tin đã ngừng hiển thị.");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("error", "Lỗi khi khóa tin: " + ex.getMessage());
+        }
+        return "redirect:/admin/jobs/moderation";
     }
 
     /**
@@ -369,15 +513,73 @@ public class AdminController {
     }
 
     /**
-     * Cấu hình hệ thống
+     * Cấu hình hệ thống (Đọc dữ liệu thật từ CSDL)
      */
     @GetMapping("/settings")
     public String settings(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
         User superAdmin = getAuthenticatedSuperAdmin(session);
         if (superAdmin == null) return "redirect:/login";
 
+        SystemConfig config = getOrCreateSystemConfig();
         model.addAttribute("superAdmin", superAdmin);
+        model.addAttribute("config", config);
         return "admin/settings";
+    }
+
+    /**
+     * Lưu cấu hình hệ thống vào CSDL (bind gọn qua @ModelAttribute SystemConfig)
+     */
+    @PostMapping("/settings")
+    public String saveSettings(@ModelAttribute SystemConfig formConfig,
+                               HttpSession session,
+                               RedirectAttributes redirectAttributes) {
+        User superAdmin = getAuthenticatedSuperAdmin(session);
+        if (superAdmin == null) return "redirect:/login";
+
+        try {
+            SystemConfig config = getOrCreateSystemConfig();
+            if (formConfig.getSiteName() != null && !formConfig.getSiteName().isBlank()) {
+                config.setSiteName(formConfig.getSiteName().trim());
+            }
+            if (formConfig.getSupportEmail() != null && !formConfig.getSupportEmail().isBlank()) {
+                config.setSupportEmail(formConfig.getSupportEmail().trim());
+            }
+            if (formConfig.getHotline() != null && !formConfig.getHotline().isBlank()) {
+                config.setHotline(formConfig.getHotline().trim());
+            }
+            if (formConfig.getOfficeAddress() != null && !formConfig.getOfficeAddress().isBlank()) {
+                config.setOfficeAddress(formConfig.getOfficeAddress().trim());
+            }
+            config.setSiteStatus("MAINTENANCE".equalsIgnoreCase(formConfig.getSiteStatus()) ? "MAINTENANCE" : "ONLINE");
+            config.setJobsPerPage(clamp(formConfig.getJobsPerPage(), 5, 50, 10));
+            config.setJobExpiryDays(clamp(formConfig.getJobExpiryDays(), 7, 90, 30));
+            config.setRequireCompanyApproval(Boolean.TRUE.equals(formConfig.getRequireCompanyApproval()));
+            config.setEnableOneClickLock(Boolean.TRUE.equals(formConfig.getEnableOneClickLock()));
+            config.setBlacklistKeywords(formConfig.getBlacklistKeywords() != null ? formConfig.getBlacklistKeywords().trim() : "");
+            config.setSessionTimeoutMinutes(clamp(formConfig.getSessionTimeoutMinutes(), 15, 240, 60));
+            config.setMinPasswordLength(clamp(formConfig.getMinPasswordLength(), 6, 16, 6));
+            config.setEnableAdminAuditLog(Boolean.TRUE.equals(formConfig.getEnableAdminAuditLog()));
+            config.setUpdatedAt(LocalDateTime.now());
+
+            systemConfigRepository.save(config);
+            log.info("Super Admin '{}' đã cập nhật cấu hình hệ thống thành công.", superAdmin.getUsername());
+            redirectAttributes.addFlashAttribute("success", "Đã lưu toàn bộ cấu hình hệ thống vào cơ sở dữ liệu thành công!");
+        } catch (Exception ex) {
+            log.error("Lỗi khi lưu cấu hình hệ thống: {}", ex.getMessage(), ex);
+            redirectAttributes.addFlashAttribute("error", "Không thể lưu cấu hình hệ thống: " + ex.getMessage());
+        }
+
+        return "redirect:/admin/settings";
+    }
+
+    private int clamp(Integer value, int min, int max, int defaultVal) {
+        int v = (value != null) ? value : defaultVal;
+        return Math.max(min, Math.min(max, v));
+    }
+
+    private SystemConfig getOrCreateSystemConfig() {
+        return systemConfigRepository.findFirstByOrderByIdAsc()
+                .orElseGet(() -> systemConfigRepository.save(SystemConfig.builder().build()));
     }
 
     /**

@@ -10,6 +10,20 @@
         <div th:replace="~{admin/common/layout :: topbar('Giám Sát & Kiểm Duyệt Tin')}"></div>
 
         <div class="employer-content">
+            <!-- Flash messages từ Backend -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                <span th:text="${success}">Thành công</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${warning}" class="alert alert-warning alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                <span th:text="${warning}">Cảnh báo</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                <span th:text="${error}">Lỗi</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
             <!-- 1. Tiêu đề và mô tả -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div>
@@ -17,7 +31,7 @@
                         Trung Tâm Giám Sát &amp; Kiểm Duyệt Tin Tuyển Dụng
                     </h3>
                     <p class="text-secondary small mb-0" style="font-size: 13.5px;">
-                        Rà soát mức lương ảo, ngăn chặn bẫy tuyển dụng đa cấp và xử lý các tin đăng bị sinh viên báo cáo trên địa bàn Cần Thơ
+                        Rà soát mức lương ảo, ngăn chặn bẫy tuyển dụng đa cấp và kiểm duyệt toàn bộ tin đăng trên địa bàn TP. Cần Thơ
                     </p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -27,51 +41,65 @@
                 </div>
             </div>
 
-            <!-- 2. Thống Kê 4 Chỉ Số Kiểm Duyệt -->
+            <!-- 2. Thống Kê 4 Chỉ Số Kiểm Duyệt (Dữ liệu thật từ CSDL) -->
             <div class="row g-3 mb-4">
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-success);">Tin Đang Hoạt Động</div>
-                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${totalJobs}">27</div>
-                        <p class="stat-kpi-desc">100% đã xác minh địa chỉ cơ sở</p>
+                        <div class="stat-kpi-value" style="color: var(--state-success);" th:text="${activeJobsCount != null ? activeJobsCount : 0}">0</div>
+                        <p class="stat-kpi-desc">Đang hiển thị công khai trên sàn</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-warning);">Tin Chờ Kiểm Duyệt</div>
-                        <div class="stat-kpi-value" style="color: var(--state-warning);">2</div>
-                        <p class="stat-kpi-desc">Cần đối chiếu mô tả ca làm việc</p>
+                        <div class="stat-kpi-value" style="color: var(--state-warning);" th:text="${moderationPendingCount != null ? moderationPendingCount : 0}">0</div>
+                        <p class="stat-kpi-desc">Cần đối chiếu mô tả &amp; ca làm việc</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
                         <div class="stat-kpi-label" style="color: var(--state-danger);">Tin Bị Báo Cáo</div>
-                        <div class="stat-kpi-value" style="color: var(--state-danger);">1</div>
+                        <div class="stat-kpi-value" style="color: var(--state-danger);" th:text="${reportedJobsCount != null ? reportedJobsCount : 0}">0</div>
                         <p class="stat-kpi-desc">Phản ánh từ sinh viên Cần Thơ</p>
                     </div>
                 </div>
 
                 <div class="col-6 col-lg-3">
                     <div class="stat-kpi-card">
-                        <div class="stat-kpi-label">Tin Đã Bị Từ Chối</div>
-                        <div class="stat-kpi-value">1</div>
-                        <p class="stat-kpi-desc">Vi phạm thu phí cọc đồng phục</p>
+                        <div class="stat-kpi-label">Tin Đã Ẩn / Từ Chối / Khóa</div>
+                        <div class="stat-kpi-value" th:text="${rejectedJobsCount != null ? rejectedJobsCount : 0}">0</div>
+                        <p class="stat-kpi-desc">Đã ngừng hiển thị trên sàn</p>
                     </div>
                 </div>
             </div>
 
-            <!-- 3. Khu vực Quản lý Tin Cần Kiểm Tra -->
+            <!-- 3. Bộ lọc trạng thái & Danh sách tin kiểm duyệt (DB thật) -->
             <div class="portal-card mb-4">
                 <div class="portal-card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
-                    <div>
-                        <h6 class="portal-card-title mb-1">Danh Sách Tin Tuyển Dụng Cần Kiểm Tra &amp; Xử Lý</h6>
-                        <span class="text-secondary" style="font-size: 12px;">Được ưu tiên xử lý trước để bảo vệ người tìm việc</span>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a th:href="@{/admin/jobs/moderation(status='ALL')}" class="admin-filter-pill text-decoration-none"
+                           th:classappend="${currentStatus == 'ALL' ? 'active' : ''}">
+                            Tất cả (<span th:text="${totalJobs != null ? totalJobs : 0}">0</span>)
+                        </a>
+                        <a th:href="@{/admin/jobs/moderation(status='NEEDS_REVIEW')}" class="admin-filter-pill text-decoration-none"
+                           th:classappend="${currentStatus == 'NEEDS_REVIEW' ? 'active' : ''}">
+                            Chờ duyệt / Báo cáo (<span th:text="${(moderationPendingCount != null ? moderationPendingCount : 0) + (reportedJobsCount != null ? reportedJobsCount : 0)}">0</span>)
+                        </a>
+                        <a th:href="@{/admin/jobs/moderation(status='ACTIVE')}" class="admin-filter-pill text-decoration-none"
+                           th:classappend="${currentStatus == 'ACTIVE' ? 'active' : ''}">
+                            Đang hiển thị (<span th:text="${activeJobsCount != null ? activeJobsCount : 0}">0</span>)
+                        </a>
+                        <a th:href="@{/admin/jobs/moderation(status='RESTRICTED')}" class="admin-filter-pill text-decoration-none"
+                           th:classappend="${currentStatus == 'RESTRICTED' ? 'active' : ''}">
+                            Đã ẩn / Khóa / Từ chối (<span th:text="${rejectedJobsCount != null ? rejectedJobsCount : 0}">0</span>)
+                        </a>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <input type="text" id="moderationSearchInput" class="form-control form-control-sm" placeholder="Tìm theo tiêu đề, doanh nghiệp..." style="width: 260px; font-size: 12.5px;">
-                        <span class="badge-status badge-warning">Cần xử lý</span>
+                        <input type="text" id="moderationSearchInput" class="form-control form-control-sm"
+                               placeholder="Tìm theo tiêu đề, doanh nghiệp..." style="width: 260px; font-size: 12.5px;">
                     </div>
                 </div>
                 <div class="portal-card-body p-0">
@@ -79,95 +107,91 @@
                         <table class="table align-middle mb-0" id="moderationTable">
                             <thead>
                                 <tr>
-                                    <th style="width: 85px;">Mã Tin</th>
+                                    <th style="width: 90px;">Mã Tin</th>
                                     <th>Tiêu Đề &amp; Doanh Nghiệp</th>
-                                    <th style="width: 140px;">Mức Lương</th>
-                                    <th>Vấn Đề Cần Kiểm Tra</th>
-                                    <th style="width: 160px;">Nguồn Cảnh Báo</th>
-                                    <th class="text-center" style="width: 130px;">Trạng Thái</th>
-                                    <th class="text-end" style="width: 190px;">Xử Lý</th>
+                                    <th style="width: 170px;">Mức Lương</th>
+                                    <th>Địa Bàn &amp; Ca Làm Việc</th>
+                                    <th class="text-center" style="width: 140px;">Trạng Thái</th>
+                                    <th class="text-end" style="width: 260px;">Thao Tác Kiểm Duyệt</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="moderation-item-row">
-                                    <td><span class="text-secondary fw-semibold">#JOB-28</span></td>
-                                    <td>
-                                        <div class="fw-bold text-dark job-title-text">Tuyển CTV Nhập Liệu Online Tại Nhà (Lương 15 Triệu)</div>
-                                        <div class="text-secondary small job-company-text">SkyInvest Toàn Cầu</div>
-                                    </td>
-                                    <td>
-                                        <span class="badge-status badge-danger">15.000.000đ/tháng</span>
-                                    </td>
-                                    <td>
-                                        <div class="text-danger small fw-semibold">Mức lương bất thường so với công việc sinh viên</div>
-                                        <div class="text-muted" style="font-size: 11px;">Yêu cầu chuyển khoản đặt cọc hồ sơ 200.000đ</div>
-                                    </td>
-                                    <td>
-                                        <span class="badge-status badge-neutral">Sinh viên báo cáo (2 lượt)</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="badge-status badge-locked">Bị báo cáo</span>
-                                    </td>
-                                    <td class="text-end text-nowrap">
-                                        <div class="d-inline-flex gap-1.5">
-                                            <button type="button" class="btn-act btn-act-lock" onclick="handleRemoveJob(this, '#JOB-28');">Gỡ tin</button>
-                                            <button type="button" class="btn-act btn-act-reset" onclick="handleWarnJob('#JOB-28', 'SkyInvest Toàn Cầu');">Cảnh cáo</button>
-                                        </div>
+                                <tr th:if="${jobs == null or #lists.isEmpty(jobs)}">
+                                    <td colspan="6" class="text-center py-5 text-secondary small">
+                                        Hiện không có tin tuyển dụng nào trong nhóm trạng thái này.
                                     </td>
                                 </tr>
-                                <tr class="moderation-item-row">
-                                    <td><span class="text-secondary fw-semibold">#JOB-29</span></td>
+                                <tr th:each="job : ${jobs}" class="moderation-item-row">
                                     <td>
-                                        <div class="fw-bold text-dark job-title-text">Nhân Viên Tư Vấn Khóa Học Khởi Nghiệp Sinh Viên</div>
-                                        <div class="text-secondary small job-company-text">Tập Đoàn Đầu Tư Cần Thơ</div>
+                                        <span class="text-secondary fw-semibold" style="font-size: 12px;" th:text="'#JOB-' + ${job.id}">#JOB-1</span>
                                     </td>
                                     <td>
-                                        <span class="badge-status badge-warning">20.000.000đ/tháng</span>
-                                    </td>
-                                    <td>
-                                        <div class="text-warning small fw-semibold">Nghi vấn tuyển dụng đa cấp trá hình</div>
-                                        <div class="text-muted" style="font-size: 11px;">Không có địa chỉ làm việc cụ thể tại Cần Thơ</div>
-                                    </td>
-                                    <td>
-                                        <span class="badge-status badge-neutral">Bộ lọc tự động phát hiện</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="badge-status badge-pending">Chờ kiểm duyệt</span>
-                                    </td>
-                                    <td class="text-end text-nowrap">
-                                        <div class="d-inline-flex gap-1.5">
-                                            <button type="button" class="btn-act btn-act-approve" onclick="handleApproveJob(this, '#JOB-29');">Duyệt</button>
-                                            <button type="button" class="btn-act btn-act-lock" onclick="handleRejectJob(this, '#JOB-29');">Từ chối</button>
+                                        <div class="fw-bold text-dark job-title-text" th:text="${job.title}">Tiêu đề việc làm</div>
+                                        <div class="text-secondary small job-company-text">
+                                            <span th:text="${job.employer != null ? job.employer.companyName : 'Không rõ doanh nghiệp'}">Doanh nghiệp</span>
+                                            <span th:if="${job.employer != null and job.employer.status == 'PENDING'}"
+                                                  class="badge-status badge-pending ms-1" style="font-size: 10px; padding: 1px 6px;">CTY Chờ duyệt</span>
+                                            <span th:if="${job.employer != null and job.employer.status == 'LOCKED'}"
+                                                  class="badge-status badge-locked ms-1" style="font-size: 10px; padding: 1px 6px;">CTY Bị khóa</span>
                                         </div>
                                     </td>
-                                </tr>
-                                <tr class="moderation-item-row">
-                                    <td><span class="text-secondary fw-semibold">#JOB-30</span></td>
                                     <td>
-                                        <div class="fw-bold text-dark job-title-text">Nhân Viên Phục Vụ Ca Tối &amp; Cuối Tuần</div>
-                                        <div class="text-secondary small job-company-text">Quán Cà Phê Mới Bến Ninh Kiều</div>
+                                        <span class="badge-status" style="background: #F1F5F9; color: #1E293B;"
+                                              th:text="${job.salaryRange != null ? job.salaryRange : 'Thỏa thuận'}">Thỏa thuận</span>
                                     </td>
                                     <td>
-                                        <span class="badge-status" style="background: #F1F5F9; color: #1E293B;">24.000đ/giờ</span>
+                                        <div class="text-dark small fw-medium" th:text="${job.location}">Quận Ninh Kiều, TP. Cần Thơ</div>
+                                        <div class="text-secondary" style="font-size: 11.5px;"
+                                             th:text="${job.shiftSchedule != null ? job.shiftSchedule : job.jobType}">Ca linh hoạt</div>
                                     </td>
-                                    <td>
-                                        <div class="text-secondary small">Doanh nghiệp mới tạo tài khoản, chờ đối chiếu địa chỉ</div>
-                                    </td>
-                                    <td>
-                                        <span class="badge-status badge-neutral">Đối tác mới đăng ký</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="badge-status badge-pending">Chờ kiểm duyệt</span>
+                                    <td class="text-center text-nowrap">
+                                        <span th:if="${job.status == 'ACTIVE'}" class="badge-status badge-approved">Đang hiển thị</span>
+                                        <span th:if="${job.status == 'PENDING'}" class="badge-status badge-pending">Chờ kiểm duyệt</span>
+                                        <span th:if="${job.status == 'REPORTED'}" class="badge-status badge-locked">Bị báo cáo</span>
+                                        <span th:if="${job.status == 'HIDDEN'}" class="badge-status badge-neutral">Đã ẩn</span>
+                                        <span th:if="${job.status == 'REJECTED'}" class="badge-status badge-danger">Đã từ chối</span>
+                                        <span th:if="${job.status == 'CLOSED' or job.status == 'EXPIRED'}" class="badge-status badge-locked" th:text="${job.status == 'CLOSED' ? 'Đã khóa' : 'Hết hạn'}">Đã khóa</span>
                                     </td>
                                     <td class="text-end text-nowrap">
-                                        <div class="d-inline-flex gap-1.5">
-                                            <button type="button" class="btn-act btn-act-approve" onclick="handleApproveJob(this, '#JOB-30');">Duyệt</button>
-                                            <button type="button" class="btn-act btn-act-view" onclick="showAdminToast('Đang mở chi tiết hồ sơ đối chiếu cơ sở quán...', 'info');">Chi tiết</button>
+                                        <div class="d-inline-flex gap-1.5 align-items-center">
+                                            <!-- Nút Duyệt (hiển thị khi tin chưa ACTIVE) -->
+                                            <form th:if="${job.status != 'ACTIVE'}"
+                                                  th:action="@{/admin/jobs/{id}/approve(id=${job.id})}"
+                                                  method="post" class="d-inline m-0">
+                                                <button type="submit" class="btn-act btn-act-approve">Duyệt</button>
+                                            </form>
+
+                                            <!-- Nút Ẩn (hiển thị khi tin đang ACTIVE hoặc PENDING) -->
+                                            <form th:if="${job.status == 'ACTIVE' or job.status == 'PENDING'}"
+                                                  th:action="@{/admin/jobs/{id}/hide(id=${job.id})}"
+                                                  method="post" class="d-inline m-0">
+                                                <button type="submit" class="btn-act btn-act-reset">Ẩn tin</button>
+                                            </form>
+
+                                            <!-- Nút Từ chối (hiển thị khi tin PENDING hoặc REPORTED) -->
+                                            <form th:if="${job.status == 'PENDING' or job.status == 'REPORTED'}"
+                                                  th:action="@{/admin/jobs/{id}/reject(id=${job.id})}"
+                                                  method="post" class="d-inline m-0"
+                                                  onsubmit="return confirm('Xác nhận từ chối / gỡ tin tuyển dụng này?');">
+                                                <button type="submit" class="btn-act btn-act-lock">Từ chối</button>
+                                            </form>
+
+                                            <!-- Nút Khóa tin (hiển thị khi tin chưa CLOSED) -->
+                                            <form th:if="${job.status != 'CLOSED'}"
+                                                  th:action="@{/admin/jobs/{id}/lock(id=${job.id})}"
+                                                  method="post" class="d-inline m-0"
+                                                  onsubmit="return confirm('Xác nhận khóa tin tuyển dụng này? Tin sẽ ngừng hiển thị ngay lập tức.');">
+                                                <button type="submit" class="btn-act btn-act-lock">Khóa tin</button>
+                                            </form>
+
+                                            <!-- Xem chi tiết tin -->
+                                            <a th:href="@{/jobs/{id}(id=${job.id})}" target="_blank" rel="noopener noreferrer"
+                                               class="btn-act btn-act-view text-decoration-none">Xem</a>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr id="noModerationRow" style="display: none;">
-                                    <td colspan="7" class="text-center py-4 text-secondary small">
+                                    <td colspan="6" class="text-center py-4 text-secondary small">
                                         Không tìm thấy tin tuyển dụng nào phù hợp với từ khóa tìm kiếm.
                                     </td>
                                 </tr>
@@ -175,15 +199,9 @@
                         </table>
                     </div>
 
-                    <!-- Phân Trang Chuẩn Enterprise -->
                     <div class="admin-pagination-box">
                         <div class="admin-pagination-info">
-                            Hiển thị 1 - 3 của 3 tin tuyển dụng cần kiểm duyệt
-                        </div>
-                        <div class="admin-pagination-pages">
-                            <button type="button" class="admin-page-btn disabled">Trước</button>
-                            <button type="button" class="admin-page-btn active">1</button>
-                            <button type="button" class="admin-page-btn disabled">Tiếp</button>
+                            Đang hiển thị <strong th:text="${jobs != null ? #lists.size(jobs) : 0}">0</strong> / <strong th:text="${totalJobs != null ? totalJobs : 0}">0</strong> tin tuyển dụng trong hệ thống
                         </div>
                     </div>
                 </div>
@@ -231,7 +249,6 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Tìm kiếm tức thì trong bảng kiểm duyệt
     var searchInput = document.getElementById('moderationSearchInput');
     if (searchInput) {
         searchInput.addEventListener('input', function() {
@@ -251,40 +268,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             var noRow = document.getElementById('noModerationRow');
-            if (noRow) {
+            if (noRow && rows.length > 0) {
                 noRow.style.display = matched === 0 ? '' : 'none';
             }
         });
     }
 });
-
-function handleRemoveJob(btn, code) {
-    showAdminConfirm('Gỡ Bài Đăng Vi Phạm', 'Bạn có chắc chắn muốn gỡ bài đăng ' + code + ' và ẩn khỏi sàn tuyển dụng không?', function() {
-        var tr = btn.closest('tr');
-        if (tr) tr.remove();
-        showAdminToast('Đã gỡ bỏ bài đăng ' + code + ' vi phạm chính sách thành công!', 'success');
-    });
-}
-
-function handleWarnJob(code, company) {
-    showAdminConfirm('Gửi Cảnh Cáo Doanh Nghiệp', 'Gửi văn bản cảnh cáo tới ' + company + ' về việc đăng thông tin chưa chính xác?', function() {
-        showAdminToast('Đã gửi thông báo cảnh cáo chính thức tới ' + company + '!', 'warning');
-    });
-}
-
-function handleApproveJob(btn, code) {
-    var tr = btn.closest('tr');
-    if (tr) tr.remove();
-    showAdminToast('Đã phê duyệt tin đăng ' + code + ' lên sàn tuyển dụng sinh viên!', 'success');
-}
-
-function handleRejectJob(btn, code) {
-    showAdminConfirm('Từ Chối Tin Đăng', 'Bạn có chắc muốn từ chối phê duyệt tin đăng ' + code + ' không?', function() {
-        var tr = btn.closest('tr');
-        if (tr) tr.remove();
-        showAdminToast('Đã từ chối tin đăng ' + code + ' thành công!', 'info');
-    });
-}
 </script>
 </body>
 </html>

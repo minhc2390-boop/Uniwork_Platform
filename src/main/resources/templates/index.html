@@ -9,7 +9,7 @@
   <meta property="og:description" content="Khám phá hàng ngàn công việc chất lượng cao từ các doanh nghiệp uy tín hàng đầu Việt Nam.">
   <meta property="og:image" content="images/hero-vietnam-work.jpg">
   <meta property="og:type" content="website">
-  <title>Job Portal - Nền Tảng Tuyển Dụng & Cơ Hội Nghề Nghiệp Cao Cấp</title>
+  <title th:text="#{home.pageTitle}">Job Portal - Nền Tảng Tuyển Dụng &amp; Cơ Hội Nghề Nghiệp Cao Cấp</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23142B4A'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='white'>JP</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,18 +38,18 @@
       <div class="container hero-fullwidth-content">
         <div class="row align-items-center">
           <div class="col-12 col-lg-7">
-            <span class="hero-badge"><i data-lucide="zap" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"></i> NỀN TẢNG TUYỂN DỤNG CAO CẤP</span>
-            <h1 class="hero-title">Tìm Kiếm Cơ Hội. Kiến Tạo Tương Lai.</h1>
-            <p class="hero-desc">
+            <span class="hero-badge"><i data-lucide="zap" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"></i> <span th:text="#{home.hero.badge}">NỀN TẢNG TUYỂN DỤNG CAO CẤP</span></span>
+            <h1 class="hero-title" th:text="#{home.hero.title}">Tìm Kiếm Cơ Hội. Kiến Tạo Tương Lai.</h1>
+            <p class="hero-desc" th:text="#{home.hero.desc}">
               Khám phá hàng ngàn công việc chất lượng cao từ các doanh nghiệp uy tín hàng đầu. Kết nối trực tiếp, tối ưu hồ sơ và phát triển sự nghiệp vững chắc.
             </p>
             <div class="hero-actions">
-              <a th:href="@{/jobs}" href="jobs.html" class="btn btn-white"><i data-lucide="search" style="width:16px;height:16px;margin-right:6px;"></i> Khám phá việc làm</a>
-              <a th:href="@{/employer/jobs}" class="btn btn-outline-white">Dành cho nhà tuyển dụng <i data-lucide="arrow-right" style="width:16px;height:16px;margin-left:6px;"></i></a>
+              <a th:href="@{/jobs}" href="jobs.html" class="btn btn-white"><i data-lucide="search" style="width:16px;height:16px;margin-right:6px;"></i> <span th:text="#{home.hero.exploreJobs}">Khám phá việc làm</span></a>
+              <a th:href="${session.currentUser != null and session.currentUser.role.name() == 'COMPANY_ADMIN'} ? @{/employer/jobs} : @{/employer/register}" class="btn btn-outline-white"><span th:text="#{home.hero.forEmployers}">Dành cho nhà tuyển dụng</span> <i data-lucide="arrow-right" style="width:16px;height:16px;margin-left:6px;"></i></a>
             </div>
             <!-- Trusted Logos -->
             <div class="hero-trusted">
-              <span class="hero-trusted-label">Tin tưởng bởi:</span>
+              <span class="hero-trusted-label" th:text="#{home.hero.trustedBy}">Tin tưởng bởi:</span>
               <div class="hero-trusted-logos">
                 <span class="trusted-logo-item">FPT</span>
                 <span class="trusted-logo-item">VNG</span>
@@ -70,28 +70,28 @@
           <div class="search-fields-grid">
             <div class="search-input-wrap">
               <i data-lucide="search" class="search-input-icon"></i>
-              <input type="text" name="keyword" class="search-input has-icon" placeholder="Từ khóa, chức danh hoặc kỹ năng tại Cần Thơ..." aria-label="Tìm kiếm theo từ khóa">
+              <input type="text" name="keyword" class="search-input has-icon" th:placeholder="#{home.search.keywordPlaceholder}" placeholder="Từ khóa, chức danh hoặc kỹ năng tại Cần Thơ..." aria-label="Tìm kiếm theo từ khóa">
             </div>
             <div class="search-input-wrap">
               <i data-lucide="map-pin" class="search-input-icon"></i>
-              <input type="text" class="search-input has-icon" placeholder="TP. Cần Thơ (Ninh Kiều, Cái Răng...)" aria-label="Tìm kiếm theo địa điểm">
+              <input type="text" class="search-input has-icon" th:placeholder="#{home.search.locationPlaceholder}" placeholder="TP. Cần Thơ (Ninh Kiều, Cái Răng...)" aria-label="Tìm kiếm theo địa điểm">
             </div>
             <select class="search-select" name="jobType" aria-label="Chọn hình thức làm việc">
-              <option value="">Tất cả hình thức</option>
-              <option value="Part-time">Part-time (Bán thời gian)</option>
-              <option value="Internship">Thực tập sinh (Internship)</option>
-              <option value="Ca xoay">Ca xoay linh hoạt</option>
-              <option value="Full-time">Toàn thời gian</option>
+              <option value="" th:text="#{home.search.allTypes}">Tất cả hình thức</option>
+              <option value="Part-time" th:text="#{home.search.parttime}">Part-time (Bán thời gian)</option>
+              <option value="Internship" th:text="#{home.search.internship}">Thực tập sinh (Internship)</option>
+              <option value="Ca xoay" th:text="#{home.search.flexible}">Ca xoay linh hoạt</option>
+              <option value="Full-time" th:text="#{home.search.fulltime}">Toàn thời gian</option>
             </select>
-            <button type="submit" class="btn btn-primary btn-search"><i data-lucide="search" style="width:16px;height:16px;margin-right:6px;"></i> Tìm kiếm</button>
+            <button type="submit" class="btn btn-primary btn-search"><i data-lucide="search" style="width:16px;height:16px;margin-right:6px;"></i> <span th:text="#{home.search.submit}">Tìm kiếm</span></button>
           </div>
           <!-- Popular Tags -->
           <div class="search-popular">
-            <span class="search-popular-label">Phổ biến:</span>
-            <a th:href="@{/jobs(keyword='Pha chế')}" class="search-tag">Pha chế</a>
+            <span class="search-popular-label" th:text="#{home.search.popular}">Phổ biến:</span>
+            <a th:href="@{/jobs(keyword='Pha chế')}" class="search-tag" th:text="#{home.search.tagBarista}">Pha chế</a>
             <a th:href="@{/jobs(jobType='Part-time')}" class="search-tag">Part-time</a>
-            <a th:href="@{/jobs(jobType='Internship')}" class="search-tag">Thực tập sinh</a>
-            <a th:href="@{/jobs(keyword='Thu ngân')}" class="search-tag">Thu ngân</a>
+            <a th:href="@{/jobs(jobType='Internship')}" class="search-tag" th:text="#{home.search.tagIntern}">Thực tập sinh</a>
+            <a th:href="@{/jobs(keyword='Thu ngân')}" class="search-tag" th:text="#{home.search.tagCashier}">Thu ngân</a>
             <a th:href="@{/jobs(keyword='Cần Thơ')}" class="search-tag">Cần Thơ</a>
           </div>
         </form>
@@ -105,26 +105,26 @@
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="file-text"></i></div>
             <div class="stat-number" data-count="10000">0</div>
-            <div class="stat-title">Việc làm chất lượng</div>
-            <div class="stat-desc">Tuyển dụng liên tục từ các doanh nghiệp</div>
+            <div class="stat-title" th:text="#{home.stats.jobsTitle}">Việc làm chất lượng</div>
+            <div class="stat-desc" th:text="#{home.stats.jobsDesc}">Tuyển dụng liên tục từ các doanh nghiệp</div>
           </div>
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="building-2"></i></div>
             <div class="stat-number" data-count="3500">0</div>
-            <div class="stat-title">Doanh nghiệp đối tác</div>
-            <div class="stat-desc">Các tập đoàn và thương hiệu hàng đầu</div>
+            <div class="stat-title" th:text="#{home.stats.companiesTitle}">Doanh nghiệp đối tác</div>
+            <div class="stat-desc" th:text="#{home.stats.companiesDesc}">Các tập đoàn và thương hiệu hàng đầu</div>
           </div>
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="users"></i></div>
             <div class="stat-number" data-count="120000">0</div>
-            <div class="stat-title">Ứng viên tiềm năng</div>
-            <div class="stat-desc">Đã tham gia kết nối cơ hội nghề nghiệp</div>
+            <div class="stat-title" th:text="#{home.stats.candidatesTitle}">Ứng viên tiềm năng</div>
+            <div class="stat-desc" th:text="#{home.stats.candidatesDesc}">Đã tham gia kết nối cơ hội nghề nghiệp</div>
           </div>
           <div class="stat-item">
             <div class="stat-icon"><i data-lucide="layers"></i></div>
             <div class="stat-number" data-count="50">0</div>
-            <div class="stat-title">Ngành nghề đa dạng</div>
-            <div class="stat-desc">Bao phủ đầy đủ các lĩnh vực then chốt</div>
+            <div class="stat-title" th:text="#{home.stats.categoriesTitle}">Ngành nghề đa dạng</div>
+            <div class="stat-desc" th:text="#{home.stats.categoriesDesc}">Bao phủ đầy đủ các lĩnh vực then chốt</div>
           </div>
         </div>
       </div>
@@ -134,16 +134,16 @@
     <section id="jobs" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-badge">CƠ HỘI NGHỀ NGHIỆP</span>
-          <h2 class="section-title">Việc Làm Tuyển Gấp</h2>
-          <p class="section-subtitle">Tuyển tập những vị trí việc làm mới nhất với chế độ đãi ngộ hấp dẫn từ các nhà tuyển dụng hàng đầu.</p>
+          <span class="section-badge" th:text="#{home.jobs.badge}">CƠ HỘI NGHỀ NGHIỆP</span>
+          <h2 class="section-title" th:text="#{home.jobs.title}">Việc Làm Tuyển Gấp</h2>
+          <p class="section-subtitle" th:text="#{home.jobs.subtitle}">Tuyển tập những vị trí việc làm mới nhất với chế độ đãi ngộ hấp dẫn từ các nhà tuyển dụng hàng đầu.</p>
         </div>
 
         <div class="job-filter-tabs" role="tablist" aria-label="Lọc việc làm theo ngành">
-          <button type="button" class="job-tab-btn active" data-filter="all" role="tab" aria-selected="true">Tất cả việc làm</button>
-          <button type="button" class="job-tab-btn" data-filter="it" role="tab" aria-selected="false">IT - Phần mềm</button>
-          <button type="button" class="job-tab-btn" data-filter="marketing" role="tab" aria-selected="false">Marketing</button>
-          <button type="button" class="job-tab-btn" data-filter="business" role="tab" aria-selected="false">Kinh doanh</button>
+          <button type="button" class="job-tab-btn active" data-filter="all" role="tab" aria-selected="true" th:text="#{home.jobs.tabAll}">Tất cả việc làm</button>
+          <button type="button" class="job-tab-btn" data-filter="it" role="tab" aria-selected="false" th:text="#{home.jobs.tabIt}">IT - Phần mềm</button>
+          <button type="button" class="job-tab-btn" data-filter="marketing" role="tab" aria-selected="false" th:text="#{home.jobs.tabMarketing}">Marketing</button>
+          <button type="button" class="job-tab-btn" data-filter="business" role="tab" aria-selected="false" th:text="#{home.jobs.tabBusiness}">Kinh doanh</button>
         </div>
 
         <div class="jobs-grid">
@@ -160,7 +160,7 @@
                 <span class="job-badge job-badge-hot"><i data-lucide="flame" style="width:12px;height:12px;margin-right:3px;"></i> HOT</span>
               </div>
               <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 25 - 45 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Hà Nội &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 3+ năm &bull; Toàn thời gian</div>
+              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Hà Nội &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 3+ năm &bull; <span th:text="#{home.jobs.fulltime}">Toàn thời gian</span></div>
               <div class="job-tags">
                 <span class="job-skill-tag">Java</span>
                 <span class="job-skill-tag">Spring Boot</span>
@@ -168,10 +168,10 @@
               </div>
             </div>
             <div class="job-card-bottom">
-              <span class="job-post-time">Đăng hôm nay</span>
+              <span class="job-post-time" th:text="#{home.jobs.postedToday}">Đăng hôm nay</span>
               <div class="job-card-actions">
                 <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
+                <a th:href="@{/jobs}" class="btn btn-primary btn-sm" th:text="#{home.jobs.apply}">Ứng tuyển</a>
               </div>
             </div>
           </article>
@@ -186,10 +186,10 @@
                 </div>
               </div>
               <div class="job-badge-row">
-                <span class="job-badge job-badge-new"><i data-lucide="sparkles" style="width:12px;height:12px;margin-right:3px;"></i> MỚI</span>
+                <span class="job-badge job-badge-new"><i data-lucide="sparkles" style="width:12px;height:12px;margin-right:3px;"></i> <span th:text="#{home.jobs.badgeNew}">MỚI</span></span>
               </div>
               <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 18 - 32 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 1-2 năm &bull; Toàn thời gian</div>
+              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 1-2 năm &bull; <span th:text="#{home.jobs.fulltime}">Toàn thời gian</span></div>
               <div class="job-tags">
                 <span class="job-skill-tag">React</span>
                 <span class="job-skill-tag">TypeScript</span>
@@ -197,10 +197,10 @@
               </div>
             </div>
             <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 1 ngày trước</span>
+              <span class="job-post-time" th:text="#{home.jobs.posted1d}">Đăng 1 ngày trước</span>
               <div class="job-card-actions">
                 <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
+                <a th:href="@{/jobs}" class="btn btn-primary btn-sm" th:text="#{home.jobs.apply}">Ứng tuyển</a>
               </div>
             </div>
           </article>
@@ -218,7 +218,7 @@
                 <span class="job-badge job-badge-hot"><i data-lucide="flame" style="width:12px;height:12px;margin-right:3px;"></i> HOT</span>
               </div>
               <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 20 - 35 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; Toàn thời gian</div>
+              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; <span th:text="#{home.jobs.fulltime}">Toàn thời gian</span></div>
               <div class="job-tags">
                 <span class="job-skill-tag">Google Ads</span>
                 <span class="job-skill-tag">SEO</span>
@@ -226,10 +226,10 @@
               </div>
             </div>
             <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 2 ngày trước</span>
+              <span class="job-post-time" th:text="#{home.jobs.posted2d}">Đăng 2 ngày trước</span>
               <div class="job-card-actions">
                 <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
+                <a th:href="@{/jobs}" class="btn btn-primary btn-sm" th:text="#{home.jobs.apply}">Ứng tuyển</a>
               </div>
             </div>
           </article>
@@ -244,10 +244,10 @@
                 </div>
               </div>
               <div class="job-badge-row">
-                <span class="job-badge job-badge-new"><i data-lucide="sparkles" style="width:12px;height:12px;margin-right:3px;"></i> MỚI</span>
+                <span class="job-badge job-badge-new"><i data-lucide="sparkles" style="width:12px;height:12px;margin-right:3px;"></i> <span th:text="#{home.jobs.badgeNew}">MỚI</span></span>
               </div>
               <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 22 - 38 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Hà Nội &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; Toàn thời gian</div>
+              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Hà Nội &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; <span th:text="#{home.jobs.fulltime}">Toàn thời gian</span></div>
               <div class="job-tags">
                 <span class="job-skill-tag">AWS</span>
                 <span class="job-skill-tag">Docker</span>
@@ -255,10 +255,10 @@
               </div>
             </div>
             <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 3 ngày trước</span>
+              <span class="job-post-time" th:text="#{home.jobs.posted3d}">Đăng 3 ngày trước</span>
               <div class="job-card-actions">
                 <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
+                <a th:href="@{/jobs}" class="btn btn-primary btn-sm" th:text="#{home.jobs.apply}">Ứng tuyển</a>
               </div>
             </div>
           </article>
@@ -273,7 +273,7 @@
                 </div>
               </div>
               <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 20 - 30 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Đà Nẵng &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; Toàn thời gian</div>
+              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> Đà Nẵng &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 2+ năm &bull; <span th:text="#{home.jobs.fulltime}">Toàn thời gian</span></div>
               <div class="job-tags">
                 <span class="job-skill-tag">B2B Sales</span>
                 <span class="job-skill-tag">CRM</span>
@@ -281,10 +281,10 @@
               </div>
             </div>
             <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 3 ngày trước</span>
+              <span class="job-post-time" th:text="#{home.jobs.posted3d}">Đăng 3 ngày trước</span>
               <div class="job-card-actions">
                 <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
+                <a th:href="@{/jobs}" class="btn btn-primary btn-sm" th:text="#{home.jobs.apply}">Ứng tuyển</a>
               </div>
             </div>
           </article>
@@ -299,7 +299,7 @@
                 </div>
               </div>
               <div class="job-salary"><i data-lucide="banknote" style="width:15px;height:15px;margin-right:5px;vertical-align:-2px;"></i> 12 - 18 triệu/tháng</div>
-              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 1+ năm &bull; Toàn thời gian</div>
+              <div class="job-meta-line"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px;"></i> TP. Hồ Chí Minh &bull; <i data-lucide="clock" style="width:13px;height:13px;margin:0 4px;vertical-align:-2px;"></i> 1+ năm &bull; <span th:text="#{home.jobs.fulltime}">Toàn thời gian</span></div>
               <div class="job-tags">
                 <span class="job-skill-tag">Content</span>
                 <span class="job-skill-tag">Social Media</span>
@@ -307,10 +307,10 @@
               </div>
             </div>
             <div class="job-card-bottom">
-              <span class="job-post-time">Đăng 4 ngày trước</span>
+              <span class="job-post-time" th:text="#{home.jobs.posted4d}">Đăng 4 ngày trước</span>
               <div class="job-card-actions">
                 <button type="button" class="job-save-btn" aria-label="Lưu việc làm"><i data-lucide="heart"></i></button>
-                <a th:href="@{/login}" href="login.html" class="btn btn-primary btn-sm">Ứng tuyển</a>
+                <a th:href="@{/jobs}" class="btn btn-primary btn-sm" th:text="#{home.jobs.apply}">Ứng tuyển</a>
               </div>
             </div>
           </article>
@@ -322,82 +322,82 @@
     <section id="categories" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-badge">LĨNH VỰC TUYỂN DỤNG</span>
-          <h2 class="section-title">Khám Phá Các Ngành Nghề Nổi Bật</h2>
-          <p class="section-subtitle">Đa dạng lĩnh vực nghề nghiệp phù hợp với chuyên môn và định hướng phát triển của bạn.</p>
+          <span class="section-badge" th:text="#{home.cat.badge}">LĨNH VỰC TUYỂN DỤNG</span>
+          <h2 class="section-title" th:text="#{home.cat.title}">Khám Phá Các Ngành Nghề Nổi Bật</h2>
+          <p class="section-subtitle" th:text="#{home.cat.subtitle}">Đa dạng lĩnh vực nghề nghiệp phù hợp với chuyên môn và định hướng phát triển của bạn.</p>
         </div>
 
         <div class="categories-grid">
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="monitor"></i></div>
-              <h3 class="category-name">Công Nghệ Thông Tin</h3>
-              <p class="category-desc">Phát triển phần mềm, an toàn thông tin, dữ liệu lớn và trí tuệ nhân tạo.</p>
+              <h3 class="category-name" th:text="#{home.cat.it.name}">Công Nghệ Thông Tin</h3>
+              <p class="category-desc" th:text="#{home.cat.it.desc}">Phát triển phần mềm, an toàn thông tin, dữ liệu lớn và trí tuệ nhân tạo.</p>
             </div>
-            <div class="category-count">1.420 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.it.count}">1.420 việc làm đang tuyển</div>
           </div>
 
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="megaphone"></i></div>
-              <h3 class="category-name">Marketing & Truyền Thông</h3>
-              <p class="category-desc">Tiếp thị kỹ thuật số, quản trị thương hiệu, quảng cáo và phát triển nội dung.</p>
+              <h3 class="category-name" th:text="#{home.cat.mkt.name}">Marketing &amp; Truyền Thông</h3>
+              <p class="category-desc" th:text="#{home.cat.mkt.desc}">Tiếp thị kỹ thuật số, quản trị thương hiệu, quảng cáo và phát triển nội dung.</p>
             </div>
-            <div class="category-count">860 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.mkt.count}">860 việc làm đang tuyển</div>
           </div>
 
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="briefcase"></i></div>
-              <h3 class="category-name">Kinh Doanh & Bán Hàng</h3>
-              <p class="category-desc">Phát triển thị trường, kinh doanh B2B/B2C, đàm phán hợp đồng và đối tác chiến lược.</p>
+              <h3 class="category-name" th:text="#{home.cat.sales.name}">Kinh Doanh &amp; Bán Hàng</h3>
+              <p class="category-desc" th:text="#{home.cat.sales.desc}">Phát triển thị trường, kinh doanh B2B/B2C, đàm phán hợp đồng và đối tác chiến lược.</p>
             </div>
-            <div class="category-count">980 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.sales.count}">980 việc làm đang tuyển</div>
           </div>
 
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="calculator"></i></div>
-              <h3 class="category-name">Tài Chính - Kế Toán</h3>
-              <p class="category-desc">Kiểm toán tài chính, kế toán tổng hợp, phân tích đầu tư và quản trị rủi ro.</p>
+              <h3 class="category-name" th:text="#{home.cat.fin.name}">Tài Chính - Kế Toán</h3>
+              <p class="category-desc" th:text="#{home.cat.fin.desc}">Kiểm toán tài chính, kế toán tổng hợp, phân tích đầu tư và quản trị rủi ro.</p>
             </div>
-            <div class="category-count">650 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.fin.count}">650 việc làm đang tuyển</div>
           </div>
 
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="palette"></i></div>
-              <h3 class="category-name">Thiết Kế & Sáng Tạo</h3>
-              <p class="category-desc">Thiết kế UI/UX, đồ họa thương hiệu, biên tập video và mỹ thuật đa phương tiện.</p>
+              <h3 class="category-name" th:text="#{home.cat.design.name}">Thiết Kế &amp; Sáng Tạo</h3>
+              <p class="category-desc" th:text="#{home.cat.design.desc}">Thiết kế UI/UX, đồ họa thương hiệu, biên tập video và mỹ thuật đa phương tiện.</p>
             </div>
-            <div class="category-count">430 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.design.count}">430 việc làm đang tuyển</div>
           </div>
 
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="user-check"></i></div>
-              <h3 class="category-name">Nhân Sự & Đào Tạo</h3>
-              <p class="category-desc">Tuyển dụng tài năng, quản trị nhân sự, đào tạo nội bộ và phát triển văn hóa công ty.</p>
+              <h3 class="category-name" th:text="#{home.cat.hr.name}">Nhân Sự &amp; Đào Tạo</h3>
+              <p class="category-desc" th:text="#{home.cat.hr.desc}">Tuyển dụng tài năng, quản trị nhân sự, đào tạo nội bộ và phát triển văn hóa công ty.</p>
             </div>
-            <div class="category-count">390 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.hr.count}">390 việc làm đang tuyển</div>
           </div>
 
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="truck"></i></div>
-              <h3 class="category-name">Logistics & Vận Tải</h3>
-              <p class="category-desc">Quản trị chuỗi cung ứng, kho vận xuất nhập khẩu và điều phối vận tải quốc tế.</p>
+              <h3 class="category-name" th:text="#{home.cat.log.name}">Logistics &amp; Vận Tải</h3>
+              <p class="category-desc" th:text="#{home.cat.log.desc}">Quản trị chuỗi cung ứng, kho vận xuất nhập khẩu và điều phối vận tải quốc tế.</p>
             </div>
-            <div class="category-count">510 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.log.count}">510 việc làm đang tuyển</div>
           </div>
 
           <div class="category-card reveal">
             <div>
               <div class="category-icon"><i data-lucide="book-open"></i></div>
-              <h3 class="category-name">Giáo Dục & Khóa Học</h3>
-              <p class="category-desc">Giảng dạy chuyên môn, đào tạo kỹ năng doanh nghiệp và cố vấn học tập.</p>
+              <h3 class="category-name" th:text="#{home.cat.edu.name}">Giáo Dục &amp; Khóa Học</h3>
+              <p class="category-desc" th:text="#{home.cat.edu.desc}">Giảng dạy chuyên môn, đào tạo kỹ năng doanh nghiệp và cố vấn học tập.</p>
             </div>
-            <div class="category-count">320 việc làm đang tuyển</div>
+            <div class="category-count" th:text="#{home.cat.edu.count}">320 việc làm đang tuyển</div>
           </div>
         </div>
       </div>
@@ -407,9 +407,9 @@
     <section id="companies" class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-badge">ĐỐI TÁC CHIẾN LƯỢC</span>
-          <h2 class="section-title">Doanh Nghiệp Hàng Đầu</h2>
-          <p class="section-subtitle">Gia nhập các tập đoàn công nghệ và tổ chức hàng đầu với chế độ đãi ngộ vượt trội.</p>
+          <span class="section-badge" th:text="#{home.comp.badge}">ĐỐI TÁC CHIẾN LƯỢC</span>
+          <h2 class="section-title" th:text="#{home.comp.title}">Doanh Nghiệp Hàng Đầu</h2>
+          <p class="section-subtitle" th:text="#{home.comp.subtitle}">Gia nhập các tập đoàn công nghệ và tổ chức hàng đầu với chế độ đãi ngộ vượt trội.</p>
         </div>
 
         <div class="companies-grid">
@@ -417,32 +417,32 @@
             <div class="company-avatar">FPT</div>
             <h3 class="company-name">FPT Software</h3>
             <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> Hà Nội • TP.HCM • Đà Nẵng</div>
-            <div class="company-job-count">120+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
+            <div class="company-job-count">120+ <span th:text="#{home.comp.openJobs}">Việc làm đang tuyển</span></div>
+            <a th:href="@{/jobs}" class="btn btn-outline btn-sm btn-block"><span th:text="#{home.comp.viewJobs}">Xem việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
           </div>
 
           <div class="company-card reveal">
             <div class="company-avatar">VNG</div>
             <h3 class="company-name">VNG Corporation</h3>
             <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> TP. Hồ Chí Minh</div>
-            <div class="company-job-count">65+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
+            <div class="company-job-count">65+ <span th:text="#{home.comp.openJobs}">Việc làm đang tuyển</span></div>
+            <a th:href="@{/jobs}" class="btn btn-outline btn-sm btn-block"><span th:text="#{home.comp.viewJobs}">Xem việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
           </div>
 
           <div class="company-card reveal">
             <div class="company-avatar">VTL</div>
             <h3 class="company-name">Viettel Solutions</h3>
             <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> Hà Nội</div>
-            <div class="company-job-count">85+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
+            <div class="company-job-count">85+ <span th:text="#{home.comp.openJobs}">Việc làm đang tuyển</span></div>
+            <a th:href="@{/jobs}" class="btn btn-outline btn-sm btn-block"><span th:text="#{home.comp.viewJobs}">Xem việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
           </div>
 
           <div class="company-card reveal">
             <div class="company-avatar">TIKI</div>
             <h3 class="company-name">Tiki Corporation</h3>
             <div class="company-location"><i data-lucide="map-pin" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px;"></i> TP. Hồ Chí Minh</div>
-            <div class="company-job-count">40+ Việc làm đang tuyển</div>
-            <a th:href="@{/#jobs}" href="#jobs" class="btn btn-outline btn-sm btn-block">Xem việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
+            <div class="company-job-count">40+ <span th:text="#{home.comp.openJobs}">Việc làm đang tuyển</span></div>
+            <a th:href="@{/jobs}" class="btn btn-outline btn-sm btn-block"><span th:text="#{home.comp.viewJobs}">Xem việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;"></i></a>
           </div>
         </div>
       </div>
@@ -452,46 +452,46 @@
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-badge">LỘ TRÌNH PHÁT TRIỂN</span>
-          <h2 class="section-title">Việc Làm Theo Cấp Bậc Kinh Nghiệm</h2>
-          <p class="section-subtitle">Dễ dàng tìm thấy vị trí tuyển dụng tương ứng với giai đoạn phát triển nghề nghiệp hiện tại của bạn.</p>
+          <span class="section-badge" th:text="#{home.exp.badge}">LỘ TRÌNH PHÁT TRIỂN</span>
+          <h2 class="section-title" th:text="#{home.exp.title}">Việc Làm Theo Cấp Bậc Kinh Nghiệm</h2>
+          <p class="section-subtitle" th:text="#{home.exp.subtitle}">Dễ dàng tìm thấy vị trí tuyển dụng tương ứng với giai đoạn phát triển nghề nghiệp hiện tại của bạn.</p>
         </div>
 
         <div class="experience-grid">
           <div class="exp-card reveal">
             <div>
-              <div class="exp-stage">GIAI ĐOẠN 01</div>
-              <h3 class="exp-title">Sinh Viên & Thực Tập</h3>
-              <p class="exp-desc">Dành cho sinh viên năm 3, năm cuối muốn cọ xát thực tế, học hỏi quy trình doanh nghiệp và tích lũy trải nghiệm.</p>
+              <div class="exp-stage" th:text="#{home.exp.stage1}">GIAI ĐOẠN 01</div>
+              <h3 class="exp-title" th:text="#{home.exp.title1}">Sinh Viên &amp; Thực Tập</h3>
+              <p class="exp-desc" th:text="#{home.exp.desc1}">Dành cho sinh viên năm 3, năm cuối muốn cọ xát thực tế, học hỏi quy trình doanh nghiệp và tích lũy trải nghiệm.</p>
             </div>
-            <a th:href="@{/#jobs}" href="#jobs" class="exp-link">Khám phá việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
+            <a th:href="@{/jobs}" class="exp-link"><span th:text="#{home.hero.exploreJobs}">Khám phá việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
           </div>
 
           <div class="exp-card reveal">
             <div>
-              <div class="exp-stage">GIAI ĐOẠN 02</div>
-              <h3 class="exp-title">Fresher Mới Tốt Nghiệp</h3>
-              <p class="exp-desc">Dành cho người mới ra trường dưới 1 năm kinh nghiệm, tràn đầy năng lượng và khao khát phát triển chuyên môn.</p>
+              <div class="exp-stage" th:text="#{home.exp.stage2}">GIAI ĐOẠN 02</div>
+              <h3 class="exp-title" th:text="#{home.exp.title2}">Fresher Mới Tốt Nghiệp</h3>
+              <p class="exp-desc" th:text="#{home.exp.desc2}">Dành cho người mới ra trường dưới 1 năm kinh nghiệm, tràn đầy năng lượng và khao khát phát triển chuyên môn.</p>
             </div>
-            <a th:href="@{/#jobs}" href="#jobs" class="exp-link">Khám phá việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
+            <a th:href="@{/jobs}" class="exp-link"><span th:text="#{home.hero.exploreJobs}">Khám phá việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
           </div>
 
           <div class="exp-card reveal">
             <div>
-              <div class="exp-stage">GIAI ĐOẠN 03</div>
-              <h3 class="exp-title">Junior Đã Có Kinh Nghiệm</h3>
-              <p class="exp-desc">Dành cho nhân sự từ 1 đến 3 năm kinh nghiệm thực chiến, có khả năng giải quyết độc lập các bài toán kỹ thuật.</p>
+              <div class="exp-stage" th:text="#{home.exp.stage3}">GIAI ĐOẠN 03</div>
+              <h3 class="exp-title" th:text="#{home.exp.title3}">Junior Đã Có Kinh Nghiệm</h3>
+              <p class="exp-desc" th:text="#{home.exp.desc3}">Dành cho nhân sự từ 1 đến 3 năm kinh nghiệm thực chiến, có khả năng giải quyết độc lập các bài toán kỹ thuật.</p>
             </div>
-            <a th:href="@{/#jobs}" href="#jobs" class="exp-link">Khám phá việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
+            <a th:href="@{/jobs}" class="exp-link"><span th:text="#{home.hero.exploreJobs}">Khám phá việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
           </div>
 
           <div class="exp-card reveal">
             <div>
-              <div class="exp-stage">GIAI ĐOẠN 04</div>
-              <h3 class="exp-title">Senior & Quản Lý</h3>
-              <p class="exp-desc">Dành cho chuyên gia từ 3+ năm trở lên và cấp quản lý dẫn dắt dự án, hoạch định chiến lược phát triển mạnh mẽ.</p>
+              <div class="exp-stage" th:text="#{home.exp.stage4}">GIAI ĐOẠN 04</div>
+              <h3 class="exp-title" th:text="#{home.exp.title4}">Senior &amp; Quản Lý</h3>
+              <p class="exp-desc" th:text="#{home.exp.desc4}">Dành cho chuyên gia từ 3+ năm trở lên và cấp quản lý dẫn dắt dự án, hoạch định chiến lược phát triển mạnh mẽ.</p>
             </div>
-            <a th:href="@{/#jobs}" href="#jobs" class="exp-link">Khám phá việc làm <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
+            <a th:href="@{/jobs}" class="exp-link"><span th:text="#{home.hero.exploreJobs}">Khám phá việc làm</span> <i data-lucide="arrow-right" style="width:14px;height:14px;margin-left:4px;vertical-align:-2px;"></i></a>
           </div>
         </div>
       </div>
@@ -501,31 +501,31 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-badge">QUY TRÌNH TINH GỌN</span>
-          <h2 class="section-title">Quy Trình Tìm Việc 3 Bước</h2>
-          <p class="section-subtitle">Phương thức chuyên nghiệp, tối ưu giúp bạn kết nối nhanh chóng với cơ hội nghề nghiệp phù hợp.</p>
+          <span class="section-badge" th:text="#{home.how.badge}">QUY TRÌNH TINH GỌN</span>
+          <h2 class="section-title" th:text="#{home.how.title}">Quy Trình Tìm Việc 3 Bước</h2>
+          <p class="section-subtitle" th:text="#{home.how.subtitle}">Phương thức chuyên nghiệp, tối ưu giúp bạn kết nối nhanh chóng với cơ hội nghề nghiệp phù hợp.</p>
         </div>
 
         <div class="how-grid">
           <div class="how-step reveal">
             <div class="step-icon-wrap"><i data-lucide="search"></i></div>
             <div class="step-num">01</div>
-            <h3 class="step-title">Tìm kiếm việc làm</h3>
-            <p class="step-desc">Khám phá những cơ hội nghề nghiệp phù hợp với kỹ năng, mức thu nhập mong muốn và địa điểm làm việc thuận lợi.</p>
+            <h3 class="step-title" th:text="#{home.how.step1Title}">Tìm kiếm việc làm</h3>
+            <p class="step-desc" th:text="#{home.how.step1Desc}">Khám phá những cơ hội nghề nghiệp phù hợp với kỹ năng, mức thu nhập mong muốn và địa điểm làm việc thuận lợi.</p>
           </div>
 
           <div class="how-step reveal">
             <div class="step-icon-wrap"><i data-lucide="eye"></i></div>
             <div class="step-num">02</div>
-            <h3 class="step-title">Khám phá cơ hội</h3>
-            <p class="step-desc">Xem chi tiết yêu cầu công việc, chế độ đãi ngộ, văn hóa doanh nghiệp trước khi đưa ra quyết định ứng tuyển.</p>
+            <h3 class="step-title" th:text="#{home.how.step2Title}">Khám phá cơ hội</h3>
+            <p class="step-desc" th:text="#{home.how.step2Desc}">Xem chi tiết yêu cầu công việc, chế độ đãi ngộ, văn hóa doanh nghiệp trước khi đưa ra quyết định ứng tuyển.</p>
           </div>
 
           <div class="how-step reveal">
             <div class="step-icon-wrap"><i data-lucide="send"></i></div>
             <div class="step-num">03</div>
-            <h3 class="step-title">Ứng tuyển trực tiếp</h3>
-            <p class="step-desc">Gửi hồ sơ trực tiếp đến nhà tuyển dụng và nhận phản hồi phỏng vấn trong thời gian sớm nhất mà không mất phí.</p>
+            <h3 class="step-title" th:text="#{home.how.step3Title}">Ứng tuyển trực tiếp</h3>
+            <p class="step-desc" th:text="#{home.how.step3Desc}">Gửi hồ sơ trực tiếp đến nhà tuyển dụng và nhận phản hồi phỏng vấn trong thời gian sớm nhất mà không mất phí.</p>
           </div>
         </div>
       </div>
@@ -535,9 +535,9 @@
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-badge">ĐÁNH GIÁ TỪ CỘNG ĐỒNG</span>
-          <h2 class="section-title">Ứng Viên Nói Gì Về Chúng Tôi?</h2>
-          <p class="section-subtitle">Hàng ngàn ứng viên đã tìm được công việc mơ ước thông qua nền tảng của chúng tôi.</p>
+          <span class="section-badge" th:text="#{home.testi.badge}">ĐÁNH GIÁ TỪ CỘNG ĐỒNG</span>
+          <h2 class="section-title" th:text="#{home.testi.title}">Ứng Viên Nói Gì Về Chúng Tôi?</h2>
+          <p class="section-subtitle" th:text="#{home.testi.subtitle}">Hàng ngàn ứng viên đã tìm được công việc mơ ước thông qua nền tảng của chúng tôi.</p>
         </div>
 
         <div class="testimonials-grid">
@@ -549,12 +549,12 @@
               <i data-lucide="star" class="star-filled"></i>
               <i data-lucide="star" class="star-filled"></i>
             </div>
-            <p class="testimonial-quote">"Chỉ sau 2 tuần đăng ký, tôi đã nhận được offer từ FPT Software với mức lương tăng 40% so với công ty cũ. Giao diện dễ dùng và việc làm chất lượng!"</p>
+            <p class="testimonial-quote" th:text="#{home.testi.q1}">"Chỉ sau 2 tuần đăng ký, tôi đã nhận được offer từ FPT Software với mức lương tăng 40% so với công ty cũ. Giao diện dễ dùng và việc làm chất lượng!"</p>
             <div class="testimonial-author">
               <div class="testimonial-avatar">NT</div>
               <div>
                 <div class="testimonial-name">Nguyễn Thanh Tùng</div>
-                <div class="testimonial-role">Java Developer tại FPT Software</div>
+                <div class="testimonial-role">Java Developer @ FPT Software</div>
               </div>
             </div>
           </div>
@@ -567,12 +567,12 @@
               <i data-lucide="star" class="star-filled"></i>
               <i data-lucide="star" class="star-filled"></i>
             </div>
-            <p class="testimonial-quote">"Nền tảng rất chuyên nghiệp! Tôi thích tính năng lọc theo ngành nghề và địa điểm. Đã giới thiệu cho nhiều bạn bè cùng sử dụng."</p>
+            <p class="testimonial-quote" th:text="#{home.testi.q2}">"Nền tảng rất chuyên nghiệp! Tôi thích tính năng lọc theo ngành nghề và địa điểm. Đã giới thiệu cho nhiều bạn bè cùng sử dụng."</p>
             <div class="testimonial-author">
               <div class="testimonial-avatar">TL</div>
               <div>
                 <div class="testimonial-name">Trần Thị Lan</div>
-                <div class="testimonial-role">Marketing Manager tại Tiki</div>
+                <div class="testimonial-role">Marketing Manager @ Tiki</div>
               </div>
             </div>
           </div>
@@ -585,12 +585,12 @@
               <i data-lucide="star" class="star-filled"></i>
               <i data-lucide="star" class="star-filled"></i>
             </div>
-            <p class="testimonial-quote">"Là sinh viên mới ra trường, tôi rất lo lắng khi tìm việc. Nhờ Job Portal mà tôi đã có được vị trí Intern tại VNG chỉ sau 1 tuần!"</p>
+            <p class="testimonial-quote" th:text="#{home.testi.q3}">"Là sinh viên mới ra trường, tôi rất lo lắng khi tìm việc. Nhờ Job Portal mà tôi đã có được vị trí Intern tại VNG chỉ sau 1 tuần!"</p>
             <div class="testimonial-author">
               <div class="testimonial-avatar">PH</div>
               <div>
                 <div class="testimonial-name">Phạm Hoàng Minh</div>
-                <div class="testimonial-role">Frontend Intern tại VNG</div>
+                <div class="testimonial-role">Frontend Intern @ VNG</div>
               </div>
             </div>
           </div>
@@ -603,9 +603,9 @@
       <div class="container">
         <div class="employer-banner reveal">
           <div class="employer-content">
-            <h2 class="employer-title">Tìm kiếm nhân tài phù hợp cho doanh nghiệp?</h2>
-            <p class="employer-desc">Kết nối với ứng viên tiềm năng và mở rộng đội ngũ của bạn với công cụ quản lý và tuyển dụng thông minh hàng đầu.</p>
-            <a th:href="@{/register}" href="register.html" class="btn btn-white"><i data-lucide="plus-circle" style="width:16px;height:16px;margin-right:6px;"></i> Đăng tin tuyển dụng</a>
+            <h2 class="employer-title" th:text="#{home.cta.title}">Tìm kiếm nhân tài phù hợp cho doanh nghiệp?</h2>
+            <p class="employer-desc" th:text="#{home.cta.desc}">Kết nối với ứng viên tiềm năng và mở rộng đội ngũ của bạn với công cụ quản lý và tuyển dụng thông minh hàng đầu.</p>
+            <a th:href="${session.currentUser != null and session.currentUser.role.name() == 'COMPANY_ADMIN'} ? @{/employer/jobs} : @{/employer/register}" class="btn btn-white"><i data-lucide="plus-circle" style="width:16px;height:16px;margin-right:6px;"></i> <span th:text="#{home.cta.btn}">Đăng tin tuyển dụng</span></a>
           </div>
           <div class="employer-image-box">
             <img th:src="@{/images/employer-hero.jpg}" src="images/employer-hero.jpg" alt="Đội ngũ nhân sự doanh nghiệp đang tuyển dụng và phỏng vấn ứng viên" class="employer-img" loading="lazy">
@@ -620,15 +620,15 @@
         <div class="newsletter-inner reveal">
           <div class="newsletter-content">
             <div class="newsletter-icon"><i data-lucide="bell-ring"></i></div>
-            <h2 class="newsletter-title">Nhận Thông Báo Việc Làm Mới</h2>
-            <p class="newsletter-desc">Đăng ký để nhận email thông báo về những cơ hội việc làm phù hợp nhất với bạn mỗi tuần.</p>
+            <h2 class="newsletter-title" th:text="#{home.news.title}">Nhận Thông Báo Việc Làm Mới</h2>
+            <p class="newsletter-desc" th:text="#{home.news.desc}">Đăng ký để nhận email thông báo về những cơ hội việc làm phù hợp nhất với bạn mỗi tuần.</p>
           </div>
           <form class="newsletter-form" onsubmit="return false;">
             <div class="newsletter-input-wrap">
               <i data-lucide="mail" class="newsletter-mail-icon"></i>
-              <input type="email" class="newsletter-input" placeholder="Nhập email của bạn..." aria-label="Địa chỉ email đăng ký nhận tin">
+              <input type="email" class="newsletter-input" th:placeholder="#{home.news.placeholder}" placeholder="Nhập email của bạn..." aria-label="Địa chỉ email đăng ký nhận tin">
             </div>
-            <button type="submit" class="btn btn-primary newsletter-btn">Đăng ký ngay</button>
+            <button type="submit" class="btn btn-primary newsletter-btn" th:text="#{home.news.btn}">Đăng ký ngay</button>
           </form>
         </div>
       </div>

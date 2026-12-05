@@ -93,6 +93,12 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
 
     long countByEmployerIdAndStatus(Long employerId, String status);
 
+    long countByStatus(String status);
+
+    List<JobPosting> findAllByOrderByCreatedAtDesc();
+
+    List<JobPosting> findByStatusInOrderByCreatedAtDesc(List<String> statuses);
+
     @Query("SELECT j FROM JobPosting j WHERE j.employer.id = :employerId AND " +
            "(LOWER(j.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
            " LOWER(j.location) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +

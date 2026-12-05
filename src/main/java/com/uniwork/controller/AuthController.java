@@ -1,8 +1,12 @@
 package com.uniwork.controller;
 
+import com.uniwork.dto.EmployerRegisterDTO;
+import com.uniwork.entity.Employer;
+import com.uniwork.entity.JobCategory;
 import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
 import com.uniwork.service.EmployerService;
+import com.uniwork.service.JobCategoryService;
 import com.uniwork.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
@@ -10,13 +14,22 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
- * Controller xử lý xác thực, đăng nhập, đăng ký và phân quyền hệ thống UniWork
+ * Controller xử lý xác thực, đăng nhập, đăng ký (Sinh viên & Doanh nghiệp) và phân quyền hệ thống UniWork
  * @author Cao Trần Duy Minh - PC11166 (Nghiệp vụ Đăng ký & Đăng nhập Hệ thống UniWork)
  */
 @Controller
@@ -26,14 +39,19 @@ public class AuthController {
 
     private final UserService userService;
     private final EmployerService employerService;
+    private final JobCategoryService jobCategoryService;
 
     // Giao diện đăng nhập
     @GetMapping("/login")
     public String loginPage(@RequestParam(value = "registered", required = false) String registered,
+            @RequestParam(value = "employerRegistered", required = false) String employerRegistered,
             @RequestParam(value = "logout", required = false) String logout,
             Model model) {
         if (registered != null) {
             model.addAttribute("success", "Đăng ký tài khoản thành công! Vui lòng đăng nhập.");
+        }
+        if (employerRegistered != null) {
+            model.addAttribute("success", "Đăng ký tài khoản doanh nghiệp thành công! Hồ sơ công ty đang chờ quản trị viên phê duyệt (PENDING). Vui lòng đăng nhập.");
         }
         if (logout != null) {
             model.addAttribute("info", "Bạn đã đăng xuất khỏi hệ thống!");
@@ -160,13 +178,123 @@ public class AuthController {
         }
     }
 
+    // Giao diện đăng ký tài khoản Nhà tuyển dụng (Cổng Doanh nghiệp 3 phần)
+    @GetMapping("/employer/register")
+    public String employerRegisterPage(Model model) {
+        model.addAttribute("form", new EmployerRegisterDTO());
+        populateEmployerRegisterMetadata(model);
+        return "employer/register";
+    }
+
+    // Xử lý đăng ký tài khoản Nhà tuyển dụng (dùng DTO + @Transactional ở EmployerService)
+    @PostMapping("/employer/register")
+    public String processEmployerRegister(@ModelAttribute("form") EmployerRegisterDTO form,
+                                          @RequestParam(value = "logoFile", required = false) MultipartFile logoFile,
+                                          Model model) {
+        String validationError = validateEmployerForm(form);
+        if (validationError != null) {
+            model.addAttribute("error", validationError);
+            populateEmployerRegisterMetadata(model);
+            return "employer/register";
+        }
+
+        // Xử lý upload logo công ty (tùy chọn)
+        String resolvedLogoUrl;
+        try {
+            resolvedLogoUrl = saveLogoFileIfPresent(logoFile, form.getCompanyLogo());
+        } catch (IllegalArgumentException ex) {
+            model.addAttribute("error", ex.getMessage());
+            populateEmployerRegisterMetadata(model);
+            return "employer/register";
+        }
+
+        try {
+            Employer savedEmployer = employerService.registerEmployerAccount(form, resolvedLogoUrl);
+            log.info("Đăng ký Nhà tuyển dụng thành công: {} - Công ty: {} (PENDING)",
+                    form.getUsername(), savedEmployer.getCompanyName());
+            return "redirect:/login?employerRegistered=true";
+        } catch (IllegalArgumentException ex) {
+            model.addAttribute("error", ex.getMessage());
+            populateEmployerRegisterMetadata(model);
+            return "employer/register";
+        } catch (Exception ex) {
+            log.error("Lỗi khi đăng ký tài khoản doanh nghiệp: ", ex);
+            model.addAttribute("error", "Đã xảy ra lỗi trong quá trình đăng ký doanh nghiệp. Vui lòng thử lại!");
+            populateEmployerRegisterMetadata(model);
+            return "employer/register";
+        }
+    }
+
     // Đăng xuất khỏi hệ thống
     @GetMapping("/logout")
     public String processLogout(HttpSession session) {
         if (session != null) {
-            session.invalidate(); // Xóa sạch toàn bộ phiên đăng nhập
+            session.invalidate();
         }
         return "redirect:/login?logout=true";
+    }
+
+    private String validateEmployerForm(EmployerRegisterDTO form) {
+        if (form.getPassword() == null || !form.getPassword().equals(form.getConfirmPassword())) {
+            return "Mật khẩu xác nhận không trùng khớp!";
+        }
+        if (form.getPassword().length() < 6) {
+            return "Mật khẩu phải có độ dài tối thiểu là 6 ký tự trở lên!";
+        }
+        if (form.getCompanyName() == null || form.getCompanyName().isBlank()) {
+            return "Tên công ty / cửa hàng không được để trống!";
+        }
+        if (form.getDetailAddress() == null || form.getDetailAddress().isBlank()) {
+            return "Vui lòng nhập địa chỉ chi tiết của doanh nghiệp!";
+        }
+        if (form.isPostFirstJob() && (form.getJobTitle() == null || form.getJobTitle().isBlank()
+                || form.getJobDescription() == null || form.getJobDescription().isBlank())) {
+            return "Vui lòng điền đầy đủ Tiêu đề và Mô tả công việc cho tin tuyển dụng đầu tiên!";
+        }
+        return null;
+    }
+
+    private String saveLogoFileIfPresent(MultipartFile logoFile, String fallbackUrl) {
+        String resolvedUrl = (fallbackUrl != null && !fallbackUrl.isBlank()) ? fallbackUrl.trim() : null;
+        if (logoFile == null || logoFile.isEmpty()) {
+            return resolvedUrl;
+        }
+        String contentType = logoFile.getContentType();
+        if (contentType == null || (!contentType.startsWith("image/") && !contentType.equals("image/svg+xml"))) {
+            throw new IllegalArgumentException("Logo tải lên phải là tệp hình ảnh (PNG, JPG, WEBP, SVG)!");
+        }
+        if (logoFile.getSize() > 5 * 1024 * 1024) {
+            throw new IllegalArgumentException("Dung lượng ảnh logo không được vượt quá 5MB!");
+        }
+        try {
+            Path uploadPath = Paths.get("uploads", "logos").toAbsolutePath().normalize();
+            Files.createDirectories(uploadPath);
+            String original = logoFile.getOriginalFilename();
+            String ext = (original != null && original.contains("."))
+                    ? original.substring(original.lastIndexOf(".")).toLowerCase()
+                    : ".jpg";
+            String safeName = "logo_" + System.currentTimeMillis() + "_" + UUID.randomUUID().toString().substring(0, 8) + ext;
+            Files.copy(logoFile.getInputStream(), uploadPath.resolve(safeName), StandardCopyOption.REPLACE_EXISTING);
+            return "/uploads/logos/" + safeName;
+        } catch (Exception ex) {
+            log.warn("Không thể lưu tệp logo khi đăng ký doanh nghiệp: {}", ex.getMessage());
+            return resolvedUrl;
+        }
+    }
+
+    private void populateEmployerRegisterMetadata(Model model) {
+        model.addAttribute("canThoDistricts", CompanyJobController.CAN_THO_DISTRICTS);
+        model.addAttribute("popularShifts", CompanyJobController.POPULAR_SHIFTS);
+        model.addAttribute("jobTypes", CompanyJobController.JOB_TYPES);
+        List<JobCategory> categories = Collections.emptyList();
+        if (jobCategoryService != null) {
+            try {
+                categories = jobCategoryService.getAllActiveCategories();
+            } catch (Exception ex) {
+                log.warn("Không thể tải danh mục nghề nghiệp: {}", ex.getMessage());
+            }
+        }
+        model.addAttribute("categories", categories);
     }
 
     // Giữ lại dữ liệu người dùng đã nhập khi biểu mẫu phát sinh lỗi

@@ -14,61 +14,163 @@
                         JOB <span style="color: #60A5FA;">PORTAL</span><span style="color: #60A5FA;">.</span>
                     </span>
                 </a>
-                <p class="text-white-50 small mb-3" style="line-height: 1.65;">
-                    Nền tảng tuyển dụng và kết nối cơ hội nghề nghiệp cao cấp hàng đầu. Đồng hành cùng sinh viên và ứng viên kiến tạo hành trình sự nghiệp vững bền.
+                <p class="text-white-50 small mb-3" style="line-height: 1.65;" th:text="#{footer.intro}">
+                    Nền tảng tuyển dụng và kết nối cơ hội nghề nghiệp linh hoạt cho sinh viên tại TP. Cần Thơ. Đồng hành cùng sinh viên và doanh nghiệp kiến tạo hành trình sự nghiệp vững bền.
                 </p>
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 flex-wrap">
                     <span class="badge rounded-pill bg-white bg-opacity-10 text-white-50 fw-normal px-2.5 py-1.5" style="font-size: 11px;">Spring Boot 3</span>
                     <span class="badge rounded-pill bg-white bg-opacity-10 text-white-50 fw-normal px-2.5 py-1.5" style="font-size: 11px;">Thymeleaf MVC</span>
-                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white-50 fw-normal px-2.5 py-1.5" style="font-size: 11px;">JOB PORTAL Standard</span>
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white-50 fw-normal px-2.5 py-1.5" style="font-size: 11px;">UniWork Can Tho</span>
                 </div>
             </div>
 
             <!-- Dành cho sinh viên / Ứng viên -->
             <div class="col-lg-2 col-md-6 col-6">
-                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Dành Cho Ứng Viên</h6>
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;" th:text="#{footer.forCandidates}">Dành Cho Ứng Viên</h6>
                 <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
-                    <li><a th:href="@{/jobs}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Tìm việc làm</a></li>
-                    <li><a th:href="@{/jobs(jobType='Part-time')}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Việc bán thời gian</a></li>
-                    <li><a th:href="@{/jobs(jobType='Internship')}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Thực tập sinh</a></li>
-                    <li><a th:href="@{/companies}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Danh sách doanh nghiệp</a></li>
+                    <li><a th:href="@{/jobs}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.findJobs}">Tìm việc làm</a></li>
+                    <li><a th:href="@{/jobs(jobType='Part-time')}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.parttimeJobs}">Việc bán thời gian</a></li>
+                    <li><a th:href="@{/jobs(jobType='Internship')}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.internships}">Thực tập sinh</a></li>
+                    <li><a th:href="@{/companies}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.companyList}">Danh sách doanh nghiệp</a></li>
                 </ul>
             </div>
 
             <!-- Dành cho nhà tuyển dụng -->
             <div class="col-lg-2 col-md-6 col-6">
-                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Nhà Tuyển Dụng</h6>
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;" th:text="#{footer.forEmployers}">Nhà Tuyển Dụng</h6>
                 <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
-                    <li><a th:href="@{/employer/jobs}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Đăng tin tuyển dụng</a></li>
-                    <li><a th:href="@{/employer/dashboard}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Quản trị tuyển dụng</a></li>
-                    <li><a th:href="@{/register}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Đăng ký doanh nghiệp</a></li>
-                    <li><a th:href="@{/companies}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Mạng lưới đối tác</a></li>
+                    <li><a th:href="@{/employer/jobs}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.postJob}">Đăng tin tuyển dụng</a></li>
+                    <li><a th:href="@{/employer/dashboard}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.employerPortal}">Quản trị tuyển dụng</a></li>
+                    <li><a th:href="@{/employer/register}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.registerCompany}">Đăng ký doanh nghiệp</a></li>
+                    <li><a th:href="@{/companies}" class="text-decoration-none text-white-50" style="transition: color 0.15s ease;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'" th:text="#{footer.partnerNetwork}">Mạng lưới đối tác</a></li>
                 </ul>
             </div>
 
             <!-- Hỗ trợ & Liên hệ -->
             <div class="col-lg-4 col-md-6">
-                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Hỗ Trợ &amp; Liên Hệ</h6>
-                <p class="text-white-50 small mb-2"><i class="bi bi-geo-alt me-2 text-primary"></i>Hệ thống tuyển dụng &amp; kết nối nhân tài toàn quốc</p>
-                <p class="text-white-50 small mb-2"><i class="bi bi-envelope me-2 text-primary"></i>support@jobportal.vn</p>
-                <p class="text-white-50 small mb-2"><i class="bi bi-telephone me-2 text-primary"></i>Hotline: 1900 8888 / (028) 7300 5588</p>
-                <p class="text-white-50 small mb-0"><i class="bi bi-shield-check me-2 text-success"></i>Bảo vệ thông tin cá nhân &amp; xác thực doanh nghiệp</p>
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;" th:text="#{footer.support}">Hỗ Trợ &amp; Liên Hệ</h6>
+                <p class="text-white-50 small mb-2"><i class="bi bi-geo-alt me-2 text-primary"></i><span th:text="#{footer.location}">Hệ thống tuyển dụng &amp; kết nối nhân tài sinh viên TP. Cần Thơ</span></p>
+                <p class="text-white-50 small mb-2"><i class="bi bi-envelope me-2 text-primary"></i>hotro@jobportal.cantho.vn</p>
+                <p class="text-white-50 small mb-2"><i class="bi bi-telephone me-2 text-primary"></i>Hotline: 0292.7300.888</p>
+                <p class="text-white-50 small mb-0"><i class="bi bi-shield-check me-2 text-success"></i><span th:text="#{footer.securityNote}">Bảo vệ thông tin cá nhân &amp; xác thực doanh nghiệp</span></p>
             </div>
         </div>
 
         <hr class="border-white border-opacity-10 my-4">
 
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-white-50 small">
-            <div>
-                © 2026 JOB PORTAL. Tất cả các quyền được bảo lưu.
+            <div th:text="#{footer.copyright}">
+                © 2026 JOB PORTAL - UniWork Cần Thơ. Tất cả các quyền được bảo lưu.
             </div>
-            <div class="d-flex gap-3">
-                <a href="javascript:void(0)" class="text-decoration-none text-white-50">Quy chế hoạt động</a>
-                <a href="javascript:void(0)" class="text-decoration-none text-white-50">Chính sách bảo mật</a>
-                <a href="javascript:void(0)" class="text-decoration-none text-white-50">Điều khoản dịch vụ</a>
+            <div class="d-flex flex-wrap gap-3">
+                <button type="button" class="btn btn-link p-0 text-decoration-none text-white-50 small border-0"
+                        data-bs-toggle="modal" data-bs-target="#operatingRegulationsModal"
+                        onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'"
+                        th:text="#{footer.regulations}">Quy chế hoạt động</button>
+                <button type="button" class="btn btn-link p-0 text-decoration-none text-white-50 small border-0"
+                        data-bs-toggle="modal" data-bs-target="#privacyPolicyModal"
+                        onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'"
+                        th:text="#{footer.privacy}">Chính sách bảo mật</button>
+                <button type="button" class="btn btn-link p-0 text-decoration-none text-white-50 small border-0"
+                        data-bs-toggle="modal" data-bs-target="#termsOfServiceModal"
+                        onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='rgba(255,255,255,0.5)'"
+                        th:text="#{footer.terms}">Điều khoản dịch vụ</button>
             </div>
         </div>
     </div>
+
+    <!-- Modal 1: Quy chế hoạt động -->
+    <div class="modal fade text-dark" id="operatingRegulationsModal" tabindex="-1" aria-labelledby="operatingRegulationsLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-bottom px-4 py-3" style="background: #F8FAFC;">
+                    <h5 class="modal-title fw-bold" id="operatingRegulationsLabel" style="color: #102B50;">
+                        <i class="bi bi-journal-check me-2 text-primary"></i>
+                        <span th:text="#{footer.regulations}">Quy chế hoạt động</span> — JOB PORTAL / UniWork Cần Thơ
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small" style="line-height: 1.7; color: #334155;">
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.reg.h1}">1. Nguyên tắc hoạt động chung</h6>
+                    <p th:text="#{footer.modal.reg.p1}">JOB PORTAL (UniWork Cần Thơ) là sàn kết nối việc làm bán thời gian (part-time theo ca linh hoạt), thực tập doanh nghiệp và freelance dành riêng cho sinh viên các trường Đại học, Cao đẳng tại TP. Cần Thơ.</p>
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.reg.h2}">2. Quy chuẩn kiểm duyệt doanh nghiệp &amp; tin tuyển dụng</h6>
+                    <ul>
+                        <li th:text="#{footer.modal.reg.li1}">Doanh nghiệp đăng ký mới được đặt ở trạng thái Chờ duyệt (PENDING) để Ban Quản trị xác minh địa chỉ chi nhánh/cơ sở thực tế tại 9 quận/huyện TP. Cần Thơ.</li>
+                        <li th:text="#{footer.modal.reg.li2}">Tin tuyển dụng phải ghi rõ mức lương, thời gian ca làm việc, địa điểm cụ thể và mô tả công việc trung thực.</li>
+                        <li th:text="#{footer.modal.reg.li3}">Nghiêm cấm tuyệt đối mọi hành vi thu tiền cọc hồ sơ, thu phí đồng phục trước khi nhận việc, tuyển dụng đa cấp trái phép hoặc quảng cáo lương ảo.</li>
+                    </ul>
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.reg.h3}">3. Cơ chế xử lý vi phạm &amp; bảo vệ sinh viên</h6>
+                    <p class="mb-0" th:text="#{footer.modal.reg.p3}">Ban Quản trị áp dụng cơ chế đánh giá minh bạch từ sinh viên và chế tài khóa tài khoản doanh nghiệp vi phạm ngay lập tức khi có bằng chứng gian lận hoặc phản ánh chính xác.</p>
+                </div>
+                <div class="modal-footer border-top px-4 py-2.5">
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold" data-bs-dismiss="modal" th:text="#{footer.modal.close}">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Chính sách bảo mật -->
+    <div class="modal fade text-dark" id="privacyPolicyModal" tabindex="-1" aria-labelledby="privacyPolicyLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-bottom px-4 py-3" style="background: #F8FAFC;">
+                    <h5 class="modal-title fw-bold" id="privacyPolicyLabel" style="color: #102B50;">
+                        <i class="bi bi-shield-lock-fill me-2 text-primary"></i>
+                        <span th:text="#{footer.privacy}">Chính sách bảo mật</span> — JOB PORTAL / UniWork Cần Thơ
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small" style="line-height: 1.7; color: #334155;">
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.priv.h1}">1. Phạm vi thu thập thông tin</h6>
+                    <p th:text="#{footer.modal.priv.p1}">Chúng tôi thu thập các thông tin cần thiết cho quá trình tìm việc và tuyển dụng bao gồm: Họ tên, Email, Số điện thoại, tệp CV đính kèm, ghi chú lịch rảnh của sinh viên và hồ sơ pháp lý/liên hệ của doanh nghiệp.</p>
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.priv.h2}">2. Mục đích sử dụng dữ liệu</h6>
+                    <ul>
+                        <li th:text="#{footer.modal.priv.li1}">Kết nối hồ sơ ứng tuyển của sinh viên đến đúng nhà tuyển dụng sở hữu bài đăng.</li>
+                        <li th:text="#{footer.modal.priv.li2}">Gửi thông báo trạng thái đơn ứng tuyển (Mời phỏng vấn, Trúng tuyển, Từ chối) theo thời gian thực.</li>
+                        <li th:text="#{footer.modal.priv.li3}">Xác minh độ uy tín của doanh nghiệp và phòng chống gian lận tuyển dụng trên địa bàn TP. Cần Thơ.</li>
+                    </ul>
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.priv.h3}">3. Cam kết bảo mật &amp; quyền của người dùng</h6>
+                    <p class="mb-0" th:text="#{footer.modal.priv.p3}">JOB PORTAL cam kết không bán hoặc chia sẻ thông tin cá nhân, CV của sinh viên cho bên thứ ba ngoài mục đích ứng tuyển. Người dùng có quyền cập nhật thông tin cá nhân hoặc yêu cầu khóa/xóa tài khoản bất cứ lúc nào qua email hotro@jobportal.cantho.vn.</p>
+                </div>
+                <div class="modal-footer border-top px-4 py-2.5">
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold" data-bs-dismiss="modal" th:text="#{footer.modal.close}">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Điều khoản dịch vụ -->
+    <div class="modal fade text-dark" id="termsOfServiceModal" tabindex="-1" aria-labelledby="termsOfServiceLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-bottom px-4 py-3" style="background: #F8FAFC;">
+                    <h5 class="modal-title fw-bold" id="termsOfServiceLabel" style="color: #102B50;">
+                        <i class="bi bi-file-earmark-text-fill me-2 text-primary"></i>
+                        <span th:text="#{footer.terms}">Điều khoản dịch vụ</span> — JOB PORTAL / UniWork Cần Thơ
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small" style="line-height: 1.7; color: #334155;">
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.terms.h1}">1. Quyền &amp; trách nhiệm của Sinh viên (Ứng viên)</h6>
+                    <ul>
+                        <li th:text="#{footer.modal.terms.li1}">Cung cấp thông tin cá nhân, CV và lịch rảnh trung thực khi nộp hồ sơ ứng tuyển.</li>
+                        <li th:text="#{footer.modal.terms.li2}">Tôn trọng lịch phỏng vấn đã hẹn với doanh nghiệp; đánh giá công ty khách quan, văn minh dựa trên trải nghiệm thực tế.</li>
+                    </ul>
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.terms.h2}">2. Quyền &amp; trách nhiệm của Nhà tuyển dụng (Company Admin)</h6>
+                    <ul>
+                        <li th:text="#{footer.modal.terms.li3}">Chịu trách nhiệm về tính chính xác của thông tin doanh nghiệp, mức lương, ca làm việc và thanh toán lương đúng hạn cho sinh viên.</li>
+                        <li th:text="#{footer.modal.terms.li4}">Chỉ sử dụng thông tin ứng viên cho mục đích tuyển dụng vị trí đã đăng, không phát tán dữ liệu sinh viên.</li>
+                    </ul>
+                    <h6 class="fw-bold text-dark" th:text="#{footer.modal.terms.h3}">3. Giới hạn trách nhiệm &amp; hỗ trợ</h6>
+                    <p class="mb-0" th:text="#{footer.modal.terms.p3}">JOB PORTAL đóng vai trò cầu nối minh bạch và hỗ trợ kiểm duyệt. Mọi thắc mắc hoặc khiếu nại liên quan đến hợp đồng lao động/thực tập có thể liên hệ Hotline 0292.7300.888 để được hỗ trợ kịp thời.</p>
+                </div>
+                <div class="modal-footer border-top px-4 py-2.5">
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold" data-bs-dismiss="modal" th:text="#{footer.modal.close}">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap 5 Bundle JS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </footer>
