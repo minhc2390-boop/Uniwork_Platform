@@ -2,6 +2,7 @@ package com.uniwork.controller;
 
 import com.uniwork.dto.JobResponseDTO;
 import com.uniwork.dto.JobSearchDTO;
+import com.uniwork.exception.ResourceNotFoundException;
 import com.uniwork.service.JobPostingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -25,7 +26,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @ExtendWith(MockitoExtension.class)
-@DisplayName("Unit Test JobApiController - Trả DTO thay Entity LAZY (Hùng Anh)")
+@DisplayName("Unit Test JobApiController - Trả DTO thay Entity LAZY & Chặn lộ tin ẩn (Hùng Anh)")
 class JobApiControllerTest {
 
     @Mock
@@ -70,9 +71,9 @@ class JobApiControllerTest {
     }
 
     @Test
-    @DisplayName("GET /api/jobs/{id} trả về JobResponseDTO dạng JSON")
-    void should_ReturnJobDTO_When_GetJobById() throws Exception {
-        when(jobPostingService.getJobDTOById(1L)).thenReturn(sampleDto);
+    @DisplayName("GET /api/jobs/{id} gọi getPublicJobDTOById trả về JobResponseDTO công khai")
+    void should_ReturnJobDTO_When_GetPublicJobById() throws Exception {
+        when(jobPostingService.getPublicJobDTOById(1L)).thenReturn(sampleDto);
 
         mockMvc.perform(get("/api/jobs/1"))
                 .andExpect(status().isOk())
@@ -82,13 +83,24 @@ class JobApiControllerTest {
     }
 
     @Test
+    @DisplayName("GET /api/jobs/{id} trả về 404 khi tin chưa duyệt hoặc công ty bị khóa")
+    void should_Return404_When_JobNotPublic() throws Exception {
+        when(jobPostingService.getPublicJobDTOById(99L))
+                .thenThrow(new ResourceNotFoundException("Tin tuyển dụng không tồn tại hoặc chưa được công khai"));
+
+        mockMvc.perform(get("/api/jobs/99"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.success").value(false));
+    }
+
+    @Test
     @DisplayName("POST /api/jobs/search trả về danh sách JobResponseDTO dạng JSON")
     void should_ReturnJobDTOList_When_SearchJobs() throws Exception {
         when(jobPostingService.searchJobDTOs(any(JobSearchDTO.class))).thenReturn(List.of(sampleDto));
 
         mockMvc.perform(post("/api/jobs/search")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"keyword\":\"Pha chế\"}"))
+                        .content("{\"keyword\":\"Pha chế\",\"categoryId\":2}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data[0].title").value("Pha chế ca sáng"));

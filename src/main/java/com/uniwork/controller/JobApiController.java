@@ -31,7 +31,7 @@ public class JobApiController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<JobResponseDTO>> getJobById(@PathVariable Long id) {
-        JobResponseDTO job = jobPostingService.getJobDTOById(id);
+        JobResponseDTO job = jobPostingService.getPublicJobDTOById(id);
         return ResponseEntity.ok(ApiResponse.ok(job, "Lấy thông tin chi tiết việc làm thành công"));
     }
 

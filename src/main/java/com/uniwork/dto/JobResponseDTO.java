@@ -12,8 +12,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * DTO trả dữ liệu Tin tuyển dụng qua REST API (/api/jobs),
- * tránh serialize trực tiếp Entity có quan hệ FetchType.LAZY.
+ * DTO trả dữ liệu Tin tuyển dụng qua REST API (/api/jobs) và MVC Detail View (/jobs/{id}),
+ * tránh serialize hoặc render trực tiếp Entity có quan hệ FetchType.LAZY.
  *
  * @author Hùng Anh - Company Admin Portal (Phần Tin Tuyển Dụng)
  */
@@ -40,6 +40,10 @@ public class JobResponseDTO {
     private Long employerId;
     private String companyName;
     private String companyLogo;
+    private String companyDescription;
+    private String companyAddress;
+    private String companyWebsite;
+    private String companyContactEmail;
 
     private Long categoryId;
     private String categoryName;
@@ -68,6 +72,10 @@ public class JobResponseDTO {
                 .employerId(employer != null ? employer.getId() : null)
                 .companyName(employer != null ? employer.getCompanyName() : null)
                 .companyLogo(employer != null ? employer.getCompanyLogo() : null)
+                .companyDescription(employer != null ? employer.getDescription() : null)
+                .companyAddress(employer != null ? employer.getAddress() : null)
+                .companyWebsite(employer != null ? employer.getWebsite() : null)
+                .companyContactEmail(employer != null ? employer.getContactEmail() : null)
                 .categoryId(category != null ? category.getId() : null)
                 .categoryName(category != null ? category.getName() : null)
                 .build();

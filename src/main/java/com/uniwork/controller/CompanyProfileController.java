@@ -3,7 +3,9 @@ package com.uniwork.controller;
 import com.uniwork.entity.CompanyReview;
 import com.uniwork.entity.Employer;
 import com.uniwork.entity.JobPosting;
+import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
+import com.uniwork.exception.ResourceNotFoundException;
 import com.uniwork.service.CompanyReviewService;
 import com.uniwork.service.EmployerService;
 import com.uniwork.service.JobPostingService;
@@ -32,38 +34,39 @@ public class CompanyProfileController {
     private final CompanyReviewService companyReviewService;
 
     /**
-     * Danh bạ các doanh nghiệp đối tác tại Cần Thơ
+     * Danh bạ các doanh nghiệp đối tác tại Cần Thơ (chỉ hiển thị công ty APPROVED)
      */
     @GetMapping
     public String listCompanies(@RequestParam(value = "keyword", required = false) String keyword,
                                 Model model) {
-        List<Employer> allEmployers = employerService.getAllEmployers();
+        List<Employer> approvedEmployers = employerService.getEmployersByStatus("APPROVED");
         if (keyword != null && !keyword.trim().isEmpty()) {
             String kw = keyword.trim().toLowerCase();
-            allEmployers = allEmployers.stream()
+            approvedEmployers = approvedEmployers.stream()
                     .filter(e -> (e.getCompanyName() != null && e.getCompanyName().toLowerCase().contains(kw))
                             || (e.getAddress() != null && e.getAddress().toLowerCase().contains(kw))
                             || (e.getDescription() != null && e.getDescription().toLowerCase().contains(kw)))
                     .toList();
         }
 
-        model.addAttribute("companies", allEmployers);
+        model.addAttribute("companies", approvedEmployers);
         model.addAttribute("keyword", keyword);
-        model.addAttribute("totalCompanies", allEmployers.size());
+        model.addAttribute("totalCompanies", approvedEmployers.size());
         return "companies/list";
     }
 
     /**
-     * Chi tiết hồ sơ công ty (Company Profile)
+     * Chi tiết hồ sơ công ty (Company Profile - chỉ mở cho công ty APPROVED)
      */
     @GetMapping("/{id}")
     public String companyDetail(@PathVariable("id") Long id,
                                 HttpSession session,
                                 Model model) {
         Employer employer = employerService.getEmployerById(id);
-        List<JobPosting> activeJobs = "APPROVED".equalsIgnoreCase(employer.getStatus())
-                ? jobPostingService.getJobsByEmployerIdAndStatus(id, "ACTIVE")
-                : List.of();
+        if (!"APPROVED".equalsIgnoreCase(employer.getStatus())) {
+            throw new ResourceNotFoundException("Hồ sơ doanh nghiệp không tồn tại hoặc chưa được phê duyệt!");
+        }
+        List<JobPosting> activeJobs = jobPostingService.getJobsByEmployerIdAndStatus(id, "ACTIVE");
         List<CompanyReview> reviews = companyReviewService.getReviewsByEmployerId(id);
 
         double averageRating = reviews.isEmpty() ? 4.8 : reviews.stream().mapToInt(CompanyReview::getRating).average().orElse(4.8);
@@ -100,6 +103,10 @@ public class CompanyProfileController {
         if (currentUser == null) {
             redirectAttributes.addFlashAttribute("error", "Vui lòng đăng nhập với tài khoản Sinh viên để gửi đánh giá & chấm sao cho doanh nghiệp!");
             return "redirect:/login";
+        }
+        if (currentUser.getRole() != Role.STUDENT) {
+            redirectAttributes.addFlashAttribute("error", "Chỉ tài khoản Sinh viên (STUDENT) mới có quyền gửi đánh giá doanh nghiệp!");
+            return "redirect:/companies/" + id + "#reviews";
         }
 
         try {

@@ -62,6 +62,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
            "AND (:experience IS NULL OR :experience = '' OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :experience, '%'))) " +
            "AND (:salary IS NULL OR :salary = '' OR LOWER(j.salaryRange) LIKE LOWER(CONCAT('%', :salary, '%'))) " +
            "AND (:education IS NULL OR :education = '' OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :education, '%'))) " +
+           "AND (:location IS NULL OR :location = '' OR LOWER(j.location) LIKE LOWER(CONCAT('%', :location, '%'))) " +
            "AND (:postedAfter IS NULL OR j.createdAt >= :postedAfter) " +
            "ORDER BY j.createdAt DESC",
            countQuery = "SELECT count(j) FROM JobPosting j WHERE j.status = 'ACTIVE' " +
@@ -73,6 +74,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
            "AND (:experience IS NULL OR :experience = '' OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :experience, '%'))) " +
            "AND (:salary IS NULL OR :salary = '' OR LOWER(j.salaryRange) LIKE LOWER(CONCAT('%', :salary, '%'))) " +
            "AND (:education IS NULL OR :education = '' OR LOWER(j.requirements) LIKE LOWER(CONCAT('%', :education, '%'))) " +
+           "AND (:location IS NULL OR :location = '' OR LOWER(j.location) LIKE LOWER(CONCAT('%', :location, '%'))) " +
            "AND (:postedAfter IS NULL OR j.createdAt >= :postedAfter)")
     Page<JobPosting> searchJobsPagedAdvance(@Param("keyword") String keyword,
                                             @Param("categoryId") Long categoryId,
@@ -81,6 +83,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
                                             @Param("experience") String experience,
                                             @Param("salary") String salary,
                                             @Param("education") String education,
+                                            @Param("location") String location,
                                             @Param("postedAfter") java.time.LocalDateTime postedAfter,
                                             Pageable pageable);
 

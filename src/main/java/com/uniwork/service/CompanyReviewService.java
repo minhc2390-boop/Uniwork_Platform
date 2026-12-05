@@ -12,6 +12,8 @@ import java.util.List;
  */
 public interface CompanyReviewService {
 
+    List<CompanyReview> getAllReviews();
+
     List<CompanyReview> getReviewsByEmployerId(Long employerId);
 
     long countReviewsByEmployerId(Long employerId);

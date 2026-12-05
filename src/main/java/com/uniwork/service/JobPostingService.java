@@ -19,6 +19,8 @@ public interface JobPostingService {
     List<JobPosting> getLatestJobs();
     JobPosting getJobById(Long id);
     JobResponseDTO getJobDTOById(Long id);
+    JobPosting getPublicJobById(Long id);
+    JobResponseDTO getPublicJobDTOById(Long id);
     List<JobPosting> searchJobs(JobSearchDTO searchDTO);
     List<JobResponseDTO> searchJobDTOs(JobSearchDTO searchDTO);
     Page<JobPosting> searchJobsPaged(JobSearchDTO searchDTO, Pageable pageable);

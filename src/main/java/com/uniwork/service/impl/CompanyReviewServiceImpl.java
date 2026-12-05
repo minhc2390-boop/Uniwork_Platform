@@ -2,6 +2,7 @@ package com.uniwork.service.impl;
 
 import com.uniwork.entity.CompanyReview;
 import com.uniwork.entity.Employer;
+import com.uniwork.entity.Role;
 import com.uniwork.entity.User;
 import com.uniwork.repository.CompanyReviewRepository;
 import com.uniwork.service.CompanyReviewService;
@@ -26,6 +27,12 @@ public class CompanyReviewServiceImpl implements CompanyReviewService {
 
     private final CompanyReviewRepository companyReviewRepository;
     private final EmployerService employerService;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CompanyReview> getAllReviews() {
+        return companyReviewRepository.findAll();
+    }
 
     @Override
     @Transactional(readOnly = true)
@@ -55,6 +62,9 @@ public class CompanyReviewServiceImpl implements CompanyReviewService {
         if (student == null) {
             throw new IllegalArgumentException("Vui lòng đăng nhập để gửi đánh giá!");
         }
+        if (student.getRole() != Role.STUDENT) {
+            throw new IllegalArgumentException("Chỉ tài khoản Sinh viên (STUDENT) mới có quyền gửi đánh giá doanh nghiệp!");
+        }
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Tiêu đề đánh giá không được để trống!");
         }
@@ -63,6 +73,14 @@ public class CompanyReviewServiceImpl implements CompanyReviewService {
         }
 
         Employer employer = employerService.getEmployerById(employerId);
+        if (!"APPROVED".equalsIgnoreCase(employer.getStatus())) {
+            throw new IllegalStateException("Doanh nghiệp chưa được duyệt hoặc đang bị khóa, không thể gửi đánh giá!");
+        }
+        if (employer.getUser() != null && employer.getUser().getId() != null
+                && employer.getUser().getId().equals(student.getId())) {
+            throw new IllegalArgumentException("Không thể tự đánh giá doanh nghiệp của chính mình!");
+        }
+
         int normalizedRating = rating != null ? Math.min(5, Math.max(1, rating)) : 5;
 
         CompanyReview review = CompanyReview.builder()

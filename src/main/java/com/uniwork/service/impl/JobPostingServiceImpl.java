@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -64,20 +65,31 @@ public class JobPostingServiceImpl implements JobPostingService {
 
     @Override
     @Transactional(readOnly = true)
+    public JobPosting getPublicJobById(Long id) {
+        JobPosting job = getJobById(id);
+        boolean isJobActive = "ACTIVE".equalsIgnoreCase(job.getStatus());
+        boolean isEmployerApproved = job.getEmployer() != null
+                && "APPROVED".equalsIgnoreCase(job.getEmployer().getStatus());
+        if (!isJobActive || !isEmployerApproved) {
+            throw new ResourceNotFoundException("Tin tuyển dụng không tồn tại hoặc chưa được công khai với mã: " + id);
+        }
+        return job;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public JobResponseDTO getPublicJobDTOById(Long id) {
+        JobPosting job = getPublicJobById(id);
+        return JobResponseDTO.fromEntity(job);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<JobPosting> searchJobs(JobSearchDTO searchDTO) {
-        if (searchDTO == null) {
+        if (searchDTO == null || !searchDTO.hasActiveFilters()) {
             return getAllActiveJobs();
         }
-        if (searchDTO.getKeyword() != null && !searchDTO.getKeyword().trim().isEmpty()) {
-            return jobPostingRepository.searchActiveJobs(searchDTO.getKeyword().trim());
-        }
-        if (searchDTO.getCategoryId() != null) {
-            return jobPostingRepository.findByCategoryIdAndStatus(searchDTO.getCategoryId(), "ACTIVE");
-        }
-        if (searchDTO.getJobType() != null && !searchDTO.getJobType().trim().isEmpty()) {
-            return jobPostingRepository.findByJobTypeAndStatus(searchDTO.getJobType().trim(), "ACTIVE");
-        }
-        return getAllActiveJobs();
+        return searchJobsPaged(searchDTO, Pageable.unpaged()).getContent();
     }
 
     @Override
@@ -108,20 +120,22 @@ public class JobPostingServiceImpl implements JobPostingService {
                 ? searchDTO.getSalary().trim() : null;
         String education = (searchDTO.getEducation() != null && !searchDTO.getEducation().trim().isEmpty())
                 ? searchDTO.getEducation().trim() : null;
+        String location = (searchDTO.getLocation() != null && !searchDTO.getLocation().trim().isEmpty())
+                ? searchDTO.getLocation().trim() : null;
 
-        java.time.LocalDateTime postedAfter = null;
+        LocalDateTime postedAfter = null;
         if (searchDTO.getPostedWithin() != null) {
             switch (searchDTO.getPostedWithin().trim()) {
-                case "1d" -> postedAfter = java.time.LocalDateTime.now().minusDays(1);
-                case "3d" -> postedAfter = java.time.LocalDateTime.now().minusDays(3);
-                case "7d" -> postedAfter = java.time.LocalDateTime.now().minusDays(7);
-                case "30d" -> postedAfter = java.time.LocalDateTime.now().minusDays(30);
+                case "1d" -> postedAfter = LocalDateTime.now().minusDays(1);
+                case "3d" -> postedAfter = LocalDateTime.now().minusDays(3);
+                case "7d" -> postedAfter = LocalDateTime.now().minusDays(7);
+                case "30d" -> postedAfter = LocalDateTime.now().minusDays(30);
                 default -> postedAfter = null;
             }
         }
 
         return jobPostingRepository.searchJobsPagedAdvance(
-                keyword, categoryId, jobType, level, experience, salary, education, postedAfter, pageable);
+                keyword, categoryId, jobType, level, experience, salary, education, location, postedAfter, pageable);
     }
 
     @Override
@@ -151,8 +165,12 @@ public class JobPostingServiceImpl implements JobPostingService {
     @Override
     public void incrementViewCount(Long id) {
         jobPostingRepository.findById(id).ifPresent(job -> {
-            job.setViewCount(job.getViewCount() + 1);
-            jobPostingRepository.save(job);
+            if ("ACTIVE".equalsIgnoreCase(job.getStatus())
+                    && job.getEmployer() != null
+                    && "APPROVED".equalsIgnoreCase(job.getEmployer().getStatus())) {
+                job.setViewCount((job.getViewCount() != null ? job.getViewCount() : 0) + 1);
+                jobPostingRepository.save(job);
+            }
         });
     }
 
@@ -202,13 +220,20 @@ public class JobPostingServiceImpl implements JobPostingService {
             job.setStatus("HIDDEN");
             log.info("Company Admin (Employer ID: {}) đã ẩn bài đăng ID: {}", employerId, id);
         } else {
-            if ("PENDING".equalsIgnoreCase(employerStatus)) {
-                throw new IllegalStateException("Doanh nghiệp đang chờ Super Admin duyệt (PENDING), chưa thể kích hoạt hiển thị tin!");
+            if (!"APPROVED".equalsIgnoreCase(employerStatus)) {
+                throw new IllegalStateException("Doanh nghiệp chưa được Super Admin duyệt (APPROVED), chưa thể kích hoạt hiển thị tin!");
             }
             job.setStatus("ACTIVE");
             log.info("Company Admin (Employer ID: {}) đã kích hoạt hiển thị bài đăng ID: {}", employerId, id);
         }
         return jobPostingRepository.save(job);
+    }
+
+    private void validateEmployerCanActivateJob(JobPosting job) {
+        String employerStatus = job.getEmployer() != null ? job.getEmployer().getStatus() : null;
+        if (!"APPROVED".equalsIgnoreCase(employerStatus)) {
+            throw new IllegalStateException("Không thể kích hoạt lại tin tuyển dụng vì doanh nghiệp chưa được duyệt hoặc đang bị khóa!");
+        }
     }
 
     @Override
@@ -220,6 +245,7 @@ public class JobPostingServiceImpl implements JobPostingService {
         LocalDate newDeadline = baseDate.plusDays(additionalDays);
         job.setDeadline(newDeadline);
         if ("EXPIRED".equalsIgnoreCase(job.getStatus()) || "CLOSED".equalsIgnoreCase(job.getStatus())) {
+            validateEmployerCanActivateJob(job);
             job.setStatus("ACTIVE");
         }
         log.info("Company Admin (Employer ID: {}) đã gia hạn bài đăng ID: {} thêm {} ngày (hạn mới: {})",
@@ -232,6 +258,7 @@ public class JobPostingServiceImpl implements JobPostingService {
         JobPosting job = getJobByIdAndEmployerId(id, employerId);
         job.setDeadline(newDeadline);
         if ("EXPIRED".equalsIgnoreCase(job.getStatus()) || "CLOSED".equalsIgnoreCase(job.getStatus())) {
+            validateEmployerCanActivateJob(job);
             job.setStatus("ACTIVE");
         }
         log.info("Company Admin (Employer ID: {}) đã gia hạn bài đăng ID: {} đến ngày: {}",

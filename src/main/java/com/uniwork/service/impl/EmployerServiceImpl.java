@@ -51,8 +51,8 @@ public class EmployerServiceImpl implements EmployerService {
         if (dto.getPassword() == null || dto.getPassword().length() < 6) {
             throw new IllegalArgumentException("Mật khẩu phải có độ dài tối thiểu 6 ký tự!");
         }
-        if (dto.getConfirmPassword() != null && !dto.getPassword().equals(dto.getConfirmPassword())) {
-            throw new IllegalArgumentException("Mật khẩu xác nhận không trùng khớp!");
+        if (dto.getConfirmPassword() == null || !dto.getPassword().equals(dto.getConfirmPassword())) {
+            throw new IllegalArgumentException("Mật khẩu xác nhận không trùng khớp hoặc không được để trống!");
         }
         if (dto.getCompanyName() == null || dto.getCompanyName().isBlank()) {
             throw new IllegalArgumentException("Tên doanh nghiệp không được để trống!");

@@ -28,7 +28,7 @@
                 <h3 class="fw-bold text-dark mb-2" th:text="${job.title}">Tên công việc</h3>
                 <h5 class="text-secondary mb-3">
                     <i class="bi bi-building me-1 text-primary"></i>
-                    <span th:text="${job.employer != null ? job.employer.companyName : 'Doanh nghiệp'}">Tên doanh nghiệp</span>
+                    <span th:text="${job.companyName != null ? job.companyName : 'Doanh nghiệp'}">Tên doanh nghiệp</span>
                 </h5>
                 <div class="d-flex flex-wrap gap-3 p-3 bg-light rounded-3 mb-4 job-quick-info">
                     <div>
@@ -123,14 +123,14 @@
             </div>
 
             <!-- Employer Card -->
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white" th:if="${job.employer != null}">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white" th:if="${job.employerId != null}">
                 <h6 class="fw-bold text-uppercase small text-muted mb-3">Thông Tin Nhà Tuyển Dụng</h6>
-                <h5 class="fw-bold text-dark mb-2" th:text="${job.employer.companyName}">Tên công ty</h5>
-                <p class="text-secondary small mb-3" th:text="${job.employer.description}">Mô tả</p>
-                <p class="text-muted small mb-1"><i class="bi bi-geo-alt me-2 text-danger"></i><span th:text="${job.employer.address}">Địa chỉ</span></p>
-                <p class="text-muted small mb-1"><i class="bi bi-globe me-2 text-primary"></i><a th:href="${job.employer.website}" target="_blank" class="text-decoration-none" th:text="${job.employer.website}">Website</a></p>
-                <p class="text-muted small mb-0"><i class="bi bi-envelope me-2 text-warning"></i><span th:text="${job.employer.contactEmail}">Email</span></p>
-                <a th:href="@{'/companies/' + ${job.employer.id}}" class="btn btn-outline-primary btn-sm rounded-pill w-100 mt-3 fw-semibold">
+                <h5 class="fw-bold text-dark mb-2" th:text="${job.companyName}">Tên công ty</h5>
+                <p class="text-secondary small mb-3" th:text="${job.companyDescription}">Mô tả</p>
+                <p class="text-muted small mb-1"><i class="bi bi-geo-alt me-2 text-danger"></i><span th:text="${job.companyAddress}">Địa chỉ</span></p>
+                <p class="text-muted small mb-1" th:if="${job.companyWebsite != null}"><i class="bi bi-globe me-2 text-primary"></i><a th:href="${job.companyWebsite}" target="_blank" class="text-decoration-none" th:text="${job.companyWebsite}">Website</a></p>
+                <p class="text-muted small mb-0"><i class="bi bi-envelope me-2 text-warning"></i><span th:text="${job.companyContactEmail}">Email</span></p>
+                <a th:href="@{'/companies/' + ${job.employerId}}" class="btn btn-outline-primary btn-sm rounded-pill w-100 mt-3 fw-semibold">
                     <i class="bi bi-buildings me-1"></i>Xem Hồ Sơ Doanh Nghiệp
                 </a>
             </div>

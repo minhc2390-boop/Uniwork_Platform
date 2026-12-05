@@ -33,6 +33,14 @@ public class EmployerRegisterDTO {
     private String address;
     private String website;
     private String description;
+
+    public String getCompanyDescription() {
+        return description;
+    }
+
+    public void setCompanyDescription(String companyDescription) {
+        this.description = companyDescription;
+    }
     private String contactEmail;
     private String contactPhone;
     private String companyLogo;

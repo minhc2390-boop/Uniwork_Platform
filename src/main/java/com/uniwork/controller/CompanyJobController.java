@@ -322,6 +322,11 @@ public class CompanyJobController {
         }
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
+        if (!"APPROVED".equalsIgnoreCase(employer.getStatus())) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Hồ sơ doanh nghiệp của bạn đang ở trạng thái [" + employer.getStatus() + "], chưa đủ điều kiện đăng tin tuyển dụng mới!");
+            return "redirect:/employer/jobs";
+        }
 
         // Chuẩn bị DTO với dữ liệu mặc định gợi ý
         JobPostingDTO jobDTO = JobPostingDTO.builder()
@@ -355,11 +360,11 @@ public class CompanyJobController {
 
         Employer employer = employerService.getOrCreateEmployerForUser(currentUser);
 
-        if ("LOCKED".equalsIgnoreCase(employer.getStatus())) {
-            log.warn("Doanh nghiệp '{}' (ID: {}) đang bị LOCKED, chặn đăng tin tuyển dụng mới!",
-                    employer.getCompanyName(), employer.getId());
+        if (!"APPROVED".equalsIgnoreCase(employer.getStatus())) {
+            log.warn("Doanh nghiệp '{}' (ID: {}) ở trạng thái {}, chặn đăng tin tuyển dụng mới!",
+                    employer.getCompanyName(), employer.getId(), employer.getStatus());
             redirectAttributes.addFlashAttribute("error",
-                    "Doanh nghiệp của bạn đang bị TẠM KHÓA (LOCKED) nên không thể đăng tin tuyển dụng mới!");
+                    "Doanh nghiệp của bạn đang ở trạng thái [" + employer.getStatus() + "] nên không thể đăng tin tuyển dụng mới!");
             return "redirect:/employer/jobs";
         }
 
